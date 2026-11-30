@@ -39,8 +39,8 @@ export const metadata = {
     images: [
       {
         url: 'https://konkanarabiahospitalitygroup.com/logo/KonkanArabia-New-Logo.webp',
-        width: 1200,
-        height: 630,
+        width: 800,
+        height: 800,
         alt: 'KonkanArabia Hospitality & Holiday Group',
       },
     ],
