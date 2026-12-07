@@ -18,10 +18,36 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/effect-fade'
 
-const heroSlides = [
-  // ── International ──────────────────────────────────
+interface HeroSlide {
+  id: number;
+  location: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  cta: string;
+  link: string;
+  badge: string;
+  priority: boolean;
+  isBanner?: boolean;
+}
+
+const heroSlides: HeroSlide[] = [
+  // ── Flagship Brand Welcome ─────────────────────────
   {
     id: 1,
+    location: "Konkan & Arabia",
+    title: "Welcome to KonkanArabia Hospitality Group",
+    subtitle: "Hotels · Food & Beverages · Holidays · Events",
+    image: "/hero/hero-konkanarabia-welcome.webp",
+    cta: "Explore Packages",
+    link: "/destinations",
+    badge: "One Brand. Many Experiences.",
+    priority: true,
+    isBanner: true,
+  },
+  // ── International ──────────────────────────────────
+  {
+    id: 2,
     location: "Dubai, UAE",
     title: "Experience the Peak of Luxury",
     subtitle: "Burj Khalifa · Desert Safaris · World-Class Shopping",
@@ -29,10 +55,21 @@ const heroSlides = [
     cta: "Explore Dubai Tours",
     link: "/destinations",
     badge: "Signature International Experience",
-    priority: true,
+    priority: false,
   },
   {
-    id: 2,
+    id: 3,
+    location: "Europe",
+    title: "Discover Bespoke European Journeys",
+    subtitle: "Spain · France · Italy · Switzerland · Curated Luxury Itineraries",
+    image: "/partners/europe-jv-hero.webp",
+    cta: "Explore Europe JV",
+    link: "/europe-joint-venture",
+    badge: "KonkanArabia × Travel Studio",
+    priority: false,
+  },
+  {
+    id: 4,
     location: "Vietnam",
     title: "Timeless Beauty of Vietnam",
     subtitle: "Ha Long Bay · Hoi An · Mekong Delta",
@@ -42,9 +79,65 @@ const heroSlides = [
     badge: "Trending Exotic Getaway",
     priority: false,
   },
-  // ── Domestic ───────────────────────────────────────
+  // ── Konkan, Goa & Signature Hospitality ────────────
   {
-    id: 3,
+    id: 5,
+    location: "Konkan & Amboli, India",
+    title: "Serene Beauty of the Konkan Coast",
+    subtitle: "Misty Sahyadris · Historic Sea Forts · Untouched Coastal Charm",
+    image: "/amboli_valley_clear.jpg",
+    cta: "Explore Konkan Tours",
+    link: "/destinations",
+    badge: "Our Coastal Heritage",
+    priority: false,
+  },
+  {
+    id: 6,
+    location: "Goa, India",
+    title: "Coastal Journeys with PedneCar",
+    subtitle: "24/7 MOPA & Dabolim Transfers · Toyota Rumion 7-Seaters · Verified Chauffeurs",
+    image: "/vehicles/pednecar-hero-banner.jpg",
+    cta: "Book PedneCar Taxi",
+    link: "/pednecar",
+    badge: "Signature Goa Tourist Fleet",
+    priority: false,
+  },
+  {
+    id: 7,
+    location: "Goa Beaches, India",
+    title: "Sun-Kissed Shores of Goa",
+    subtitle: "Palm-Lined Coves · Boutique Beach Huts · Unforgettable Sunsets",
+    image: "/destinations/domestic/Goa.webp",
+    cta: "Explore Goa Packages",
+    link: "/destinations",
+    badge: "Coastal Paradise",
+    priority: false,
+  },
+  {
+    id: 8,
+    location: "Konkan Hospitality",
+    title: "Luxury Stays in Red Laterite",
+    subtitle: "Resort SuvarnKonkan Palace · Beachfront Villas · Authentic Hospitality",
+    image: "/resort_suvarnkonkan_palace.jpg",
+    cta: "Explore Luxury Stays",
+    link: "/hospitality",
+    badge: "KonkanArabia Resorts",
+    priority: false,
+  },
+  {
+    id: 9,
+    location: "Mumbai to Malabar",
+    title: "Authentic Flavors of Konkan",
+    subtitle: "Mumbai to Malabar Food Express · Coastal Gastronomy · Franchise Models",
+    image: "/showcase_food.jpg",
+    cta: "View Dining & Franchise",
+    link: "/franchise",
+    badge: "Food, Dining & Franchise",
+    priority: false,
+  },
+  // ── Domestic Heritage & Mountains ──────────────────
+  {
+    id: 10,
     location: "Delhi & Agra, India",
     title: "A Monument to Eternal Love",
     subtitle: "Taj Mahal · Red Fort · Qutub Minar · Fatehpur Sikri",
@@ -55,7 +148,7 @@ const heroSlides = [
     priority: false,
   },
   {
-    id: 4,
+    id: 11,
     location: "Rajasthan, India",
     title: "The Land of Maharajas",
     subtitle: "Amer Fort · Jaisalmer · City Palace · Thar Desert",
@@ -66,7 +159,18 @@ const heroSlides = [
     priority: false,
   },
   {
-    id: 5,
+    id: 12,
+    location: "Kashmir, India",
+    title: "Paradise on Earth",
+    subtitle: "Dal Lake Houseboats · Gulmarg Meadows · Snow-Capped Peaks",
+    image: "/destinations/domestic/Kashmir.webp",
+    cta: "Explore Kashmir",
+    link: "/destinations",
+    badge: "Himalayan Escapes",
+    priority: false,
+  },
+  {
+    id: 13,
     location: "Bangalore & Mysore, India",
     title: "Royal Heritage of the South",
     subtitle: "Mysore Palace · Brindavan Gardens · Coorg Coffee Estates",
@@ -77,7 +181,7 @@ const heroSlides = [
     priority: false,
   },
   {
-    id: 6,
+    id: 14,
     location: "Kerala, India",
     title: "God's Own Country",
     subtitle: "Alleppey Backwaters · Munnar Tea Gardens · Kovalam Beach",
@@ -143,13 +247,16 @@ export default function Hero() {
     }
   };
 
+  const activeSlide = heroSlides[activeIndex];
+
   return (
-    <section className="relative h-[380px] sm:h-[460px] md:h-[600px] overflow-hidden bg-slate-950">
+    <section className="relative h-[380px] sm:h-[460px] md:h-[600px] overflow-hidden bg-[#002238]">
       <Swiper
         ref={swiperRef}
         modules={[Navigation, Pagination, Autoplay, EffectFade]}
         spaceBetween={0}
         slidesPerView={1}
+        loop={true}
         navigation={false}
         pagination={{ clickable: true }}
         autoplay={{
@@ -163,6 +270,44 @@ export default function Hero() {
         {heroSlides.map((slide, sIdx) => {
           const isActive = sIdx === activeIndex;
           const words = slide.title.split(" ");
+
+          if (slide.isBanner) {
+            return (
+              <SwiperSlide key={slide.id}>
+                <div className="relative h-full w-full select-none bg-gradient-to-r from-[#5a1f0a] via-[#003358] to-[#0a2d4d]">
+                  <Image
+                    src={slide.image}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    className="object-cover scale-110 blur-xl opacity-55"
+                    priority={slide.priority}
+                  />
+                  <Image
+                    src={slide.image}
+                    alt={slide.title}
+                    fill
+                    className="object-contain object-center"
+                    priority={slide.priority}
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent" />
+                  <h1 className="sr-only">
+                    <TranslatedText text={slide.title} />
+                  </h1>
+                  <div className="absolute top-3 right-3 sm:top-5 sm:right-5 z-20 flex items-center gap-2">
+                    <Link href={slide.link}>
+                      <Button
+                        size="sm"
+                        className="bg-gradient-to-r from-[#D9411A] via-[#C85A14] to-[#C88D12] hover:from-[#B83210] hover:to-[#A67108] text-white font-bold shadow-lg border border-amber-300/40 rounded-full px-4 py-2 text-xs sm:text-sm cursor-pointer"
+                      >
+                        <TranslatedText text={slide.cta} />
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </SwiperSlide>
+            );
+          }
 
           return (
             <SwiperSlide key={slide.id}>
@@ -278,26 +423,30 @@ export default function Hero() {
       </Swiper>
 
       {/* Floating orbital chips inspired by freshcart-landing */}
-      <HeroFloatChip
-        delay={0.4}
-        drift={6}
-        className="hidden md:block absolute bottom-8 left-8 z-20 pointer-events-none"
-      >
-        <span className="flex items-center gap-1.5 text-amber-400">
-          <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-          <span className="font-bold text-white">4.9/5</span>
-        </span>
-        <span className="text-slate-300 font-medium">10,000+ Journeys Hosted</span>
-      </HeroFloatChip>
+      {!activeSlide?.isBanner && (
+        <>
+          <HeroFloatChip
+            delay={0.4}
+            drift={6}
+            className="hidden md:block absolute bottom-8 left-8 z-20 pointer-events-none"
+          >
+            <span className="flex items-center gap-1.5 text-amber-400">
+              <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+              <span className="font-bold text-white">4.9/5</span>
+            </span>
+            <span className="text-slate-300 font-medium">10,000+ Journeys Hosted</span>
+          </HeroFloatChip>
 
-      <HeroFloatChip
-        delay={0.6}
-        drift={7}
-        className="hidden lg:block absolute bottom-8 right-8 z-20 pointer-events-none"
-      >
-        <ShieldCheck className="w-4 h-4 text-emerald-400" />
-        <span className="text-slate-200">Verified Chauffeurs & 24/7 Airport Support</span>
-      </HeroFloatChip>
+          <HeroFloatChip
+            delay={0.6}
+            drift={7}
+            className="hidden lg:block absolute bottom-8 right-8 z-20 pointer-events-none"
+          >
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span className="text-slate-200">Verified Chauffeurs & 24/7 Airport Support</span>
+          </HeroFloatChip>
+        </>
+      )}
 
       {/* Navigation arrows with spring hover */}
       <motion.div

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandName } from "@/components/BrandName";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "./social-icons";
 
 export default function Footer() {
@@ -7,8 +8,8 @@ export default function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-4">
-            <h3 className="text-xl md:text-2xl font-serif font-bold mb-4 text-slate-900 break-words">
-              KonkanArabia Hospitality & Holiday Mgmt. Pvt. Ltd.
+            <h3 className="text-xl md:text-2xl font-serif font-bold mb-4 text-[#004e7c] break-words">
+              <BrandName className="font-black" /> Hospitality & Holiday Mgmt. Pvt. Ltd.
             </h3>
             <p className="text-slate-600 text-base md:text-lg font-medium">Discover the world with us</p>
             <div className="flex mt-6 space-x-4 items-center">
@@ -133,8 +134,8 @@ export default function Footer() {
                 </div>
               </div>
               <div className="pt-3 border-t border-slate-200">
-                <p className="text-slate-800 font-bold mb-1">
-                  India: KonkanArabia Hospitality & Holiday Mgmt. Pvt. Ltd.
+                <p className="text-[#004e7c] font-bold mb-1">
+                  India: <BrandName className="font-serif font-black" /> Hospitality & Holiday Mgmt. Pvt. Ltd.
                 </p>
                 <p className="text-amber-800 text-xs font-bold uppercase tracking-wider mb-1">
                   Company Registered & Corporate office:
@@ -150,7 +151,9 @@ export default function Footer() {
                 </p>
               </div>
               <div className="pt-3 border-t border-slate-200">
-                <p className="text-slate-800 font-bold mb-1">Dubai: KonkanArabia Tourism LLC</p>
+                <p className="text-[#004e7c] font-bold mb-1">
+                  Dubai: <BrandName className="font-serif font-black" /> Tourism LLC
+                </p>
                 <p className="text-slate-600 leading-relaxed break-words text-sm md:text-base">
                   Binshama 2, Al Barsha 1, Opp. Armada Residence, Dubai, UAE.
                 </p>
@@ -160,7 +163,7 @@ export default function Footer() {
         </div>
         <div className="mt-12 pt-8 border-t border-slate-200 text-center">
           <p className="text-slate-500 text-sm md:text-base font-medium break-words" suppressHydrationWarning={true}>
-            &copy; {new Date().getFullYear()} KonkanArabia Hospitality & Holiday
+            &copy; {new Date().getFullYear()} <BrandName className="font-serif font-bold" /> Hospitality & Holiday
             Group. All rights reserved.
           </p>
         </div>

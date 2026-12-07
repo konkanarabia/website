@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown, Phone, Mail } from "lucide-react";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { BrandName } from "@/components/BrandName";
 import { useI18n } from "@/lib/i18n-provider";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "./social-icons";
 import { ease, spring } from "@/lib/motion";
@@ -179,15 +180,14 @@ export default function Header() {
                   <div className="h-[1px] hidden xs:block xs:flex-none xs:w-3 sm:w-6 bg-[#00558a]/30"></div>
                 </div>
                 <div className="flex items-center gap-0.5 leading-none mt-1 sm:mt-0.5">
-                  <span className="text-base xs:text-lg sm:text-xl md:text-2xl font-serif font-black text-slate-900 tracking-tight whitespace-nowrap">KonkanArabia</span>
-                  <span className="text-[8px] sm:text-[9px] font-sans font-medium text-amber-600 self-start mt-0.5">®</span>
+                  <BrandName className="text-base xs:text-lg sm:text-xl md:text-2xl font-serif font-black tracking-tight" />
+                  <span className="text-[8px] sm:text-[9px] font-sans font-semibold text-[#BF840E] self-start mt-0.5">®</span>
                 </div>
               </div>
               <div className="flex flex-col mt-0.5 min-w-0">
-                <div className="h-[1px] w-full bg-slate-200 rounded-full overflow-hidden">
-                    <div className="h-full w-1/3 bg-[#00558a]"></div>
+                <div className="h-[1.5px] w-full bg-gradient-to-r from-[#D9411A]/60 via-[#BF840E]/60 to-[#00558a]/60 rounded-full overflow-hidden">
                 </div>
-                <span suppressHydrationWarning className="text-[7px] xxs:text-[7.5px] sm:text-[8.5px] md:text-[9.5px] font-sans font-bold text-slate-600 tracking-[0.02em] xs:tracking-[0.04em] sm:tracking-[0.06em] uppercase mt-0.5 leading-tight sm:leading-none whitespace-nowrap">
+                <span suppressHydrationWarning className="text-[7px] xxs:text-[7.5px] sm:text-[8.5px] md:text-[9.5px] font-sans font-bold text-[#004e7c] tracking-[0.02em] xs:tracking-[0.04em] sm:tracking-[0.06em] uppercase mt-0.5 leading-tight sm:leading-none whitespace-nowrap">
                   &#123; {t('slogan2')} &#125;
                 </span>
               </div>
@@ -232,8 +232,8 @@ export default function Header() {
                             onClick={toggleServicesDropdown}
                             className={`flex items-center text-[11.5px] xl:text-[13px] 2xl:text-[14.5px] font-medium px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                               isActive
-                                ? "text-[#00558a] bg-slate-50 font-bold border border-slate-200/80"
-                                : "text-slate-700 hover:text-[#00558a]"
+                                ? "text-[#D9411A] bg-amber-50/90 font-bold border border-amber-300/70"
+                                : "text-[#004e7c] hover:text-[#D9411A]"
                             }`}
                           >
                             {item.name}
@@ -257,7 +257,7 @@ export default function Header() {
                                   <Link
                                     key={subItem.name}
                                     href={subItem.href}
-                                    className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-[#00558a] hover:text-white font-medium transition-colors whitespace-nowrap"
+                                    className="block px-4 py-2.5 text-sm text-[#004e7c] hover:bg-[#00558a] hover:text-white font-medium transition-colors whitespace-nowrap"
                                     onClick={() => setIsServicesDropdownOpen(false)}
                                   >
                                     {subItem.name}
@@ -273,11 +273,11 @@ export default function Header() {
                           className={`text-[11.5px] xl:text-[13px] 2xl:text-[14.5px] font-medium px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg transition-colors block whitespace-nowrap ${
                             item.href === "/europe-joint-venture"
                               ? isActive
-                                ? "bg-amber-500 text-slate-950 font-bold shadow-sm"
+                                ? "bg-gradient-to-r from-[#D9411A] to-[#BF840E] text-white font-bold shadow-sm"
                                 : "bg-amber-500/10 text-amber-800 hover:bg-amber-500/20 border border-amber-300/80 font-semibold"
                               : isActive
-                              ? "text-[#00558a] bg-slate-50 font-bold border border-slate-200/80"
-                              : "text-slate-700 hover:text-[#00558a]"
+                              ? "text-[#D9411A] bg-amber-50/90 font-bold border border-amber-300/70"
+                              : "text-[#004e7c] hover:text-[#D9411A]"
                           }`}
                         >
                           {item.name}
@@ -310,14 +310,14 @@ export default function Header() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="lg:hidden ml-2 sm:ml-4 text-slate-800"
+                className="lg:hidden ml-2 sm:ml-4 text-[#004e7c]"
                 onClick={toggleMobileMenu}
                 aria-label="Toggle navigation menu"
               >
                 {isMobileMenuOpen ? (
-                  <X className="h-6 w-6 text-slate-900" />
+                  <X className="h-6 w-6 text-[#004e7c]" />
                 ) : (
-                  <Menu className="h-6 w-6 text-slate-900" />
+                  <Menu className="h-6 w-6 text-[#004e7c]" />
                 )}
                 <span className="sr-only">Toggle menu</span>
               </Button>
@@ -348,8 +348,8 @@ export default function Header() {
                             onClick={toggleMobileServicesDropdown}
                             className={`flex items-center justify-between w-full py-2.5 text-left font-medium transition-colors ${
                               isServiceActive(item.subItems)
-                                ? "font-semibold text-amber-800"
-                                : "text-slate-700"
+                                ? "font-semibold text-[#D9411A]"
+                                : "text-[#004e7c]"
                             }`}
                           >
                             <span>{item.name}</span>
@@ -372,7 +372,7 @@ export default function Header() {
                                   <Link
                                     key={subItem.name}
                                     href={subItem.href}
-                                    className="block py-2 text-sm text-slate-600 hover:text-amber-700 font-medium"
+                                    className="block py-2 text-sm text-[#004e7c] hover:text-[#D9411A] font-medium"
                                     onClick={() => setIsMobileMenuOpen(false)}
                                   >
                                     {subItem.name}
@@ -389,14 +389,14 @@ export default function Header() {
                             item.href === "/europe-joint-venture"
                               ? "bg-amber-500/10 text-amber-800 font-bold border border-amber-300/80 rounded-xl px-3.5 py-2.5 my-1 flex items-center justify-between shadow-xs"
                               : pathname === item.href
-                              ? "font-bold text-amber-800 border-b border-slate-100"
-                              : "text-slate-700 border-b border-slate-100"
+                              ? "font-bold text-[#D9411A] border-b border-slate-100"
+                              : "text-[#004e7c] border-b border-slate-100"
                           }`}
                           onClick={() => setIsMobileMenuOpen(false)}
                         >
                           <span>{item.name}</span>
                           {item.href === "/europe-joint-venture" && (
-                            <span className="text-[10px] uppercase font-bold tracking-widest bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full">
+                            <span className="text-[10px] uppercase font-bold tracking-widest bg-gradient-to-r from-[#D9411A] to-[#BF840E] text-white px-2 py-0.5 rounded-full">
                               New
                             </span>
                           )}
@@ -410,7 +410,7 @@ export default function Header() {
                         whileTap={{ scale: 0.98 }}
                         transition={spring}
                       >
-                        <Button className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold py-3.5 rounded-xl shadow-md border border-amber-400/50">
+                        <Button className="w-full bg-[#00558a] hover:bg-[#00406c] text-white font-bold py-3.5 rounded-xl shadow-md">
                           {t('enquire_now')}
                         </Button>
                       </motion.div>
