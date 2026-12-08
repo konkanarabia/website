@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import TiptapEditor from '@/components/TiptapEditor';
 import { isPlaceholderImage } from '@/lib/images';
+import StayLocationFields, { type StayLocationMetadata } from '../StayLocationFields';
 
 export default function EditHospitalityAdmin({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter();
@@ -21,12 +22,23 @@ export default function EditHospitalityAdmin({ params }: { params: Promise<{ id:
     description: '',
     details: '',
     availabilityNotes: '',
+    location: '',
+    address: '',
+    phone: '',
+    checkInTime: '',
+    checkOutTime: '',
+    mapUrl: '',
+    mapEmbedUrl: '',
     enquiryLink: '/enquiry/hospitality',
     listIcon: 'Sparkles',
     listColor: 'bg-blue-50 text-blue-600',
     isCustomLink: false,
     customLinkUrl: ''
   });
+
+  const handleLocationFieldChange = (field: keyof StayLocationMetadata, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
   
   const [image, setImage] = useState<File | null>(null);
   const [currentImageUrl, setCurrentImageUrl] = useState<string | null>(null);
@@ -51,6 +63,13 @@ export default function EditHospitalityAdmin({ params }: { params: Promise<{ id:
             description: s.description || '',
             details: s.details || '',
             availabilityNotes: s.availabilityNotes || '',
+            location: s.location || '',
+            address: s.address || '',
+            phone: s.phone || '',
+            checkInTime: s.checkInTime || '',
+            checkOutTime: s.checkOutTime || '',
+            mapUrl: s.mapUrl || '',
+            mapEmbedUrl: s.mapEmbedUrl || '',
             enquiryLink: s.enquiryLink || '/enquiry/hospitality',
             listIcon: s.listIcon || 'Globe',
             listColor: s.listColor || 'bg-blue-50 text-blue-600',
@@ -244,6 +263,7 @@ export default function EditHospitalityAdmin({ params }: { params: Promise<{ id:
       
       {!formData.isCustomLink && (
         <>
+          <StayLocationFields values={formData} onChange={handleLocationFieldChange} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
             <div className="border border-gray-200 p-5 rounded-xl bg-gray-50/50">
               <h3 className="font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200">Features</h3>

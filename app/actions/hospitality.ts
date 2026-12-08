@@ -16,6 +16,7 @@ export async function deleteHospitality(id: number) {
     await Hospitality.findOneAndDelete({ id });
     revalidatePath('/admin');
     revalidatePath('/hospitality');
+    revalidatePath('/enquiry/hospitality');
     revalidatePath(`/hospitality/${id}`);
     return { success: true };
   } catch (error: any) {
@@ -114,6 +115,7 @@ export async function addHospitality(formData: FormData) {
     
     revalidatePath('/admin');
     revalidatePath('/hospitality');
+    revalidatePath('/enquiry/hospitality');
     return { success: true, id: newHospitality._id.toString() };
   } catch (error: any) {
     return { success: false, error: error.message };
@@ -157,6 +159,7 @@ export async function updateHospitality(id: string | number, formData: FormData)
     
     revalidatePath('/admin');
     revalidatePath('/hospitality');
+    revalidatePath('/enquiry/hospitality');
     revalidatePath(`/hospitality/${id}`);
     
     return { success: true };

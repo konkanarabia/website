@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!hospitality) return { title: 'Stay Not Found' };
 
   const title = `${hospitality.name} | Luxury Resort & Beach Stay | KonkanArabia`;
-  const description = hospitality.description ? `${hospitality.description.slice(0, 155)}...` : `Experience authentic coastal luxury at ${hospitality.name} with KonkanArabia Hospitality Group.`;
+  const locationText = hospitality.location ? ` in ${hospitality.location}` : '';
+  const description = hospitality.description ? `${hospitality.description.slice(0, 155)}...` : `Experience authentic coastal luxury at ${hospitality.name}${locationText} with KonkanArabia Hospitality Group.`;
 
   return {
     title,
@@ -66,6 +67,11 @@ export default async function HospitalityDetailPage({ params }: { params: Promis
             name: hospitality.name,
             description: hospitality.description,
             image: hospitality.image,
+            images: hospitality.images,
+            address: hospitality.address,
+            phone: hospitality.phone,
+            mapUrl: hospitality.mapUrl,
+            coordinates: hospitality.coordinates,
             category: 'hospitality',
           })),
         }}

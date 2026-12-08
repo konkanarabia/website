@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,13 +25,50 @@ import { PhoneInput } from "@/components/ui/phone-input";
 
 import { useSearchParams } from "next/navigation";
 
-export default function SpecializedEnquiryForm() {
+const DEFAULT_HOSPITALITY_OPTIONS = [
+  "Siddhivinayak Devbag Beach Resort",
+  "La Casa Royale, Devbag (Malvan)",
+  "Siddhivinayak Beach Resort Karul",
+  "Siddhivinayak Homestay Malvan",
+];
+
+const RESTAURANT_OPTIONS = [
+  "01) Konkan Swad - The Taste Of Konkan",
+  "02) Arabian Courtyard Dubai (Partner)",
+];
+
+function mergeStayOptions(dynamicStays: string[] = []) {
+  const seen = new Set<string>();
+  const merged: string[] = [];
+
+  for (const name of [...dynamicStays, ...DEFAULT_HOSPITALITY_OPTIONS]) {
+    const clean = name.trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase().replace(/[^a-z0-9]/g, "");
+    // Avoid duplicates like "La Casa Royale" vs "La Casa Royale, Devbag (Malvan)"
+    const alreadyExists = Array.from(seen).some(
+      (existing) => existing.includes(key) || key.includes(existing)
+    );
+    if (!alreadyExists) {
+      seen.add(key);
+      merged.push(clean);
+    }
+  }
+
+  return merged;
+}
+
+const EMPTY_STAYS: string[] = [];
+
+export default function SpecializedEnquiryForm({ stays = EMPTY_STAYS }: { stays?: string[] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [today, setToday] = useState<string>("");
+
+  const hospitalityOptions = useMemo(() => mergeStayOptions(stays), [stays]);
 
   const namePlaceholder = useTranslatedString("Enter your name");
   const emailPlaceholder = useTranslatedString("example@gmail.com");
@@ -43,7 +80,7 @@ export default function SpecializedEnquiryForm() {
     email: "",
     phone: "",
     serviceType: "hospitality", 
-    destination: "01) Siddhivinayak Devbag Beach Resort",
+    destination: hospitalityOptions[0] || DEFAULT_HOSPITALITY_OPTIONS[0],
     checkInDate: "",
     checkOutDate: "",
     guests: "2",
@@ -58,20 +95,30 @@ export default function SpecializedEnquiryForm() {
 
   useEffect(() => {
     const service = searchParams.get("service");
+    const property = searchParams.get("property")?.trim() || "";
     if (service === "food-beverages") {
       setFormData(prev => ({ 
         ...prev, 
         serviceType: "food-beverages",
-        destination: "01) Konkan Swad - The Taste Of Konkan"
+        destination: RESTAURANT_OPTIONS[0]
       }));
-    } else if (service === "hospitality") {
+    } else if (service === "hospitality" || property) {
+      const normalizedProp = property.toLowerCase();
+      const matchedStay = property
+        ? hospitalityOptions.find(
+            (opt) =>
+              opt.toLowerCase() === normalizedProp ||
+              opt.toLowerCase().includes(normalizedProp) ||
+              normalizedProp.includes(opt.toLowerCase())
+          )
+        : undefined;
       setFormData(prev => ({ 
         ...prev, 
         serviceType: "hospitality",
-        destination: "01) Siddhivinayak Devbag Beach Resort"
+        destination: matchedStay || hospitalityOptions[0] || DEFAULT_HOSPITALITY_OPTIONS[0]
       }));
     }
-  }, [searchParams]);
+  }, [searchParams, hospitalityOptions]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -95,9 +142,9 @@ export default function SpecializedEnquiryForm() {
     
     if (name === "serviceType") {
       if (value === "hospitality") {
-        setFormData(prev => ({ ...prev, destination: "01) Siddhivinayak Devbag Beach Resort" }));
+        setFormData(prev => ({ ...prev, destination: hospitalityOptions[0] || DEFAULT_HOSPITALITY_OPTIONS[0] }));
       } else {
-        setFormData(prev => ({ ...prev, destination: "01) Konkan Swad - The Taste Of Konkan" }));
+        setFormData(prev => ({ ...prev, destination: RESTAURANT_OPTIONS[0] }));
       }
     }
 
@@ -231,24 +278,19 @@ export default function SpecializedEnquiryForm() {
                 <SelectContent>
                   {formData.serviceType === "hospitality" ? (
                     <>
-                      <SelectItem value="01) Siddhivinayak Devbag Beach Resort">
-                        <TranslatedText text="Siddhivinayak Devbag Beach Resort" />
-                      </SelectItem>
-                      <SelectItem value="02) Siddhivinayak Beach Resort Karul">
-                        <TranslatedText text="Siddhivinayak Beach Resort Karul" />
-                      </SelectItem>
-                      <SelectItem value="03) Siddhivinayak Homestay Malvan">
-                        <TranslatedText text="Siddhivinayak Homestay Malvan" />
-                      </SelectItem>
+                      {hospitalityOptions.map((option) => (
+                        <SelectItem key={option} value={option}>
+                          <TranslatedText text={option} />
+                        </SelectItem>
+                      ))}
                     </>
                   ) : (
                     <>
-                      <SelectItem value="01) Konkan Swad - The Taste Of Konkan">
-                        <TranslatedText text="Konkan Swad - The Taste Of Konkan" />
-                      </SelectItem>
-                      <SelectItem value="02) Arabian Courtyard Dubai (Partner)">
-                        <TranslatedText text="Arabian Courtyard Dubai (Partner)" />
-                      </SelectItem>
+                      {RESTAURANT_OPTIONS.map((option) => (
+                        <SelectItem key={option} value={option}>
+                          <TranslatedText text={option} />
+                        </SelectItem>
+                      ))}
                     </>
                   )}
                 </SelectContent>

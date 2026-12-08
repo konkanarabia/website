@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Loader2, Plus, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import TiptapEditor from '@/components/TiptapEditor';
+import StayLocationFields, { type StayLocationMetadata } from '../StayLocationFields';
 
 export default function NewHospitalityAdmin() {
   const router = useRouter();
@@ -16,12 +17,23 @@ export default function NewHospitalityAdmin() {
     description: '',
     details: '',
     availabilityNotes: '',
+    location: '',
+    address: '',
+    phone: '',
+    checkInTime: '',
+    checkOutTime: '',
+    mapUrl: '',
+    mapEmbedUrl: '',
     enquiryLink: '/enquiry/hospitality',
     listIcon: 'Sparkles',
     listColor: 'bg-blue-50 text-blue-600',
     isCustomLink: false,
     customLinkUrl: ''
   });
+
+  const handleLocationFieldChange = (field: keyof StayLocationMetadata, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
   
   const [image, setImage] = useState<File | null>(null);
   
@@ -192,6 +204,7 @@ export default function NewHospitalityAdmin() {
       
       {!formData.isCustomLink && (
         <>
+          <StayLocationFields values={formData} onChange={handleLocationFieldChange} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
             <div className="border border-gray-200 p-5 rounded-xl bg-gray-50/50">
               <h3 className="font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200">Features</h3>

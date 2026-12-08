@@ -11,6 +11,11 @@ export interface IPricing {
   price: string;
 }
 
+export interface IHospitalityCoordinates {
+  lat: number;
+  lng: number;
+}
+
 export interface IHospitality extends Document {
   id: number;
   name: string;
@@ -23,6 +28,14 @@ export interface IHospitality extends Document {
   pricing?: IPricing[];
   availabilityNotes?: string;
   enquiryLink?: string;
+  location?: string;
+  address?: string;
+  phone?: string;
+  checkInTime?: string;
+  checkOutTime?: string;
+  mapUrl?: string;
+  mapEmbedUrl?: string;
+  coordinates?: IHospitalityCoordinates;
   
   // Fields for services list
   listIcon?: string;
@@ -54,6 +67,17 @@ const HospitalitySchema = new Schema<IHospitality>({
   pricing: { type: [PricingSchema], default: [] },
   availabilityNotes: { type: String },
   enquiryLink: { type: String },
+  location: { type: String },
+  address: { type: String },
+  phone: { type: String },
+  checkInTime: { type: String },
+  checkOutTime: { type: String },
+  mapUrl: { type: String },
+  mapEmbedUrl: { type: String },
+  coordinates: {
+    lat: { type: Number },
+    lng: { type: Number }
+  },
   
   listIcon: { type: String },
   listColor: { type: String },

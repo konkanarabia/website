@@ -326,7 +326,12 @@ export function getItemDetailSchema(item: {
   name: string;
   description?: string;
   image?: string;
+  images?: string[];
   price?: number;
+  address?: string;
+  phone?: string;
+  mapUrl?: string;
+  coordinates?: { lat: number; lng: number };
   category: 'vehicles' | 'events' | 'hospitality' | 'restaurants' | 'visas';
 }) {
   const typeMap: Record<string, string> = {
@@ -338,14 +343,37 @@ export function getItemDetailSchema(item: {
   };
 
   const schemaType = typeMap[item.category] || 'Service';
+  const imageList = Array.from(
+    new Set([item.image, ...(item.images || [])].filter((img): img is string => Boolean(img))),
+  );
 
   return {
     '@context': 'https://schema.org',
     '@type': schemaType,
     name: item.name,
     description: item.description || `${item.name} provided by KonkanArabia Hospitality & Holiday Group.`,
-    image: item.image ? [item.image] : undefined,
+    image: imageList.length > 0 ? imageList : undefined,
     url: `${BASE_URL}/${item.category}/${item.id}`,
+    ...(item.phone ? { telephone: item.phone } : {}),
+    ...(item.mapUrl ? { hasMap: item.mapUrl } : {}),
+    ...(item.address
+      ? {
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: item.address,
+            addressCountry: 'IN',
+          },
+        }
+      : {}),
+    ...(item.coordinates?.lat !== undefined && item.coordinates?.lng !== undefined
+      ? {
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: item.coordinates.lat,
+            longitude: item.coordinates.lng,
+          },
+        }
+      : {}),
     provider: {
       '@type': 'TravelAgency',
       name: 'KonkanArabia Hospitality & Holiday Group',

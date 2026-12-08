@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles, Car, Plane, HeartHandshake, Hotel, Utensils } from "lucide-react";
+import { ArrowRight, Car, Plane, HeartHandshake, Hotel, Utensils, MapPin } from "lucide-react";
 import TranslatedText from "@/components/TranslatedText";
+import { isPlaceholderImage, imageOrFallback } from "@/lib/images";
 
 
 interface ItemListProps {
@@ -43,27 +44,52 @@ export default function ItemList({ items, category, title, description, icon: Ic
 
       {items.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {items.map((item: any) => (
-            <Card key={item.id} className="group border-none shadow-sm hover:shadow-xl transition-all duration-500 rounded-3xl overflow-hidden bg-white">
-              <CardContent className="p-8">
-                <div className={`w-16 h-16 ${item.listColor || 'bg-blue-50 text-blue-600'} rounded-2xl flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
-                  {getIcon()}
-                </div>
-                <h3 className="text-2xl font-bold text-slate-900 mb-3">
-                  <TranslatedText text={item.name} />
-                </h3>
-                <p className="text-slate-500 mb-8 leading-relaxed font-medium">
-                  <TranslatedText text={item.description} />
-                </p>
-                <Link href={item.isCustomLink ? (item.customLinkUrl || "#") : `/${category}/${item.id}`}>
-                  <Button variant="ghost" className={`p-0 h-auto hover:bg-transparent ${accentColor.split(' ')[0]} font-bold flex items-center gap-2 group/btn`}>
-                    <TranslatedText text="Discover More" />
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-          ))}
+          {items.map((item: any) => {
+            const showCoverPhoto = category === 'hospitality' && !isPlaceholderImage(item.image);
+            return (
+              <Card key={item.id} className="group border-none shadow-sm hover:shadow-xl transition-all duration-500 rounded-3xl overflow-hidden bg-white flex flex-col">
+                {showCoverPhoto && (
+                  <div className="relative h-60 w-full overflow-hidden bg-slate-100">
+                    <Image
+                      src={imageOrFallback(item.image)}
+                      alt={item.name}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent" />
+                    <div className={`absolute top-4 left-4 w-11 h-11 ${item.listColor || 'bg-amber-50 text-amber-600'} rounded-xl flex items-center justify-center shadow-md`}>
+                      {getIcon()}
+                    </div>
+                    {item.location && (
+                      <div className="absolute bottom-4 left-4 right-4 flex items-center gap-1.5 text-white/95 text-xs font-semibold">
+                        <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                        <span className="truncate">{item.location}</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+                <CardContent className="p-8 flex flex-col flex-1">
+                  {!showCoverPhoto && (
+                    <div className={`w-16 h-16 ${item.listColor || 'bg-blue-50 text-blue-600'} rounded-2xl flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
+                      {getIcon()}
+                    </div>
+                  )}
+                  <h3 className="text-2xl font-bold text-slate-900 mb-3">
+                    <TranslatedText text={item.name} />
+                  </h3>
+                  <p className="text-slate-500 mb-8 leading-relaxed font-medium flex-1">
+                    <TranslatedText text={item.description} />
+                  </p>
+                  <Link href={item.isCustomLink ? (item.customLinkUrl || "#") : `/${category}/${item.id}`}>
+                    <Button variant="ghost" className={`p-0 h-auto hover:bg-transparent ${accentColor.split(' ')[0]} font-bold flex items-center gap-2 group/btn`}>
+                      <TranslatedText text="Discover More" />
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       ) : (
         <div className="py-20 text-center bg-slate-50 rounded-3xl border-2 border-dashed border-slate-200">

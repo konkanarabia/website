@@ -2,13 +2,19 @@ import type { Metadata } from 'next';
 import SpecializedEnquiryForm from '../../components/hospitality-enquiry-form'
 import { Hotel, Utensils } from 'lucide-react'
 import { Suspense } from 'react'
+import { getHospitality } from '@/app/actions/hospitality'
 
 export const metadata: Metadata = {
   title: 'Hospitality & Dining Enquiry | KonkanArabia',
-  description: 'Book your stay at Siddhivinayak Devbag Beach Resort or reserve a table at Konkan Swad Restaurant.',
+  description: 'Book your stay at Siddhivinayak Devbag Beach Resort or La Casa Royale Devbag, or reserve a table at Konkan Swad Restaurant.',
 };
 
-export default function HospitalityEnquiryPage() {
+export default async function HospitalityEnquiryPage() {
+  const stays = await getHospitality();
+  const stayNames = Array.isArray(stays)
+    ? stays.map((s: { name?: string }) => s?.name).filter((n): n is string => Boolean(n))
+    : [];
+
   return (
     <div className="min-h-screen bg-slate-50 py-20 px-4">
       <div className="max-w-4xl mx-auto">
@@ -38,7 +44,7 @@ export default function HospitalityEnquiryPage() {
         </div>
 
         <Suspense fallback={<div className="text-center py-20">Loading form...</div>}>
-          <SpecializedEnquiryForm />
+          <SpecializedEnquiryForm stays={stayNames} />
         </Suspense>
         
         <div className="mt-12 text-center text-slate-400 text-sm">
