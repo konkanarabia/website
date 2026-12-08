@@ -28,6 +28,7 @@ export interface IHospitality extends Document {
   pricing?: IPricing[];
   availabilityNotes?: string;
   enquiryLink?: string;
+  badge?: string;
   location?: string;
   address?: string;
   phone?: string;
@@ -67,6 +68,7 @@ const HospitalitySchema = new Schema<IHospitality>({
   pricing: { type: [PricingSchema], default: [] },
   availabilityNotes: { type: String },
   enquiryLink: { type: String },
+  badge: { type: String },
   location: { type: String },
   address: { type: String },
   phone: { type: String },

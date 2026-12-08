@@ -60,6 +60,11 @@ export default function ItemList({ items, category, title, description, icon: Ic
                     <div className={`absolute top-4 left-4 w-11 h-11 ${item.listColor || 'bg-amber-50 text-amber-600'} rounded-xl flex items-center justify-center shadow-md`}>
                       {getIcon()}
                     </div>
+                    {item.badge && (
+                      <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-[11px] font-bold uppercase tracking-wider shadow-md">
+                        <TranslatedText text={item.badge} />
+                      </span>
+                    )}
                     {item.location && (
                       <div className="absolute bottom-4 left-4 right-4 flex items-center gap-1.5 text-white/95 text-xs font-semibold">
                         <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -70,8 +75,15 @@ export default function ItemList({ items, category, title, description, icon: Ic
                 )}
                 <CardContent className="p-8 flex flex-col flex-1">
                   {!showCoverPhoto && (
-                    <div className={`w-16 h-16 ${item.listColor || 'bg-blue-50 text-blue-600'} rounded-2xl flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
-                      {getIcon()}
+                    <div className="flex items-center justify-between gap-3 mb-6">
+                      <div className={`w-16 h-16 ${item.listColor || 'bg-blue-50 text-blue-600'} rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
+                        {getIcon()}
+                      </div>
+                      {item.badge && (
+                        <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300/70 text-[11px] font-bold uppercase tracking-wider">
+                          <TranslatedText text={item.badge} />
+                        </span>
+                      )}
                     </div>
                   )}
                   <h3 className="text-2xl font-bold text-slate-900 mb-3">

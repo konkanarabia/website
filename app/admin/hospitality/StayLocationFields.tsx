@@ -1,6 +1,7 @@
 'use client';
 
 export interface StayLocationMetadata {
+  badge: string;
   location: string;
   address: string;
   phone: string;
@@ -24,6 +25,16 @@ export default function StayLocationFields({ values, onChange }: StayLocationFie
         Location, Check-In &amp; Google Maps
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="md:col-span-2">
+          <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Status Badge (Optional)</label>
+          <input
+            type="text"
+            className="w-full px-3 py-2 rounded-md border border-gray-300 text-sm outline-none bg-white"
+            placeholder="e.g. Upcoming 2027 • 4-Star Eco-Resort"
+            value={values.badge}
+            onChange={(e) => onChange('badge', e.target.value)}
+          />
+        </div>
         <div>
           <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Location Summary</label>
           <input

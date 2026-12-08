@@ -15,6 +15,7 @@ export async function deleteHospitality(id: number) {
   try {
     await Hospitality.findOneAndDelete({ id });
     revalidatePath('/admin');
+    revalidatePath('/');
     revalidatePath('/hospitality');
     revalidatePath('/enquiry/hospitality');
     revalidatePath(`/hospitality/${id}`);
@@ -114,6 +115,7 @@ export async function addHospitality(formData: FormData) {
     await newHospitality.save();
     
     revalidatePath('/admin');
+    revalidatePath('/');
     revalidatePath('/hospitality');
     revalidatePath('/enquiry/hospitality');
     return { success: true, id: newHospitality._id.toString() };
@@ -158,6 +160,7 @@ export async function updateHospitality(id: string | number, formData: FormData)
     if (!updated) throw new Error("Hospitality not found");
     
     revalidatePath('/admin');
+    revalidatePath('/');
     revalidatePath('/hospitality');
     revalidatePath('/enquiry/hospitality');
     revalidatePath(`/hospitality/${id}`);

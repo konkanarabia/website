@@ -9,8 +9,8 @@ export default async function SpecializedServices() {
   await dbConnect();
   
   // Fetch up to 1 item from each category for the spotlight section
-  const [stay] = await Hospitality.find().limit(1).lean();
-  const [food] = await Restaurant.find().limit(1).lean();
+  const [stay] = await Hospitality.find().sort({ id: 1 }).limit(1).lean();
+  const [food] = await Restaurant.find().sort({ id: 1 }).limit(1).lean();
 
   const services = [];
   if (stay) {

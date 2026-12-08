@@ -113,6 +113,12 @@ export default function DetailClient({ item, allItems, category, categoryTitle }
 
 			<div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
 				<div>
+					{item.badge && (
+						<span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300/70 text-xs font-bold uppercase tracking-wider mb-3">
+							<Sparkles className="w-3.5 h-3.5 text-amber-600" />
+							{item.badge}
+						</span>
+					)}
 					<h1 className="text-4xl font-bold text-slate-900">{item.name}</h1>
 					{(item.location || item.checkInTime || item.checkOutTime) && (
 						<div className="flex flex-wrap items-center gap-4 mt-2 text-sm text-slate-600">

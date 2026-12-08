@@ -28,6 +28,7 @@ import { useSearchParams } from "next/navigation";
 const DEFAULT_HOSPITALITY_OPTIONS = [
   "Siddhivinayak Devbag Beach Resort",
   "La Casa Royale, Devbag (Malvan)",
+  "Resort SuvarnKonkan Palace, Amboli (Upcoming 2027)",
   "Siddhivinayak Beach Resort Karul",
   "Siddhivinayak Homestay Malvan",
 ];

@@ -17,6 +17,7 @@ export default function NewHospitalityAdmin() {
     description: '',
     details: '',
     availabilityNotes: '',
+    badge: '',
     location: '',
     address: '',
     phone: '',

@@ -1,13 +1,4 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import dotenv from 'dotenv';
-import mongoose from 'mongoose';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, '..');
-
-dotenv.config({ path: path.join(rootDir, '.env') });
+import { upsertHospitality } from './lib/upsert-hospitality.mjs';
 
 const IMAGE_PATHS = [
   'https://res.cloudinary.com/dm2i0nggm/image/upload/v1796707773/hospitalitys/la-casa-royale/exterior-twilight.webp',
@@ -111,64 +102,7 @@ const HOTEL_DATA = {
   customLinkUrl: '',
 };
 
-function verifyPublicAssets() {
-  for (const imgPath of IMAGE_PATHS) {
-    if (imgPath.startsWith('http://') || imgPath.startsWith('https://')) continue;
-    const absPath = path.join(rootDir, 'public', imgPath.replace(/^\//, ''));
-    if (!fs.existsSync(absPath)) {
-      throw new Error(`Missing public image asset: ${absPath}`);
-    }
-  }
-}
-
-async function main() {
-  verifyPublicAssets();
-
-  const mongoUri = process.env.MONGO_URI;
-  if (!mongoUri) {
-    throw new Error('MONGO_URI is not set in .env');
-  }
-
-  await mongoose.connect(mongoUri, {
-    serverSelectionTimeoutMS: 8000,
-    connectTimeoutMS: 8000,
-  });
-
-  try {
-    const col = mongoose.connection.db.collection('hospitalities');
-    const existing = await col.findOne({ name: { $regex: /^la casa royale$/i } });
-    const now = new Date();
-
-    if (existing) {
-      await col.updateOne(
-        { _id: existing._id },
-        {
-          $set: {
-            ...HOTEL_DATA,
-            id: existing.id,
-            updatedAt: now,
-          },
-        },
-      );
-      console.log(`Updated existing hospitality record: id=${existing.id} (${HOTEL_DATA.name})`);
-    } else {
-      const last = await col.find().sort({ id: -1 }).limit(1).toArray();
-      const nextId = last[0]?.id ? Number(last[0].id) + 1 : 100;
-      const doc = {
-        ...HOTEL_DATA,
-        id: nextId,
-        createdAt: now,
-        updatedAt: now,
-      };
-      const result = await col.insertOne(doc);
-      console.log(`Inserted new hospitality record: id=${nextId}, _id=${result.insertedId}`);
-    }
-  } finally {
-    await mongoose.disconnect();
-  }
-}
-
-main().catch((err) => {
+upsertHospitality(HOTEL_DATA).catch((err) => {
   console.error(err.message || err);
   process.exit(1);
 });
