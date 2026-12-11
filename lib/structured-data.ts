@@ -47,8 +47,9 @@ export function getOrganizationSchema() {
       { '@type': 'Country', name: 'United Arab Emirates' },
     ],
     sameAs: [
-      'https://www.instagram.com/konkanarabia',
-      'https://www.facebook.com/konkanarabia',
+      'https://www.instagram.com/konkanarabiaholidays',
+      'https://www.facebook.com/konkanarabiahospitalitygroup',
+      'https://www.youtube.com/@KonkanArabiaholiday',
     ],
   };
 }

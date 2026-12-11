@@ -9,6 +9,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'Premium Event Management | Weddings, Corporate & Social Events',
   description: 'Memorable events tailored to your vision. From luxury destination weddings to professional corporate retreats, KonkanArabia manages every detail with excellence.',
+  alternates: { canonical: '/events' },
 };
 
 export default async function EventsPage() {

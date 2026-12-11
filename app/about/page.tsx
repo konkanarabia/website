@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 import Image from "next/image";
+import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import CertificateShowcase from "../components/certificate-showcase";
 import { Globe, Heart, Anchor, Utensils, Hotel, Compass, Quote, Award } from "lucide-react";
 import TranslatedText from "@/components/TranslatedText";
 
 export const metadata: Metadata = {
-  title: 'About Us | Connecting Konkan with Arabian Hospitality',
+  title: 'About Us — Connecting Konkan with Arabian Hospitality',
   description: 'Learn about the story of KonkanArabia. We bridge the unique cultures of Indias Konkan coast and the visionary hospitality of Dubai to create exceptional travel experiences.',
   keywords: 'KonkanArabia story, about us, Konkan hospitality, Dubai travel management, cultural bridge',
+  alternates: { canonical: '/about' },
 };
 
 export default function AboutPage() {
@@ -320,6 +322,38 @@ export default function AboutPage() {
         </div>
 
         <CertificateShowcase />
+
+        <div className="mt-16 rounded-3xl bg-slate-50 border border-slate-200/80 p-8 sm:p-10">
+          <div className="max-w-3xl mb-6">
+            <h3 className="text-2xl font-serif font-bold text-slate-900">
+              <TranslatedText text="Explore More About KonkanArabia" />
+            </h3>
+            <p className="text-slate-600 text-sm sm:text-base mt-1">
+              <TranslatedText text="Learn more about our heritage, long-term vision, statutory licenses, and regional offices." />
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { label: 'Our Story & Milestones', href: '/story' },
+              { label: 'Mission & Vision', href: '/mission-vision' },
+              { label: 'Leadership', href: '/leadership' },
+              { label: 'Board of Directors', href: '/board' },
+              { label: 'Our Team', href: '/team' },
+              { label: 'Staff Directory', href: '/directory' },
+              { label: 'Careers & Internships', href: '/careers' },
+              { label: 'Certifications & Licenses', href: '/certifications' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-2xl bg-white border border-slate-200 px-5 py-4 text-sm font-bold text-[#004e7c] hover:border-[#0066a1] hover:text-[#D9411A] transition-colors flex items-center justify-between"
+              >
+                <span>{item.label}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

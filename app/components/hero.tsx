@@ -372,6 +372,7 @@ export default function Hero() {
                   fill
                   className={`object-cover ${slide.objectPosition || "object-center"} transition-transform duration-1000 ease-out`}
                   priority={slide.priority}
+                  loading={!slide.priority && sIdx <= 1 ? "eager" : undefined}
                 />
                 {/* Cinematic multi-tier gradients */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/25" />

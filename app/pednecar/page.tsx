@@ -181,7 +181,7 @@ export default function PedneCarPage() {
               <div className="max-w-2xl bg-slate-950/75 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-white/10 shadow-2xl">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500 text-slate-950 rounded-full text-xs font-black uppercase tracking-widest mb-3">
                   <Award className="w-4 h-4" />
-                  <TranslatedText text="EST. 2010 • GOA BRANCH • GoiCar Head Office" />
+                  <TranslatedText text="EST. 2010 • GOA BRANCH • PedneCar Head Office" />
                 </div>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mb-2">
                   <TranslatedText text="PedneCar – Your Goa Travel Partner" />

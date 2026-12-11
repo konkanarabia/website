@@ -61,13 +61,19 @@ export default function EnquiryForm() {
     // Handle query parameters
     const params = new URLSearchParams(window.location.search);
     const service = params.get("service");
-    if (service) {
-      setFormData(prev => ({ ...prev, travelType: service }));
-      if (service === "hospitality") {
-        setFormData(prev => ({ ...prev, destination: "Siddhivinayak Devbag Beach Resort" }));
-      } else if (service === "food-beverages") {
-        setFormData(prev => ({ ...prev, destination: "Konkan Swad Restaurant" }));
-      }
+    const destinationParam = params.get("destination");
+    if (service || destinationParam) {
+      setFormData(prev => ({
+        ...prev,
+        ...(service ? { travelType: service } : {}),
+        ...(destinationParam
+          ? { destination: destinationParam }
+          : service === "hospitality"
+            ? { destination: "Siddhivinayak Devbag Beach Resort" }
+            : service === "food-beverages"
+              ? { destination: "Konkan Swad Restaurant" }
+              : {}),
+      }));
     }
   }, []);
   // Helper function to parse date strings to Date objects

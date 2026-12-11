@@ -28,8 +28,8 @@ export async function deleteHospitality(id: number) {
 export async function getHospitality() {
   // No database at build time (CI, local builds): prerender an empty list.
   if (!isMongoConfigured()) return [];
-  await dbConnect();
   try {
+    await dbConnect();
     const hospitality = await Hospitality.find().sort({ id: 1 }).lean();
     return JSON.parse(JSON.stringify(hospitality));
   } catch (error) {
@@ -38,9 +38,10 @@ export async function getHospitality() {
 }
 
 export async function getPaginatedHospitality(rawPage: number = 1, rawLimit: number = 9) {
+  if (!isMongoConfigured()) return { data: [], totalPages: 0, currentPage: 1, totalCount: 0 };
   const { page, limit } = clampPagination(rawPage, rawLimit);
-  await dbConnect();
   try {
+    await dbConnect();
     const skip = (page - 1) * limit;
     const items = await Hospitality.find().sort({ id: 1 }).skip(skip).limit(limit).lean();
     const total = await Hospitality.countDocuments();

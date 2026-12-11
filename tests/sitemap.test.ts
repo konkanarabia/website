@@ -37,10 +37,13 @@ describe('sitemap', () => {
     }
   });
 
-  it('leaves out admin, api, thank-you, dynamic and removed routes', async () => {
+  it('leaves out admin, api, portal, employee, partner, thank-you, dynamic and removed routes', async () => {
     const urls = (await sitemap()).map((e) => e.url);
     expect(urls.some((u) => u.includes('/admin'))).toBe(false);
     expect(urls.some((u) => u.includes('/api'))).toBe(false);
+    expect(urls.some((u) => u.includes('/portal'))).toBe(false);
+    expect(urls.some((u) => u.includes('/employee'))).toBe(false);
+    expect(urls.some((u) => u.includes('/partner/'))).toBe(false);
     expect(urls).not.toContain(`${BASE}/thank-you`);
     expect(urls).not.toContain(`${BASE}/hotels`);
     expect(urls.some((u) => u.includes('['))).toBe(false);

@@ -14,7 +14,9 @@ import { getHomeFAQSchema, getLocalBusinessSchema } from '@/lib/structured-data'
 import { jsonLd } from '@/lib/json-ld';
 
 export const metadata: Metadata = {
-  title: 'KonkanArabia Hospitality & Holiday Group | Luxury Tours, Goa Taxi & Travel',
+  title: {
+    absolute: 'KonkanArabia Hospitality & Holiday Group | Luxury Tours, Goa Taxi & Travel',
+  },
   description: 'Premier hospitality and travel management in India and UAE. Curated Dubai luxury holidays, PedneCar Goa tourist taxi rentals, visa processing, resort bookings, and coastal restaurant franchises.',
   alternates: {
     canonical: '/',
