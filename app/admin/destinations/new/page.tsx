@@ -341,7 +341,7 @@ export default function NewDestinationAdmin() {
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0" />
                   <input 
                     type="text" 
-                    className="flex-1 px-3 py-2 rounded-md border border-gray-300 text-sm focus:ring-1 focus:ring-blue-500 outline-none bg-white"
+                    className="min-w-0 flex-1 px-3 py-2 rounded-md border border-gray-300 text-sm focus:ring-1 focus:ring-blue-500 outline-none bg-white"
                     placeholder={`Add ${type.slice(0, -1)}`}
                     value={item}
                     onChange={(e) => handleListChange(type, idx, e.target.value)}

@@ -195,7 +195,7 @@ export default function AdminCareersClient({
             Manage verified live vacancies, internships, and applicant resume submissions.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button
             type="button"
             variant={activeTab === 'jobs' ? 'default' : 'outline'}
