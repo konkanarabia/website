@@ -24,7 +24,7 @@ export default function TravelDocumentsChecklistPage() {
           { label: 'Documents Checklist', href: '/holidays/documents-checklist' },
         ]}
         actions={[
-          { label: 'Visa Assistance Desk', href: '/holidays/visa-assistance' },
+          { label: 'Visa Assistance Desk', href: '/visas' },
           { label: 'Booking Terms', href: '/booking-terms', variant: 'secondary' },
         ]}
       />

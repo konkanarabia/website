@@ -23,7 +23,7 @@ export default function PedneCarFareCalculatorPage() {
         ]}
         imageSrc="/vehicles/pednecar-toyota-rumion.jpg"
         actions={[
-          { label: 'View Vehicle Fleet', href: '/pednecar/fleet', variant: 'secondary' },
+          { label: 'View Vehicle Fleet', href: '/vehicles', variant: 'secondary' },
         ]}
       />
 

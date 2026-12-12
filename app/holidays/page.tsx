@@ -9,7 +9,6 @@ import {
   Heart,
   Map,
   Plane,
-  Shield,
   Users,
 } from 'lucide-react';
 import PageBanner from '@/components/site/PageBanner';
@@ -24,76 +23,58 @@ export const metadata: Metadata = {
 
 const HOLIDAY_CATEGORIES = [
   {
-    title: 'Domestic Tours',
-    desc: 'Konkan, Devbag, Goa, Kerala backwaters, Kashmir, Rajasthan, Golden Triangle & Northeast India.',
-    href: '/holidays/domestic',
+    title: 'Domestic & International Packages',
+    desc: 'Browse curated Konkan, Goa, Kerala, Kashmir, Rajasthan, Dubai, Vietnam, Europe & Maldives tour packages.',
+    href: '/destinations',
     icon: Map,
   },
   {
-    title: 'International Tours',
-    desc: 'Dubai, Europe hubs, Vietnam, Thailand, Bali, Maldives, Sri Lanka, Georgia & Japan.',
-    href: '/holidays/international',
-    icon: Globe,
-  },
-  {
-    title: 'Group Tours',
-    desc: 'Managed group departures with flight coordination, local guides & hotel logistics.',
-    href: '/holidays/group',
-    icon: Users,
-  },
-  {
-    title: 'Honeymoon Packages',
-    desc: 'Scenic beach & mountain sanctuaries in Maldives, Bali, Goa, Konkan & Europe.',
-    href: '/holidays/honeymoon',
-    icon: Heart,
-  },
-  {
-    title: 'Family Packages',
-    desc: 'Comfortable multi-generational vacations with verified family suites and private transport.',
-    href: '/holidays/family',
-    icon: Users,
-  },
-  {
-    title: 'Corporate Tours',
-    desc: 'Executive offsites, dealer conferences, and team incentive retreats across India & UAE.',
-    href: '/holidays/corporate',
-    icon: Briefcase,
-  },
-  {
-    title: 'Destination Weddings',
-    desc: 'Coastal Konkan, Goa & royal Rajasthan celebration venues with guest room blocks.',
-    href: '/holidays/destination-weddings',
-    icon: Heart,
-  },
-  {
     title: 'Custom Tour Builder',
-    desc: 'Build a bespoke day-by-day route matching your preferred pace, hotels, and budget.',
+    desc: 'Design a bespoke day-by-day route matching your preferred dates, hotel tier, and budget.',
     href: '/holidays/custom-tours',
     icon: Compass,
   },
   {
-    title: 'Visa Assistance',
+    title: 'Group & Corporate Tours',
+    desc: 'Managed group departures, dealer conferences & team offsites across India and UAE.',
+    href: '/enquiry?service=group-tour&destination=Group%20Tour%20Package',
+    icon: Users,
+  },
+  {
+    title: 'Honeymoon & Family Getaways',
+    desc: 'Romantic beach retreats, houseboats & multi-generational vacations with private transport.',
+    href: '/enquiry?service=honeymoon-family&destination=Honeymoon%20or%20Family%20Holiday',
+    icon: Heart,
+  },
+  {
+    title: 'Destination Weddings & Events',
+    desc: 'Coastal Konkan, Goa & heritage resort celebrations with full hospitality logistics.',
+    href: '/events',
+    icon: Gift,
+  },
+  {
+    title: 'Visa Processing Services',
     desc: 'UAE / Dubai tourist visas and international travel documentation guidance.',
-    href: '/holidays/visa-assistance',
+    href: '/visas',
     icon: Plane,
   },
   {
-    title: 'Travel Insurance Info',
-    desc: 'Medical, cancellation & baggage protection guidance for international departures.',
-    href: '/holidays/travel-insurance',
-    icon: Shield,
-  },
-  {
-    title: 'Documents Checklist',
-    desc: 'Interactive pre-departure checklist for passports, visas, IDs & airport pickups.',
+    title: 'Documents & Pre-Departure Checklist',
+    desc: 'Interactive readiness checklist for passports, visas, insurance & airport pickups.',
     href: '/holidays/documents-checklist',
     icon: FileCheck2,
   },
   {
-    title: 'Special Offers',
-    desc: 'Browse current highlighted routes and seasonal package enquiries.',
-    href: '/holidays/offers',
-    icon: Gift,
+    title: 'India–Europe Luxury Tours',
+    desc: 'Curated European itineraries through our strategic Travel Studio by Eva Pérez alliance.',
+    href: '/europe-joint-venture',
+    icon: Globe,
+  },
+  {
+    title: 'Corporate Travel Desk',
+    desc: 'GST-compliant business travel, executive flights & Dubai corporate hotel coordination.',
+    href: '/corporate',
+    icon: Briefcase,
   },
 ];
 
