@@ -9,6 +9,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'Authentic Malvani & Goan Cuisine | Konkan Swad Restaurant',
   description: 'Savor the freshest seafood and traditional flavors of the Konkan coast. Our managed restaurants bring you the best of Malvani and Goan culinary heritage.',
+  alternates: { canonical: '/restaurants' },
 };
 
 export default async function RestaurantsPage() {

@@ -6,215 +6,375 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, Phone, Mail } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, Mail, User } from "lucide-react";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { BrandName } from "@/components/BrandName";
 import { useI18n } from "@/lib/i18n-provider";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "./social-icons";
 import { ease, spring } from "@/lib/motion";
 
+interface NavSubItem {
+  name: string;
+  href: string;
+}
+
+interface NavGroup {
+  key: string;
+  name: string;
+  href: string;
+  subItems?: NavSubItem[];
+}
+
 export default function Header() {
   const { t } = useI18n();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false);
-  const [isMobileServicesDropdownOpen, setIsMobileServicesDropdownOpen] =
-    useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileOpenGroup, setMobileOpenGroup] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const pathname = usePathname();
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
-  const mobileDropdownRef = useRef<HTMLDivElement | null>(null);
-
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
-  const toggleServicesDropdown = () => {
-    setIsServicesDropdownOpen(!isServicesDropdownOpen);
-  };
-
-  const toggleMobileServicesDropdown = () => {
-    setIsMobileServicesDropdownOpen(!isMobileServicesDropdownOpen);
-  };
+  const navContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+      setIsScrolled(window.scrollY > 20);
+    };
+    const handleClickOutside = (event: MouseEvent) => {
+      if (navContainerRef.current && !navContainerRef.current.contains(event.target as Node)) {
+        setOpenDropdown(null);
       }
     };
-
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsServicesDropdownOpen(false);
-      }
-      if (
-        mobileDropdownRef.current &&
-        !mobileDropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsMobileServicesDropdownOpen(false);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenDropdown(null);
+        setIsMobileMenuOpen(false);
       }
     };
 
     window.addEventListener("scroll", handleScroll);
     document.addEventListener("mousedown", handleClickOutside);
-
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
-  // "Services" has no page of its own, so it is active on any of its sub-pages.
-  const isServiceActive = (subItems?: { href: string }[]) =>
-    !!subItems?.some((s) => pathname === s.href || pathname.startsWith(`${s.href}/`));
+  // Close menus on route change
+  useEffect(() => {
+    setOpenDropdown(null);
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
 
-  const navItems = [
-    { name: t('home'), href: "/" },
-    { name: t('about'), href: "/about" },
+  const navGroups: NavGroup[] = [
+    { key: "home", name: t("home"), href: "/" },
     {
-      name: t('services'),
-      href: "/services",
-      dropdown: true,
+      key: "about",
+      name: "About Us",
+      href: "/about",
       subItems: [
-        { name: t('holiday_packages'), href: "/destinations" },
-        { name: t('vehicle_rental'), href: "/vehicles" },
-        { name: t('visa_services'), href: "/visas" },
-        { name: t('event_management'), href: "/events" },
-        { name: t('hospitality_stays'), href: "/hospitality" },
-        { name: t('dining_restaurants'), href: "/restaurants" },
-        { name: t('franchise_opportunities'), href: "/franchise" },
+        { name: "Company Overview", href: "/about" },
+        { name: "Our Story", href: "/story" },
+        { name: "Mission & Vision", href: "/mission-vision" },
+        { name: "Board of Directors", href: "/board" },
+        { name: "Leadership & Team", href: "/team" },
+        { name: "Careers & Internships", href: "/careers" },
+        { name: "Certifications & Licenses", href: "/certifications" },
       ],
     },
-    { name: 'PedneCar', href: "/pednecar" },
-    { name: t('our_partners'), href: "/partners" },
-    { name: t('europe_jv'), href: "/europe-joint-venture" },
-    { name: t('franchise_offer'), href: "/franchise" },
-    { name: t('contact'), href: "/contact" },
+    {
+      key: "holidays",
+      name: "Holidays",
+      href: "/holidays",
+      subItems: [
+        { name: "Holidays Hub", href: "/holidays" },
+        { name: "All Tour Packages", href: "/destinations" },
+        { name: "Custom Tour Builder", href: "/holidays/custom-tours" },
+        { name: "Visa Services", href: "/visas" },
+        { name: "Documents Checklist", href: "/holidays/documents-checklist" },
+      ],
+    },
+    {
+      key: "pednecar",
+      name: "PedneCar",
+      href: "/pednecar",
+      subItems: [
+        { name: "PedneCar Goa Hub", href: "/pednecar" },
+        { name: "Vehicle Fleet", href: "/vehicles" },
+        { name: "Fare Calculator", href: "/pednecar/fare-calculator" },
+        { name: "Book a Tourist Taxi", href: "/enquiry/vehicle-rental" },
+      ],
+    },
+    {
+      key: "hospitality",
+      name: "Hospitality",
+      href: "/hospitality",
+      subItems: [
+        { name: "Hotels & Resorts", href: "/hospitality" },
+        { name: t("dining_restaurants"), href: "/restaurants" },
+        { name: "Events & Weddings", href: "/events" },
+        { name: "Stay Enquiry", href: "/enquiry/hospitality" },
+      ],
+    },
+    {
+      key: "franchise",
+      name: t("franchise"),
+      href: "/franchise",
+      subItems: [
+        { name: t("franchise_opportunities"), href: "/franchise" },
+        { name: "Apply Online", href: "/franchise/apply" },
+        { name: "Track Application", href: "/franchise/track" },
+        { name: "Franchise Terms", href: "/franchise-terms" },
+      ],
+    },
+    {
+      key: "corporate",
+      name: "Corporate",
+      href: "/corporate",
+      subItems: [
+        { name: "Corporate Division", href: "/corporate" },
+        { name: "B2B Partnerships", href: "/corporate/partnerships" },
+        { name: t("europe_jv"), href: "/europe-joint-venture" },
+        { name: t("our_partners"), href: "/partners" },
+      ],
+    },
+    {
+      key: "resources",
+      name: "Resources",
+      href: "/blog",
+      subItems: [
+        { name: "Travel Blog", href: "/blog" },
+        { name: "Company Gallery", href: "/gallery" },
+        { name: "News & Updates", href: "/news" },
+        { name: "Testimonials", href: "/testimonials" },
+        { name: "FAQs", href: "/faqs" },
+        { name: "Contact Directory", href: "/contact-directory" },
+      ],
+    },
+    { key: "contact", name: "Contact Us", href: "/contact" },
   ];
+
+  const isGroupActive = (group: NavGroup) => {
+    if (group.href === "/") return pathname === "/";
+    if (pathname === group.href || pathname.startsWith(`${group.href}/`)) return true;
+    return Boolean(
+      group.subItems?.some((s) => {
+        const cleanHref = s.href.split("?")[0];
+        return pathname === cleanHref || (cleanHref !== "/" && pathname.startsWith(`${cleanHref}/`));
+      }),
+    );
+  };
 
   return (
     <>
-      <div className="bg-[#004e7c] py-2 text-white hidden md:block">
-        <div className="container mx-auto px-4 flex justify-between items-center text-xs">
-          <div className="text-[11px] sm:text-[12px] flex items-center flex-wrap gap-y-2 font-medium">
-            <span className="flex items-center mr-4 sm:mr-6 whitespace-nowrap text-white/90">
-              <Phone className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1.5 sm:mr-2 text-amber-300" /> 
-              <span className="hidden xs:inline">+91-9370528517 | PedneCar: +91 86258 07465 | 9326380922 | +971-555995260</span>
-              <span className="xs:hidden">+91 9370528517</span>
-            </span>
+      {/* Top Concierge & Executive Action Bar */}
+      <div className="hidden lg:block bg-[#003b5e] border-b border-white/10 text-white">
+        <div className="container mx-auto px-4 max-w-[1536px] h-9 flex items-center justify-between gap-4 text-[11.5px] whitespace-nowrap">
+          {/* Left: Concierge Contact Links */}
+          <div className="flex items-center gap-3 min-w-0 font-medium text-white/90">
+            <a
+              href="tel:+919370528517"
+              className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors shrink-0"
+            >
+              <Phone className="h-3 w-3 text-amber-400 shrink-0" />
+              <span>+91 93705 28517</span>
+            </a>
+            <span className="h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
+            <a
+              href="tel:+918625807465"
+              className="hover:text-amber-300 transition-colors shrink-0"
+            >
+              PedneCar Goa: +91 86258 07465
+            </a>
+            <span className="hidden 2xl:inline-block h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
+            <a
+              href="tel:+971555995260"
+              className="hidden 2xl:inline hover:text-amber-300 transition-colors shrink-0"
+            >
+              Dubai: +971 55599 5260
+            </a>
+            <span className="hidden xl:inline-block h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
             <a
               href="mailto:bookings@konkanarabiahospitalitygroup.com"
-              className="flex items-center min-w-0 text-white/90 hover:text-white"
+              className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors min-w-0"
+              title="bookings@konkanarabiahospitalitygroup.com"
             >
-              <Mail className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1.5 sm:mr-2 text-amber-300 shrink-0" />
-              <span className="break-all text-[10px] sm:text-xs">bookings@konkanarabiahospitalitygroup.com</span>
+              <Mail className="h-3 w-3 text-amber-400 shrink-0" />
+              <span className="hidden xl:inline truncate max-w-[260px]">
+                bookings@konkanarabiahospitalitygroup.com
+              </span>
+              <span className="xl:hidden">Concierge Desk</span>
             </a>
           </div>
-          <div className="flex space-x-3 items-center">
-            <LocaleSwitcher className="mr-2" />
+
+          {/* Right: Editorial Quick Actions, Locale, Socials & Customer Portal */}
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-3 font-medium">
+              <Link
+                href="/contact"
+                className="text-white/85 hover:text-white transition-colors"
+              >
+                Get a Quote
+              </Link>
+              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+              <Link
+                href="/partner/register"
+                className="text-white/85 hover:text-white transition-colors"
+              >
+                Become a Partner
+              </Link>
+              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+              <Link
+                href="/franchise"
+                className="text-amber-300 hover:text-amber-200 font-semibold transition-colors"
+              >
+                Franchise Enquiry
+              </Link>
+              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+              <Link
+                href="/careers"
+                className="text-white/85 hover:text-white transition-colors"
+              >
+                Careers
+              </Link>
+            </div>
+
+            <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
+
+            <div className="flex items-center gap-1">
+              <LocaleSwitcher className="h-7 w-7 rounded-md text-white/85 hover:text-white hover:bg-white/15" />
+              <Link
+                href="https://www.facebook.com/konkanarabiahospitalitygroup"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-7 w-7 rounded-md flex items-center justify-center text-white/75 hover:text-white hover:bg-white/15 transition-colors"
+                aria-label="Facebook"
+                title="Facebook"
+              >
+                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                  <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.7V22h3.4z" />
+                </svg>
+              </Link>
+              <Link
+                href="https://www.instagram.com/konkanarabiaholidays"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-7 w-7 rounded-md flex items-center justify-center text-white/75 hover:text-white hover:bg-white/15 transition-colors"
+                aria-label="Instagram"
+                title="Instagram"
+              >
+                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current" strokeWidth="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </Link>
+              <Link
+                href="https://www.youtube.com/@KonkanArabiaholiday"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-7 w-7 rounded-md flex items-center justify-center text-white/75 hover:text-white hover:bg-white/15 transition-colors"
+                aria-label="YouTube"
+                title="YouTube"
+              >
+                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                  <path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29.4 29.4 0 0 0 1 12a29.4 29.4 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29.4 29.4 0 0 0 23 12a29.4 29.4 0 0 0-.5-4.8zM9.8 15.1V8.9l5.5 3.1-5.5 3.1z" />
+                </svg>
+              </Link>
+            </div>
+
             <Link
-              href="https://www.facebook.com/konkanarabiahospitalitygroup"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:scale-110 transition-transform flex items-center justify-center"
-              title="Facebook"
+              href="/portal/login"
+              className="inline-flex items-center gap-1.5 rounded-md bg-white/12 hover:bg-white text-white hover:text-[#003b5e] border border-white/20 px-2.5 py-1 text-[11px] font-semibold tracking-wide transition-colors"
             >
-              <FacebookIcon size={18} className="w-[18px] h-[18px]" />
-            </Link>
-            <Link
-              href="https://www.instagram.com/konkanarabiaholidays"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:scale-110 transition-transform flex items-center justify-center"
-              title="Instagram"
-            >
-              <InstagramIcon size={18} className="w-[18px] h-[18px]" />
-            </Link>
-            <Link
-              href="https://www.youtube.com/@KonkanArabiaholiday"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:scale-110 transition-transform flex items-center justify-center"
-              title="YouTube"
-            >
-              <YoutubeIcon size={18} className="w-[18px] h-[18px]" />
+              <User className="h-3 w-3" />
+              <span>Customer Portal</span>
             </Link>
           </div>
         </div>
       </div>
 
+      {/* Main Navigation Header */}
       <header
-        className={`bg-white relative ${
-          isScrolled ? "shadow-md sticky top-0 z-50 py-0" : "py-1"
+        className={`relative ${
+          isScrolled ? "bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50 py-0.5" : "bg-white py-1.5"
         } transition-all duration-300 border-b border-slate-100`}
       >
-        <div className="container mx-auto px-3 sm:px-4 flex justify-between items-center relative max-w-[1536px]">
-          <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group transition-all duration-300 flex-shrink-0 mr-2 xl:mr-4">
-            <motion.div 
+        <div
+          ref={navContainerRef}
+          className="container mx-auto px-3 sm:px-4 flex justify-between items-center relative max-w-[1536px]"
+        >
+          <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group transition-all duration-300 flex-shrink-0 mr-2 xl:mr-3">
+            <motion.div
               whileHover={{ scale: 1.05 }}
               transition={spring}
               className="relative flex-shrink-0"
             >
-                <Image
-                  src="/logo/KonkanArabia-New-Logo.webp"
-                  alt="KonkanArabia Logo"
-                  width={88}
-                  height={88}
-                  className="relative z-10 w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] xl:w-[82px] xl:h-[82px] object-contain px-1"
-                  style={{ height: "auto" }}
-                />
+              <Image
+                src="/logo/KonkanArabia-New-Logo.webp"
+                alt="KonkanArabia Logo"
+                width={82}
+                height={82}
+                className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 xl:w-[76px] xl:h-[76px] object-contain px-1"
+                style={{ height: "auto" }}
+              />
             </motion.div>
             <div className="flex flex-col justify-center flex-shrink-0">
               <div className="flex flex-col items-center sm:items-start">
                 <div className="flex items-center w-full min-w-0">
-                  <div className="h-[1px] hidden xs:block xs:flex-none xs:w-3 sm:w-6 bg-[#00558a]/30"></div>
-                  <span className="px-1 xs:px-1.5 text-[8px] xs:text-[9px] sm:text-[10px] md:text-[10.5px] text-[#00558a] font-serif italic font-bold tracking-wider whitespace-nowrap leading-none uppercase">
-                    {t('slogan1')}
+                  <div className="h-[1px] hidden xs:block xs:flex-none xs:w-2.5 sm:w-5 bg-[#00558a]/30" />
+                  <span className="px-1 text-[7.5px] xs:text-[8.5px] sm:text-[9.5px] text-[#00558a] font-serif italic font-bold tracking-wider whitespace-nowrap leading-none uppercase">
+                    {t("slogan1")}
                   </span>
-                  <div className="h-[1px] hidden xs:block xs:flex-none xs:w-3 sm:w-6 bg-[#00558a]/30"></div>
+                  <div className="h-[1px] hidden xs:block xs:flex-none xs:w-2.5 sm:w-5 bg-[#00558a]/30" />
                 </div>
                 <div className="flex items-center gap-0.5 leading-none mt-1 sm:mt-0.5">
-                  <BrandName className="text-base xs:text-lg sm:text-xl md:text-2xl font-serif font-black tracking-tight" />
+                  <BrandName className="text-base xs:text-lg sm:text-xl xl:text-2xl font-serif font-black tracking-tight" />
                   <span className="text-[8px] sm:text-[9px] font-sans font-semibold text-[#BF840E] self-start mt-0.5">®</span>
                 </div>
               </div>
               <div className="flex flex-col mt-0.5 min-w-0">
-                <div className="h-[1.5px] w-full bg-gradient-to-r from-[#D9411A]/60 via-[#BF840E]/60 to-[#00558a]/60 rounded-full overflow-hidden">
-                </div>
-                <span suppressHydrationWarning className="text-[7px] xxs:text-[7.5px] sm:text-[8.5px] md:text-[9.5px] font-sans font-bold text-[#004e7c] tracking-[0.02em] xs:tracking-[0.04em] sm:tracking-[0.06em] uppercase mt-0.5 leading-tight sm:leading-none whitespace-nowrap">
-                  &#123; {t('slogan2')} &#125;
+                <div className="h-[1.5px] w-full bg-gradient-to-r from-[#D9411A]/60 via-[#BF840E]/60 to-[#00558a]/60 rounded-full overflow-hidden" />
+                <span
+                  suppressHydrationWarning
+                  className="text-[7px] sm:text-[8px] md:text-[9px] font-sans font-bold text-[#004e7c] tracking-[0.03em] sm:tracking-[0.05em] uppercase mt-0.5 leading-none whitespace-nowrap"
+                >
+                  &#123; {t("slogan2")} &#125;
                 </span>
               </div>
             </div>
           </Link>
 
-          <div className="flex items-center justify-end flex-shrink-0 min-w-0 gap-1.5 xl:gap-3">
-            {/* Desktop Navigation with animated hover indicator pill (freshcart-landing layoutId pattern) */}
-            <nav 
-              className="hidden lg:block flex-shrink-0" 
+          <div className="flex items-center justify-end flex-shrink-0 min-w-0 gap-1.5 xl:gap-2">
+            {/* Desktop 9-Item Navigation */}
+            <nav
+              aria-label="Primary Navigation"
+              className="hidden lg:block flex-shrink-0"
               suppressHydrationWarning
-              onMouseLeave={() => setHoveredNav(null)}
+              onMouseLeave={() => {
+                setHoveredNav(null);
+              }}
             >
-              <ul className="flex items-center gap-0.5 xl:gap-1 2xl:gap-2">
-                {navItems.map((item) => {
-                  const isActive = item.dropdown 
-                    ? isServiceActive(item.subItems)
-                    : pathname === item.href;
+              <ul className="flex items-center gap-0.5 xl:gap-1">
+                {navGroups.map((group) => {
+                  const isActive = isGroupActive(group);
+                  const isDropdownOpen = openDropdown === group.key;
 
                   return (
-                    <li 
-                      key={item.href} 
+                    <li
+                      key={group.key}
                       className="relative flex-shrink-0"
-                      onMouseEnter={() => setHoveredNav(item.href)}
+                      onMouseEnter={() => {
+                        setHoveredNav(group.key);
+                        if (group.subItems) setOpenDropdown(group.key);
+                        else setOpenDropdown(null);
+                      }}
+                      onMouseLeave={() => {
+                        if (openDropdown === group.key) setOpenDropdown(null);
+                      }}
                     >
-                      {/* Shared layoutId hover pill */}
-                      {hoveredNav === item.href && (
+                      {hoveredNav === group.key && (
                         <motion.span
                           layoutId="nav-pill"
                           transition={{
@@ -226,61 +386,66 @@ export default function Header() {
                         />
                       )}
 
-                      {item.dropdown ? (
-                        <div ref={dropdownRef} className="relative">
+                      {group.subItems ? (
+                        <div className="relative">
                           <button
-                            onClick={toggleServicesDropdown}
-                            className={`flex items-center text-[11.5px] xl:text-[13px] 2xl:text-[14.5px] font-medium px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
+                            type="button"
+                            aria-expanded={isDropdownOpen}
+                            aria-haspopup="menu"
+                            onClick={() =>
+                              setOpenDropdown((prev) => (prev === group.key ? null : group.key))
+                            }
+                            className={`flex items-center text-[11px] xl:text-[12.5px] 2xl:text-[13.5px] font-medium px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                               isActive
                                 ? "text-[#D9411A] bg-amber-50/90 font-bold border border-amber-300/70"
                                 : "text-[#004e7c] hover:text-[#D9411A]"
                             }`}
                           >
-                            {item.name}
+                            <span>{group.name}</span>
                             <ChevronDown
-                              className={`ml-1 h-3 w-3 xl:h-3.5 xl:w-3.5 transition-transform duration-200 ${
-                                isServicesDropdownOpen ? "rotate-180" : ""
+                              className={`ml-0.5 h-3 w-3 transition-transform duration-200 ${
+                                isDropdownOpen ? "rotate-180" : ""
                               }`}
                             />
                           </button>
-                          
+
                           <AnimatePresence>
-                            {isServicesDropdownOpen && (
+                            {isDropdownOpen && (
                               <motion.div
+                                role="menu"
                                 initial={{ opacity: 0, y: 8, scale: 0.98 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                                transition={{ duration: 0.2, ease }}
-                                className="absolute top-full right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl py-2 z-[100] border border-slate-100 overflow-hidden"
+                                transition={{ duration: 0.18, ease }}
+                                className="absolute top-full right-0 pt-2 w-60 z-[100]"
                               >
-                                {item.subItems.map((subItem) => (
-                                  <Link
-                                    key={subItem.name}
-                                    href={subItem.href}
-                                    className="block px-4 py-2.5 text-sm text-[#004e7c] hover:bg-[#00558a] hover:text-white font-medium transition-colors whitespace-nowrap"
-                                    onClick={() => setIsServicesDropdownOpen(false)}
-                                  >
-                                    {subItem.name}
-                                  </Link>
-                                ))}
+                                <div className="bg-white rounded-2xl shadow-2xl py-2 border border-slate-100 overflow-hidden">
+                                  {group.subItems.map((subItem) => (
+                                    <Link
+                                      key={subItem.href + subItem.name}
+                                      href={subItem.href}
+                                      role="menuitem"
+                                      className="block px-4 py-2.5 text-sm text-[#004e7c] hover:bg-[#00558a] hover:text-white font-medium transition-colors whitespace-nowrap"
+                                      onClick={() => setOpenDropdown(null)}
+                                    >
+                                      {subItem.name}
+                                    </Link>
+                                  ))}
+                                </div>
                               </motion.div>
                             )}
                           </AnimatePresence>
                         </div>
                       ) : (
                         <Link
-                          href={item.href}
-                          className={`text-[11.5px] xl:text-[13px] 2xl:text-[14.5px] font-medium px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg transition-colors block whitespace-nowrap ${
-                            item.href === "/europe-joint-venture"
-                              ? isActive
-                                ? "bg-gradient-to-r from-[#D9411A] to-[#BF840E] text-white font-bold shadow-sm"
-                                : "bg-amber-500/10 text-amber-800 hover:bg-amber-500/20 border border-amber-300/80 font-semibold"
-                              : isActive
+                          href={group.href}
+                          className={`text-[11px] xl:text-[12.5px] 2xl:text-[13.5px] font-medium px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-lg transition-colors block whitespace-nowrap ${
+                            isActive
                               ? "text-[#D9411A] bg-amber-50/90 font-bold border border-amber-300/70"
                               : "text-[#004e7c] hover:text-[#D9411A]"
                           }`}
                         >
-                          {item.name}
+                          {group.name}
                         </Link>
                       )}
                     </li>
@@ -289,133 +454,142 @@ export default function Header() {
               </ul>
             </nav>
 
-            <Link href="/enquiry" className="hidden lg:block flex-shrink-0 ml-1">
-              <motion.div
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                transition={spring}
-              >
-                <Button
-                  className="bg-[#00558a] hover:bg-[#00406c] text-white font-bold px-3 xl:px-4 py-2 rounded-xl shadow-md shadow-blue-900/10 transition-all text-[11px] xl:text-xs 2xl:text-sm whitespace-nowrap cursor-pointer"
-                >
-                  {t('enquire_now')}
+            <Link href="/enquiry" className="hidden sm:block flex-shrink-0 ml-1">
+              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} transition={spring}>
+                <Button className="bg-gradient-to-r from-[#D9411A] to-[#BF840E] hover:from-[#b93514] hover:to-[#9c6a0b] text-white font-bold px-3 xl:px-4 py-2 rounded-xl shadow-md transition-all text-xs 2xl:text-sm whitespace-nowrap cursor-pointer">
+                  Book Now
                 </Button>
               </motion.div>
             </Link>
 
-            <motion.div
-              whileTap={{ scale: 0.9 }}
-              transition={spring}
-            >
+            <motion.div whileTap={{ scale: 0.9 }} transition={spring}>
               <Button
                 variant="ghost"
                 size="icon"
-                className="lg:hidden ml-2 sm:ml-4 text-[#004e7c]"
-                onClick={toggleMobileMenu}
+                className="lg:hidden ml-1 text-[#004e7c]"
+                onClick={() => setIsMobileMenuOpen((prev) => !prev)}
                 aria-label="Toggle navigation menu"
+                aria-expanded={isMobileMenuOpen}
               >
                 {isMobileMenuOpen ? (
                   <X className="h-6 w-6 text-[#004e7c]" />
                 ) : (
                   <Menu className="h-6 w-6 text-[#004e7c]" />
                 )}
-                <span className="sr-only">Toggle menu</span>
               </Button>
             </motion.div>
           </div>
         </div>
 
-        {/* Animated Mobile Drawer with AnimatePresence & Spring physics */}
+        {/* Animated Mobile / Tablet Drawer */}
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.35, ease }}
+              transition={{ duration: 0.3, ease }}
               className="lg:hidden overflow-hidden border-t border-slate-100"
             >
-              <nav className="bg-white px-4 pt-3 pb-6 shadow-2xl" suppressHydrationWarning>
-                <ul className="space-y-2">
-                  {navItems.map((item) => (
-                    <li key={item.href}>
-                      {item.dropdown ? (
-                        <div
-                          ref={mobileDropdownRef}
-                          className="border-b border-slate-100 pb-2"
-                        >
-                          <button
-                            onClick={toggleMobileServicesDropdown}
-                            className={`flex items-center justify-between w-full py-2.5 text-left font-medium transition-colors ${
-                              isServiceActive(item.subItems)
-                                ? "font-semibold text-[#D9411A]"
-                                : "text-[#004e7c]"
-                            }`}
-                          >
-                            <span>{item.name}</span>
-                            <ChevronDown
-                              className={`ml-1 h-4 w-4 transition-transform ${
-                                isMobileServicesDropdownOpen ? "rotate-180" : ""
+              <nav aria-label="Mobile Navigation" className="bg-white px-4 pt-3 pb-6 shadow-2xl max-h-[82vh] overflow-y-auto" suppressHydrationWarning>
+                <ul className="space-y-1.5">
+                  {navGroups.map((group) => {
+                    const isOpen = mobileOpenGroup === group.key;
+                    const active = isGroupActive(group);
+
+                    return (
+                      <li key={group.key} className="border-b border-slate-100 pb-1.5">
+                        {group.subItems ? (
+                          <div>
+                            <button
+                              type="button"
+                              aria-expanded={isOpen}
+                              onClick={() =>
+                                setMobileOpenGroup((prev) => (prev === group.key ? null : group.key))
+                              }
+                              className={`flex items-center justify-between w-full py-2.5 text-left font-semibold transition-colors ${
+                                active ? "text-[#D9411A]" : "text-[#004e7c]"
                               }`}
-                            />
-                          </button>
-                          <AnimatePresence>
-                            {isMobileServicesDropdownOpen && (
-                              <motion.div
-                                initial={{ opacity: 0, height: 0 }}
-                                animate={{ opacity: 1, height: "auto" }}
-                                exit={{ opacity: 0, height: 0 }}
-                                transition={{ duration: 0.25, ease }}
-                                className="pl-4 mt-1 space-y-1.5 border-l-2 border-amber-400/40 my-1 overflow-hidden"
-                              >
-                                {item.subItems.map((subItem) => (
-                                  <Link
-                                    key={subItem.name}
-                                    href={subItem.href}
-                                    className="block py-2 text-sm text-[#004e7c] hover:text-[#D9411A] font-medium"
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                  >
-                                    {subItem.name}
-                                  </Link>
-                                ))}
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      ) : (
-                        <Link
-                          href={item.href}
-                          className={`block py-2.5 transition-all ${
-                            item.href === "/europe-joint-venture"
-                              ? "bg-amber-500/10 text-amber-800 font-bold border border-amber-300/80 rounded-xl px-3.5 py-2.5 my-1 flex items-center justify-between shadow-xs"
-                              : pathname === item.href
-                              ? "font-bold text-[#D9411A] border-b border-slate-100"
-                              : "text-[#004e7c] border-b border-slate-100"
-                          }`}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          <span>{item.name}</span>
-                          {item.href === "/europe-joint-venture" && (
-                            <span className="text-[10px] uppercase font-bold tracking-widest bg-gradient-to-r from-[#D9411A] to-[#BF840E] text-white px-2 py-0.5 rounded-full">
-                              New
-                            </span>
-                          )}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                  <li className="pt-3">
+                            >
+                              <span>{group.name}</span>
+                              <ChevronDown
+                                className={`ml-1 h-4 w-4 transition-transform ${
+                                  isOpen ? "rotate-180" : ""
+                                }`}
+                              />
+                            </button>
+                            <AnimatePresence>
+                              {isOpen && (
+                                <motion.div
+                                  initial={{ opacity: 0, height: 0 }}
+                                  animate={{ opacity: 1, height: "auto" }}
+                                  exit={{ opacity: 0, height: 0 }}
+                                  transition={{ duration: 0.2, ease }}
+                                  className="pl-4 mt-1 space-y-1 border-l-2 border-amber-400/50 my-1 overflow-hidden"
+                                >
+                                  {group.subItems.map((subItem) => (
+                                    <Link
+                                      key={subItem.href + subItem.name}
+                                      href={subItem.href}
+                                      className="block py-2 text-sm text-[#004e7c] hover:text-[#D9411A] font-medium"
+                                      onClick={() => setIsMobileMenuOpen(false)}
+                                    >
+                                      {subItem.name}
+                                    </Link>
+                                  ))}
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </div>
+                        ) : (
+                          <Link
+                            href={group.href}
+                            className={`block py-2.5 font-semibold transition-colors ${
+                              active ? "text-[#D9411A]" : "text-[#004e7c]"
+                            }`}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            {group.name}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+
+                  {/* 5 Prominent Action Buttons in Mobile Drawer */}
+                  <li className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <Link href="/enquiry" onClick={() => setIsMobileMenuOpen(false)}>
-                      <motion.div
-                        whileTap={{ scale: 0.98 }}
-                        transition={spring}
-                      >
-                        <Button className="w-full bg-[#00558a] hover:bg-[#00406c] text-white font-bold py-3.5 rounded-xl shadow-md">
-                          {t('enquire_now')}
-                        </Button>
-                      </motion.div>
+                      <Button className="w-full bg-gradient-to-r from-[#D9411A] to-[#BF840E] text-white font-bold rounded-xl">
+                        Book Now
+                      </Button>
+                    </Link>
+                    <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Button className="w-full bg-[#004e7c] hover:bg-[#003b5e] text-white font-bold rounded-xl">
+                        Get a Quote
+                      </Button>
+                    </Link>
+                    <Link href="/partner/register" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Button variant="outline" className="w-full border-[#0066a1]/30 text-[#004e7c] font-semibold rounded-xl">
+                        Become a Partner
+                      </Button>
+                    </Link>
+                    <Link href="/franchise" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Button variant="outline" className="w-full border-amber-400 text-amber-800 bg-amber-50 font-semibold rounded-xl">
+                        Franchise Enquiry
+                      </Button>
+                    </Link>
+                    <Link href="/careers" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Button variant="outline" className="w-full border-slate-200 text-slate-700 font-semibold rounded-xl">
+                        Careers
+                      </Button>
+                    </Link>
+                    <Link href="/portal/login" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Button variant="outline" className="w-full border-[#0066a1]/30 text-[#004e7c] font-bold rounded-xl">
+                        Customer Portal
+                      </Button>
                     </Link>
                   </li>
+
                   <li className="pt-4 flex flex-col items-center gap-3 border-t border-slate-100 mt-3">
                     <LocaleSwitcher />
                     <div className="flex items-center gap-4 pt-1">
@@ -423,7 +597,6 @@ export default function Header() {
                         href="https://www.facebook.com/konkanarabiahospitalitygroup"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:scale-110 transition-transform"
                         title="Facebook"
                       >
                         <FacebookIcon size={24} className="w-6 h-6" />
@@ -432,7 +605,6 @@ export default function Header() {
                         href="https://www.instagram.com/konkanarabiaholidays"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:scale-110 transition-transform"
                         title="Instagram"
                       >
                         <InstagramIcon size={24} className="w-6 h-6" />
@@ -441,14 +613,13 @@ export default function Header() {
                         href="https://www.youtube.com/@KonkanArabiaholiday"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:scale-110 transition-transform"
                         title="YouTube"
                       >
                         <YoutubeIcon size={24} className="w-6 h-6" />
                       </Link>
                     </div>
                     <div className="text-center text-xs text-slate-500 space-y-1 pt-1">
-                      <p className="font-semibold text-slate-700">📞 +91-9370528517 | +971-555995260</p>
+                      <p className="font-semibold text-slate-700">+91-9370528517 | Goa: +91 86258 07465 | +971-555995260</p>
                       <p className="text-[11px] text-slate-400">bookings@konkanarabiahospitalitygroup.com</p>
                     </div>
                   </li>

@@ -1,4 +1,4 @@
-import dbConnect from "@/lib/mongodb";
+import dbConnect, { isMongoConfigured } from "@/lib/mongodb";
 import { unstable_noStore as noStore } from "next/cache";
 import Hospitality from "@/lib/models/Hospitality";
 import Restaurant from "@/lib/models/Restaurant";
@@ -6,11 +6,19 @@ import SpecializedServicesClient from "./specialized-services-client";
 
 export default async function SpecializedServices() {
   noStore(); // Always fetch fresh data — no static cache
-  await dbConnect();
-  
-  // Fetch up to 1 item from each category for the spotlight section
-  const [stay] = await Hospitality.find().sort({ id: 1 }).limit(1).lean();
-  const [food] = await Restaurant.find().sort({ id: 1 }).limit(1).lean();
+  let stay: any = null;
+  let food: any = null;
+
+  if (isMongoConfigured()) {
+    try {
+      await dbConnect();
+      // Fetch up to 1 item from each category for the spotlight section
+      [stay] = await Hospitality.find().sort({ id: 1 }).limit(1).lean();
+      [food] = await Restaurant.find().sort({ id: 1 }).limit(1).lean();
+    } catch {
+      // Fallback safely if MongoDB is unreachable at build or request time.
+    }
+  }
 
   const services = [];
   if (stay) {

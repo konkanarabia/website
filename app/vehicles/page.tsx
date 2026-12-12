@@ -7,8 +7,9 @@ import { getVehicles } from "../actions/vehicles";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Premium Vehicle Rental | Luxury Transport by KonkanArabia',
+  title: 'Premium Vehicle Rental & Fleet Transfers',
   description: 'Rent premium vehicles for your travel needs. From luxury sedans to comfortable group travelers, we provide the best vehicles with professional drivers.',
+  alternates: { canonical: '/vehicles' },
 };
 
 export default async function VehiclesPage() {

@@ -8,8 +8,9 @@ import { getHospitality } from "../actions/hospitality";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Premium Stays & Resorts | KonkanArabia Hospitality',
+  title: 'Premium Stays & Resorts',
   description: 'Discover luxury beach resorts, boutique stays, and our upcoming 4-star eco-luxury project Resort SuvarnKonkan Palace in Konkan.',
+  alternates: { canonical: '/hospitality' },
 };
 
 export default async function HospitalityPage() {

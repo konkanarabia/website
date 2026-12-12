@@ -168,6 +168,7 @@ export async function POST(request: Request) {
       {
         success: true,
         message: 'Franchise enquiry submitted successfully',
+        ...(savedId ? { referenceId: String(savedId) } : {}),
       },
       { status: 200 }
     );

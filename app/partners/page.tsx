@@ -1,8 +1,10 @@
+import type { Metadata } from 'next';
 import Partners from "../components/partners";
 
-export const metadata = {
-  title: "Our Partners - KonkanArabia",
-  description: "Explore our network of global partners including hotels, airlines, and booking platforms.",
+export const metadata: Metadata = {
+  title: "Global Travel & Hospitality Partners",
+  description: "Explore our network of global partners including luxury hotels, airlines, and booking platforms.",
+  alternates: { canonical: '/partners' },
 };
 
 export default function PartnersPage() {

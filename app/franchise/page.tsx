@@ -4,7 +4,7 @@ import { getFranchiseFAQSchema } from '@/lib/structured-data';
 import { jsonLd } from '@/lib/json-ld';
 
 export const metadata: Metadata = {
-  title: 'Mumbai to Malabar Food Express — Franchise & Partnership Opportunities | KonkanArabia Hospitality Group',
+  title: 'Mumbai to Malabar Food Express — Franchise & Partnership Opportunities',
   description: 'Explore high-growth franchise & business partnership opportunities with Mumbai to Malabar Food Express. An authentic coastal culinary concept across India, UAE, and South East Asia by KonkanArabia Hospitality Group.',
   keywords: 'Mumbai to Malabar Food Express, Franchise Opportunities, Restaurant Franchise, KonkanArabia Hospitality Group, Indian Coastal Food Franchise, QSR Franchise India, UAE Food Franchise, Cloud Kitchen Franchise, Malvani Food Franchise, Coastal Dining Franchise',
   alternates: {

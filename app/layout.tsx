@@ -1,13 +1,11 @@
 import './globals.css'
 import { Inter, Playfair_Display } from 'next/font/google'
 import Script from 'next/script'
-import Header from './components/header'
-import Footer from './components/footer'
 import { Toaster } from "@/components/ui/toaster"
 import { I18nProvider } from '@/lib/i18n-provider'
 import ExchangeRatesInitializer from '@/components/exchange-rates-initializer'
 import AnalyticsTracker from '@/components/AnalyticsTracker'
-import TravelChat from '@/components/TravelChat'
+import PublicShell from '@/components/PublicShell'
 import ScrollToTop from '@/components/ScrollToTop'
 import { getOrganizationSchema, getWebSiteSchema } from '@/lib/structured-data'
 import { jsonLd } from '@/lib/json-ld';
@@ -26,6 +24,16 @@ export const metadata = {
   creator: 'KonkanArabia',
   publisher: 'KonkanArabia',
   metadataBase: new URL('https://konkanarabiahospitalitygroup.com'),
+  manifest: '/site.webmanifest',
+  icons: {
+    icon: [
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   alternates: {
     canonical: '/',
   },
@@ -95,10 +103,7 @@ export default function RootLayout({
           <ScrollToTop />
           <ExchangeRatesInitializer />
           <AnalyticsTracker />
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <TravelChat />
+          <PublicShell>{children}</PublicShell>
           <Toaster />
         </I18nProvider>
       </body>

@@ -1,0 +1,27 @@
+import dbConnect from '@/lib/mongodb';
+import PortalNotification from '@/lib/models/PortalNotification';
+import { requirePortalUser } from '@/lib/portal-auth';
+import CustomerNotificationsClient from '@/components/portal/CustomerNotificationsClient';
+
+export default async function CustomerNotificationsPage() {
+  const user = await requirePortalUser();
+  await dbConnect();
+  const notifications = await PortalNotification.find({ userId: user.id })
+    .sort({ createdAt: -1 })
+    .limit(50)
+    .lean();
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+          Notifications
+        </h1>
+        <p className="text-sm text-slate-600 mt-1">
+          Booking updates, invoice alerts, and support replies.
+        </p>
+      </div>
+      <CustomerNotificationsClient initialItems={JSON.parse(JSON.stringify(notifications))} />
+    </div>
+  );
+}
