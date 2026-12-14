@@ -299,6 +299,7 @@ export default function EnquiryForm() {
               <Input
                 id="name"
                 name="name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 onBlur={() => handleBlur('name')}
@@ -317,6 +318,7 @@ export default function EnquiryForm() {
                 id="email"
                 name="email"
                 type="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 onBlur={() => handleBlur('email')}
@@ -499,7 +501,7 @@ export default function EnquiryForm() {
             </div>
           </div>
           <div>
-            <Label>{t('travelers')}</Label>
+            <Label htmlFor="travelersCount">{t('travelers')}</Label>
             <Select
               value={
                 formData.travelers === 11
@@ -514,7 +516,7 @@ export default function EnquiryForm() {
               }
               disabled={isSubmitting}
             >
-              <SelectTrigger>
+              <SelectTrigger id="travelersCount">
                 <SelectValue placeholder="Select number of travelers" />
               </SelectTrigger>
               <SelectContent>
@@ -528,7 +530,7 @@ export default function EnquiryForm() {
             </Select>
           </div>
           <div className="space-y-4">
-            <Label>{t('budget_range')}</Label>
+            <p className="text-sm font-medium leading-none">{t('budget_range')}</p>
             <div className="grid gap-4 md:grid-cols-2">
               <div>
                 <Label

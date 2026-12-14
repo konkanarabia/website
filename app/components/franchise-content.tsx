@@ -184,8 +184,6 @@ const ADVANTAGES = [
 ];
 
 export default function FranchiseContent() {
-  const [activeStation, setActiveStation] = useState(0);
-  const [selectedFormat, setSelectedFormat] = useState<string>("QSR in Food Court");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -233,7 +231,6 @@ export default function FranchiseContent() {
   };
 
   const handleSelectFormatFromCards = (formatName: string) => {
-    setSelectedFormat(formatName);
     setFormData((prev) => ({ ...prev, format: formatName }));
     const element = document.getElementById("enquiry-section");
     if (element) {
@@ -412,81 +409,56 @@ export default function FranchiseContent() {
             <h3 className="text-amber-700 font-bold text-xs uppercase tracking-[0.25em]">The Coastal Flavor Rail</h3>
             <h2 className="text-3xl sm:text-5xl font-serif font-black text-slate-900">5 Station Flavors on One Menu</h2>
             <p className="text-slate-600 text-base sm:text-lg">
-              Click through the stations along our coastal railway route to explore the authentic culinary specialties.
+              Explore the five culinary stations along our coastal railway concept—all served seamlessly under one kitchen roof.
             </p>
           </div>
 
-          {/* Station Selector Tabs */}
-          <div className="flex flex-wrap justify-center gap-3 mb-10">
-            {STATIONS.map((st, idx) => (
-              <button
+          {/* All 5 Stations Directly Visible — No Tab Clicking Required */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+            {STATIONS.map((st) => (
+              <div
                 key={st.code}
-                onClick={() => setActiveStation(idx)}
-                className={`px-5 py-3 rounded-2xl font-bold text-sm transition-all duration-300 flex items-center gap-2 border ${
-                  activeStation === idx
-                    ? "bg-amber-500 text-slate-950 border-amber-400 shadow-lg shadow-amber-500/25 scale-105"
-                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50/50 hover:border-amber-300"
-                }`}
+                className="bg-slate-50 rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col justify-between"
               >
-                <span className="text-xs px-2 py-0.5 rounded-md bg-slate-200/80 font-mono font-black text-slate-800">{st.code}</span>
-                <span>{st.station}</span>
-              </button>
-            ))}
-          </div>
-
-          {/* Active Station Card */}
-          <div className="max-w-5xl mx-auto bg-slate-50 rounded-3xl border border-slate-200 overflow-hidden shadow-xl shadow-slate-900/5 p-6 sm:p-8">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-              <div className="md:col-span-5 flex flex-col p-3 bg-white rounded-2xl border border-slate-200 shadow-sm">
-                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md">
-                  <Image
-                    src={STATIONS[activeStation].image}
-                    alt={STATIONS[activeStation].station}
-                    fill
-                    className="object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-                <div className="text-center mt-3 pt-1">
-                  <span className="text-xs uppercase font-bold tracking-wider text-amber-700">
-                    {STATIONS[activeStation].state}
-                  </span>
-                  <h4 className="text-xl font-bold text-slate-900 font-serif">{STATIONS[activeStation].station}</h4>
-                </div>
-              </div>
-
-              <div className="md:col-span-7 space-y-6">
                 <div>
-                  <div className="text-amber-800 font-serif italic text-lg sm:text-xl mb-1">
-                    "{STATIONS[activeStation].tagline}"
+                  <div className="relative w-full aspect-[16/10] bg-slate-100 overflow-hidden">
+                    <Image
+                      src={st.image}
+                      alt={st.station}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                      className="object-cover"
+                    />
+                    <span className="absolute top-3 left-3 text-xs px-2.5 py-1 rounded-lg bg-amber-500 font-mono font-black text-slate-950 shadow-sm">
+                      {st.code} · {st.state}
+                    </span>
                   </div>
-                  <div className="text-slate-600 text-sm">
-                    Signature dishes curated and supplied with proprietary spices from KonkanArabia Group.
+                  <div className="p-6 space-y-3">
+                    <div>
+                      <h4 className="text-xl font-bold text-slate-900 font-serif">{st.station}</h4>
+                      <p className="text-amber-800 font-serif italic text-sm mt-0.5">&ldquo;{st.tagline}&rdquo;</p>
+                    </div>
+                    <ul className="space-y-1.5 text-sm text-slate-700">
+                      {st.dishes.map((dish, i) => (
+                        <li key={i} className="flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                          <span>{dish}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
-
-                <div className="space-y-2.5">
-                  <div className="text-xs uppercase font-bold tracking-wider text-slate-700">Signature Specialties:</div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {STATIONS[activeStation].dishes.map((dish, i) => (
-                      <div key={i} className="flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200/90 text-sm text-slate-800 shadow-sm">
-                        <CheckCircle2 className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                        <span className="font-medium">{dish}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-2 flex items-center gap-4">
+                <div className="px-6 pb-6 pt-1">
                   <a
                     href="#enquiry-section"
-                    className="inline-flex items-center gap-2 text-sm font-bold text-amber-700 hover:text-amber-800 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 hover:text-amber-800 transition-colors"
                   >
-                    <span>Inquire about this station's menu franchise</span>
+                    <span>Enquire About This Concept</span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -505,16 +477,11 @@ export default function FranchiseContent() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {FORMATS.map((fmt) => {
               const IconComp = fmt.icon;
-              const isSelected = selectedFormat === fmt.name;
 
               return (
                 <div
                   key={fmt.id}
-                  className={`rounded-3xl border transition-all duration-300 p-8 flex flex-col justify-between ${
-                    isSelected
-                      ? "bg-white border-2 border-amber-500 shadow-2xl shadow-amber-500/15 scale-[1.02]"
-                      : "bg-white border-slate-200/90 hover:border-amber-300 hover:shadow-lg shadow-sm"
-                  }`}
+                  className="rounded-3xl border bg-white border-slate-200/90 hover:border-amber-300 hover:shadow-lg shadow-sm transition-all duration-300 p-8 flex flex-col justify-between"
                 >
                   <div className="space-y-6">
                     <div className="flex items-start justify-between gap-4">
@@ -559,14 +526,11 @@ export default function FranchiseContent() {
 
                   <div className="pt-8">
                     <button
+                      type="button"
                       onClick={() => handleSelectFormatFromCards(fmt.name)}
-                      className={`w-full py-3.5 rounded-2xl font-bold text-sm transition-all duration-300 flex items-center justify-center gap-2 ${
-                        isSelected
-                          ? "bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20"
-                          : "bg-slate-100 hover:bg-amber-50 text-slate-800 border border-slate-200 hover:border-amber-300"
-                      }`}
+                      className="w-full py-3.5 rounded-2xl font-bold text-sm transition-all duration-300 flex items-center justify-center gap-2 bg-[#004e7c] hover:bg-[#003b5e] text-white shadow-sm"
                     >
-                      <span>Select This Format</span>
+                      <span>Enquire About {fmt.name}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -726,12 +690,14 @@ export default function FranchiseContent() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                      <label htmlFor="franchise_fname" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                         Full Name <span className="text-amber-600">*</span>
                       </label>
                       <input
+                        id="franchise_fname"
                         type="text"
                         name="fname"
+                        autoComplete="name"
                         required
                         value={formData.fname}
                         onChange={handleChange}
@@ -746,12 +712,14 @@ export default function FranchiseContent() {
                     </div>
 
                     <div className="space-y-2">
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                      <label htmlFor="franchise_company" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                         Company / Organization
                       </label>
                       <input
+                        id="franchise_company"
                         type="text"
                         name="company"
+                        autoComplete="organization"
                         value={formData.company}
                         onChange={handleChange}
                         placeholder="e.g. RS Ventures Pvt Ltd"
@@ -762,12 +730,14 @@ export default function FranchiseContent() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                      <label htmlFor="franchise_email" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                         Email Address <span className="text-amber-600">*</span>
                       </label>
                       <input
+                        id="franchise_email"
                         type="email"
                         name="email"
+                        autoComplete="email"
                         required
                         value={formData.email}
                         onChange={handleChange}
@@ -782,7 +752,7 @@ export default function FranchiseContent() {
                     </div>
 
                     <div className="space-y-2">
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                      <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                         Phone / WhatsApp <span className="text-amber-600">*</span>
                       </label>
                       <PhoneInput
@@ -800,11 +770,13 @@ export default function FranchiseContent() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                      <label htmlFor="franchise_country" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                         Country / Target Region <span className="text-amber-600">*</span>
                       </label>
                       <select
+                        id="franchise_country"
                         name="country"
+                        autoComplete="country-name"
                         required
                         value={formData.country}
                         onChange={handleChange}
@@ -823,10 +795,11 @@ export default function FranchiseContent() {
                     </div>
 
                     <div className="space-y-2">
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                      <label htmlFor="franchise_itype" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                         Investor Profile <span className="text-amber-600">*</span>
                       </label>
                       <select
+                        id="franchise_itype"
                         name="itype"
                         required
                         value={formData.itype}
@@ -845,10 +818,11 @@ export default function FranchiseContent() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                      <label htmlFor="franchise_format" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                         Preferred Format <span className="text-amber-600">*</span>
                       </label>
                       <select
+                        id="franchise_format"
                         name="format"
                         required
                         value={formData.format}
@@ -867,10 +841,11 @@ export default function FranchiseContent() {
                     </div>
 
                     <div className="space-y-2">
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                      <label htmlFor="franchise_budget" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                         Investment Budget Range
                       </label>
                       <select
+                        id="franchise_budget"
                         name="budget"
                         value={formData.budget}
                         onChange={handleChange}
@@ -885,10 +860,11 @@ export default function FranchiseContent() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                    <label htmlFor="franchise_message" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                       Message / Proposed Location / Questions
                     </label>
                     <textarea
+                      id="franchise_message"
                       name="message"
                       rows={4}
                       value={formData.message}

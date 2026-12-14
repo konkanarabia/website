@@ -33,6 +33,7 @@ const PARTNER_PUBLIC_PATHS = new Set(['/partner/login', '/partner/register']);
 
 const EMPLOYEE_ROLES = new Set(['employee', 'manager', 'hr', 'admin']);
 const PARTNER_ROLES = new Set(['partner', 'admin']);
+const CUSTOMER_ROLES = new Set(['customer', 'admin']);
 
 export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
@@ -73,7 +74,8 @@ export function proxy(request: NextRequest) {
   if (path.startsWith('/portal') && !PORTAL_PUBLIC_PATHS.has(path)) {
     const secret = getPortalTokenSecret();
     const token = request.cookies.get(PORTAL_SESSION_COOKIE)?.value;
-    if (!secret || !verifyPortalSessionToken(token, secret)) {
+    const verified = secret ? verifyPortalSessionToken(token, secret) : null;
+    if (!verified || !CUSTOMER_ROLES.has(verified.role)) {
       return NextResponse.redirect(new URL('/portal/login', request.url));
     }
     return NextResponse.next();

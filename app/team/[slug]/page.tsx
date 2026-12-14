@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Award, Linkedin, Mail, MapPin } from 'lucide-react';
 import PageBanner from '@/components/site/PageBanner';
-import PlaceholderNotice from '@/components/site/PlaceholderNotice';
 import { getTeamMemberBySlug } from '@/app/actions/team';
+import { getTeamPhotoObjectClass } from '@/lib/careers-defaults';
 import { Button } from '@/components/ui/button';
 
 export const revalidate = 300;
@@ -49,26 +49,13 @@ export default async function TeamMemberProfilePage({
       />
 
       <div className="container mx-auto px-4 sm:px-6 max-w-5xl py-14 space-y-8">
-        {member.isPlaceholder && (
-          <PlaceholderNotice
-            title="Editable Placeholder Profile"
-            message="This structural role slot awaits confirmed personnel details via the Admin Team management interface."
-          />
-        )}
-
         <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-4 relative h-72 sm:h-80 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/70">
             <Image
               src={member.photoUrl || '/logo/KonkanArabia-New-Logo.webp'}
               alt={member.name}
               fill
-              className={
-                member.photoUrl.includes('KonkanArabia-New-Logo')
-                  ? 'object-contain bg-white p-10'
-                  : member.photoUrl.startsWith('/team/') && !member.photoUrl.includes('-photo-')
-                    ? 'object-cover object-center'
-                    : 'object-cover object-top'
-              }
+              className={getTeamPhotoObjectClass(member)}
             />
           </div>
 

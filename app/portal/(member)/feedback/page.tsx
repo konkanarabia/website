@@ -1,10 +1,10 @@
 import dbConnect from '@/lib/mongodb';
 import CustomerFeedback from '@/lib/models/CustomerFeedback';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import CustomerFeedbackClient from '@/components/portal/CustomerFeedbackClient';
 
 export default async function CustomerFeedbackPage() {
-  const user = await requirePortalUser();
+  const user = await requireCustomerPortalUser();
   await dbConnect();
   const feedbackList = await CustomerFeedback.find({ userId: user.id })
     .sort({ createdAt: -1 })

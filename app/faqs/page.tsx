@@ -44,7 +44,7 @@ export default function FaqsPage() {
         ]}
         actions={[
           { label: 'Ask Our Travel Experts', href: '/contact' },
-          { label: 'Cancellation & Refund Policies', href: '/cancellation-policy', variant: 'secondary' },
+          { label: 'Cancellation & Refund Policies', href: '/refund-policy', variant: 'secondary' },
         ]}
       />
 
@@ -66,9 +66,9 @@ export default function FaqsPage() {
                 Get a Quote
               </Button>
             </Link>
-            <Link href="/contact-directory">
+            <Link href="/contact">
               <Button variant="secondary" className="bg-white/10 hover:bg-white/20 text-white border border-white/25 rounded-xl">
-                Office Directory
+                Contact Offices
               </Button>
             </Link>
           </div>

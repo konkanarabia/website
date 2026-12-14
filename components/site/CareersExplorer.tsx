@@ -45,52 +45,54 @@ export default function CareersExplorer({
 
   return (
     <div className="space-y-8">
-      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4">
-        <div className="md:col-span-5 relative">
-          <Search
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"
-            aria-hidden="true"
-          />
-          <Input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search job title, skills, or keywords..."
-            aria-label="Search open positions"
-            className="pl-10 h-11 rounded-xl border-slate-200"
-          />
-        </div>
+      {jobs.length > 3 && (
+        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div className="md:col-span-5 relative">
+            <Search
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"
+              aria-hidden="true"
+            />
+            <Input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search job title, skills, or keywords..."
+              aria-label="Search open positions"
+              className="pl-10 h-11 rounded-xl border-slate-200"
+            />
+          </div>
 
-        <div className="md:col-span-4">
-          <select
-            aria-label="Filter by department"
-            value={departmentFilter}
-            onChange={(e) => setDepartmentFilter(e.target.value)}
-            className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0066a1]"
-          >
-            {departments.map((dept) => (
-              <option key={dept} value={dept}>
-                Department: {dept}
-              </option>
-            ))}
-          </select>
-        </div>
+          <div className="md:col-span-4">
+            <select
+              aria-label="Filter by department"
+              value={departmentFilter}
+              onChange={(e) => setDepartmentFilter(e.target.value)}
+              className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0066a1]"
+            >
+              {departments.map((dept) => (
+                <option key={dept} value={dept}>
+                  Department: {dept}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div className="md:col-span-3">
-          <select
-            aria-label="Filter by location"
-            value={locationFilter}
-            onChange={(e) => setLocationFilter(e.target.value)}
-            className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0066a1]"
-          >
-            {locations.map((loc) => (
-              <option key={loc} value={loc}>
-                Location: {loc}
-              </option>
-            ))}
-          </select>
+          <div className="md:col-span-3">
+            <select
+              aria-label="Filter by location"
+              value={locationFilter}
+              onChange={(e) => setLocationFilter(e.target.value)}
+              className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0066a1]"
+            >
+              {locations.map((loc) => (
+                <option key={loc} value={loc}>
+                  Location: {loc}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
-      </div>
+      )}
 
       {filteredJobs.length === 0 ? (
         <div className="bg-white rounded-3xl border border-slate-200/80 p-12 text-center space-y-3">
@@ -115,15 +117,9 @@ export default function CareersExplorer({
                   <span className="rounded-full bg-amber-500/15 text-amber-800 px-3 py-1 text-xs font-bold">
                     {job.employmentType}
                   </span>
-                  {job.isTemplate || !hasLiveDatabaseJobs ? (
-                    <span className="rounded-full bg-slate-100 text-slate-600 px-3 py-1 text-[11px] font-semibold">
-                      Editable Sample Role Template
-                    </span>
-                  ) : (
-                    <span className="rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-[11px] font-bold">
-                      Accepting Applications
-                    </span>
-                  )}
+                  <span className="rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-[11px] font-bold">
+                    {hasLiveDatabaseJobs && !job.isTemplate ? 'Accepting Applications' : 'Open for Application'}
+                  </span>
                 </div>
 
                 <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">

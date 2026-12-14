@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function DestinationsPage() {
   return (
-    <main className="bg-white min-h-screen pt-24 pb-20">
+    <div className="bg-white min-h-screen pt-24 pb-20">
       <div className="container mx-auto px-4 mb-20">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-amber-500/10 text-amber-700 border border-amber-300/60 rounded-full text-sm font-bold tracking-wide uppercase mb-6">
@@ -32,6 +32,6 @@ export default function DestinationsPage() {
       </div>
       
       <DestinationList />
-    </main>
+    </div>
   );
 }

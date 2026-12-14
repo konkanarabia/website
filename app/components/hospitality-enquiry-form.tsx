@@ -34,8 +34,8 @@ const DEFAULT_HOSPITALITY_OPTIONS = [
 ];
 
 const RESTAURANT_OPTIONS = [
-  "01) Konkan Swad - The Taste Of Konkan",
-  "02) Arabian Courtyard Dubai (Partner)",
+  "Konkan Swad - The Taste Of Konkan",
+  "Arabian Courtyard Dubai (Partner)",
 ];
 
 function mergeStayOptions(dynamicStays: string[] = []) {

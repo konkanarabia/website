@@ -16,6 +16,8 @@ import { ease, spring } from "@/lib/motion";
 interface NavSubItem {
   name: string;
   href: string;
+  featured?: boolean;
+  note?: string;
 }
 
 interface NavGroup {
@@ -74,84 +76,70 @@ export default function Header() {
       name: "About Us",
       href: "/about",
       subItems: [
-        { name: "Company Overview", href: "/about" },
-        { name: "Our Story", href: "/story" },
-        { name: "Mission & Vision", href: "/mission-vision" },
-        { name: "Board of Directors", href: "/board" },
-        { name: "Leadership & Team", href: "/team" },
-        { name: "Careers & Internships", href: "/careers" },
+        { name: "About Us & Our Story", href: "/about" },
+        { name: "Our Management Team", href: "/team" },
         { name: "Certifications & Licenses", href: "/certifications" },
+        { name: "Careers", href: "/careers" },
       ],
     },
     {
-      key: "holidays",
-      name: "Holidays",
+      key: "business",
+      name: "Our Business",
       href: "/holidays",
       subItems: [
-        { name: "Holidays Hub", href: "/holidays" },
+        {
+          featured: true,
+          name: "Holidays, Travel & Tourism",
+          note: "Tour packages, custom itineraries & UAE visas",
+          href: "/holidays",
+        },
+        {
+          featured: true,
+          name: "Hospitality & Hotel Stays",
+          note: "Resorts, heritage villas & coastal retreats",
+          href: "/hospitality",
+        },
+        {
+          featured: true,
+          name: "Food, Theme Dining, Bar & Events",
+          note: "Konkan Swad, theme bars, weddings & MICE",
+          href: "/restaurants",
+        },
+        {
+          featured: true,
+          name: "Vehicle Rental & Transports",
+          note: "PedneCar Goa fleet, airport & fare calculator",
+          href: "/pednecar",
+        },
         { name: "All Tour Packages", href: "/destinations" },
         { name: "Custom Tour Builder", href: "/holidays/custom-tours" },
-        { name: "Visa Services", href: "/visas" },
-        { name: "Documents Checklist", href: "/holidays/documents-checklist" },
+        { name: "UAE Visa Services", href: "/visas" },
+        { name: "PedneCar Fare Calculator", href: "/pednecar/fare-calculator" },
       ],
     },
+    { key: "partners", name: "Our Partners", href: "/partners" },
     {
-      key: "pednecar",
-      name: "PedneCar",
-      href: "/pednecar",
+      key: "ventures",
+      name: "Joint Ventures",
+      href: "/europe-joint-venture",
       subItems: [
-        { name: "PedneCar Goa Hub", href: "/pednecar" },
-        { name: "Vehicle Fleet", href: "/vehicles" },
-        { name: "Fare Calculator", href: "/pednecar/fare-calculator" },
-        { name: "Book a Tourist Taxi", href: "/enquiry/vehicle-rental" },
-      ],
-    },
-    {
-      key: "hospitality",
-      name: "Hospitality",
-      href: "/hospitality",
-      subItems: [
-        { name: "Hotels & Resorts", href: "/hospitality" },
-        { name: t("dining_restaurants"), href: "/restaurants" },
-        { name: "Events & Weddings", href: "/events" },
-        { name: "Stay Enquiry", href: "/enquiry/hospitality" },
-      ],
-    },
-    {
-      key: "franchise",
-      name: t("franchise"),
-      href: "/franchise",
-      subItems: [
+        { name: "Europe Joint Venture", href: "/europe-joint-venture" },
+        { name: "Software Design, App & Portals", href: "/digital-solutions" },
         { name: t("franchise_opportunities"), href: "/franchise" },
-        { name: "Apply Online", href: "/franchise/apply" },
-        { name: "Track Application", href: "/franchise/track" },
-        { name: "Franchise Terms", href: "/franchise-terms" },
       ],
     },
     {
-      key: "corporate",
-      name: "Corporate",
-      href: "/corporate",
-      subItems: [
-        { name: "Corporate Division", href: "/corporate" },
-        { name: "B2B Partnerships", href: "/corporate/partnerships" },
-        { name: t("europe_jv"), href: "/europe-joint-venture" },
-        { name: t("our_partners"), href: "/partners" },
-      ],
-    },
-    {
-      key: "resources",
+      key: "media",
       name: "Resources",
-      href: "/blog",
+      href: "/testimonials",
       subItems: [
-        { name: "Travel Blog", href: "/blog" },
+        { name: "Customer Reviews", href: "/testimonials" },
+        { name: "Travel Blog & News", href: "/blog" },
         { name: "Company Gallery", href: "/gallery" },
-        { name: "News & Updates", href: "/news" },
-        { name: "Testimonials", href: "/testimonials" },
         { name: "FAQs", href: "/faqs" },
-        { name: "Contact Directory", href: "/contact-directory" },
       ],
     },
+    { key: "finance", name: "Finance", href: "/finance" },
     { key: "contact", name: "Contact Us", href: "/contact" },
   ];
 
@@ -297,13 +285,13 @@ export default function Header() {
 
       {/* Main Navigation Header */}
       <header
-        className={`relative ${
-          isScrolled ? "bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50 py-0.5" : "bg-white py-1.5"
+        className={`relative z-50 ${
+          isScrolled ? "bg-white/95 backdrop-blur-md shadow-md sticky top-0 py-0.5" : "bg-white py-1.5"
         } transition-all duration-300 border-b border-slate-100`}
       >
         <div
           ref={navContainerRef}
-          className="container mx-auto px-3 sm:px-4 flex justify-between items-center relative max-w-[1536px]"
+          className="container mx-auto px-2 sm:px-4 flex justify-between items-center relative max-w-[1536px]"
         >
           <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group transition-all duration-300 flex-shrink-0 mr-2 xl:mr-3">
             <motion.div
@@ -316,7 +304,7 @@ export default function Header() {
                 alt="KonkanArabia Logo"
                 width={82}
                 height={82}
-                className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 xl:w-[76px] xl:h-[76px] object-contain px-1"
+                className="relative z-10 w-[52px] h-[52px] sm:w-[60px] sm:h-[60px] md:w-[68px] md:h-[68px] xl:w-20 xl:h-20 object-contain px-1"
                 style={{ height: "auto" }}
               />
             </motion.div>
@@ -330,12 +318,12 @@ export default function Header() {
                   <div className="h-[1px] hidden xs:block xs:flex-none xs:w-2.5 sm:w-5 bg-[#00558a]/30" />
                 </div>
                 <div className="flex items-center gap-0.5 leading-none mt-1 sm:mt-0.5">
-                  <BrandName className="text-base xs:text-lg sm:text-xl xl:text-2xl font-serif font-black tracking-tight" />
-                  <span className="text-[8px] sm:text-[9px] font-sans font-semibold text-[#BF840E] self-start mt-0.5">®</span>
+                  <BrandName className="text-[17px] xs:text-xl sm:text-[22px] xl:text-[26px] font-serif font-black tracking-tight" />
+                  <span className="text-[8px] sm:text-[9px] font-sans font-semibold text-brand-arabia self-start mt-0.5">®</span>
                 </div>
               </div>
               <div className="flex flex-col mt-0.5 min-w-0">
-                <div className="h-[1.5px] w-full bg-gradient-to-r from-[#D9411A]/60 via-[#BF840E]/60 to-[#00558a]/60 rounded-full overflow-hidden" />
+                <div className="h-[1.5px] w-full bg-gradient-to-r from-brand-konkan/60 via-brand-arabia/60 to-[#00558a]/60 rounded-full overflow-hidden" />
                 <span
                   suppressHydrationWarning
                   className="text-[7px] sm:text-[8px] md:text-[9px] font-sans font-bold text-[#004e7c] tracking-[0.03em] sm:tracking-[0.05em] uppercase mt-0.5 leading-none whitespace-nowrap"
@@ -350,7 +338,7 @@ export default function Header() {
             {/* Desktop 9-Item Navigation */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden lg:block flex-shrink-0"
+              className="hidden xl:block flex-shrink-0"
               suppressHydrationWarning
               onMouseLeave={() => {
                 setHoveredNav(null);
@@ -388,13 +376,11 @@ export default function Header() {
 
                       {group.subItems ? (
                         <div className="relative">
-                          <button
-                            type="button"
+                          <Link
+                            href={group.href}
                             aria-expanded={isDropdownOpen}
                             aria-haspopup="menu"
-                            onClick={() =>
-                              setOpenDropdown((prev) => (prev === group.key ? null : group.key))
-                            }
+                            onClick={() => setOpenDropdown(null)}
                             className={`flex items-center text-[11px] xl:text-[12.5px] 2xl:text-[13.5px] font-medium px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                               isActive
                                 ? "text-[#D9411A] bg-amber-50/90 font-bold border border-amber-300/70"
@@ -407,7 +393,7 @@ export default function Header() {
                                 isDropdownOpen ? "rotate-180" : ""
                               }`}
                             />
-                          </button>
+                          </Link>
 
                           <AnimatePresence>
                             {isDropdownOpen && (
@@ -417,21 +403,67 @@ export default function Header() {
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
                                 transition={{ duration: 0.18, ease }}
-                                className="absolute top-full right-0 pt-2 w-60 z-[100]"
+                                className={`absolute top-full right-0 pt-2 z-[100] ${
+                                  group.key === "business"
+                                    ? "w-[540px] max-w-[calc(100vw-2rem)]"
+                                    : "min-w-[15rem] w-max max-w-[20rem]"
+                                }`}
                               >
-                                <div className="bg-white rounded-2xl shadow-2xl py-2 border border-slate-100 overflow-hidden">
-                                  {group.subItems.map((subItem) => (
-                                    <Link
-                                      key={subItem.href + subItem.name}
-                                      href={subItem.href}
-                                      role="menuitem"
-                                      className="block px-4 py-2.5 text-sm text-[#004e7c] hover:bg-[#00558a] hover:text-white font-medium transition-colors whitespace-nowrap"
-                                      onClick={() => setOpenDropdown(null)}
-                                    >
-                                      {subItem.name}
-                                    </Link>
-                                  ))}
-                                </div>
+                                {group.key === "business" ? (
+                                  <div className="bg-white rounded-2xl shadow-2xl p-3 border border-slate-100 space-y-2.5">
+                                    <div className="grid grid-cols-2 gap-2">
+                                      {group.subItems
+                                        .filter((s) => Boolean(s.featured))
+                                        .map((subItem) => (
+                                          <Link
+                                            key={subItem.href + subItem.name}
+                                            href={subItem.href}
+                                            role="menuitem"
+                                            className="group/item rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-[#004e7c] hover:border-[#004e7c] p-3 transition-colors block"
+                                            onClick={() => setOpenDropdown(null)}
+                                          >
+                                            <p className="text-sm font-bold text-[#004e7c] group-hover/item:text-white leading-snug">
+                                              {subItem.name}
+                                            </p>
+                                            {subItem.note ? (
+                                              <p className="text-[11px] text-slate-500 group-hover/item:text-slate-200 mt-1 leading-snug">
+                                                {subItem.note}
+                                              </p>
+                                            ) : null}
+                                          </Link>
+                                        ))}
+                                    </div>
+                                    <div className="border-t border-slate-100 pt-2 grid grid-cols-2 gap-1">
+                                      {group.subItems
+                                        .filter((s) => !s.featured)
+                                        .map((subItem) => (
+                                          <Link
+                                            key={subItem.href + subItem.name}
+                                            href={subItem.href}
+                                            role="menuitem"
+                                            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-[#D9411A] transition-colors"
+                                            onClick={() => setOpenDropdown(null)}
+                                          >
+                                            {subItem.name}
+                                          </Link>
+                                        ))}
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <div className="bg-white rounded-2xl shadow-2xl py-2 border border-slate-100 overflow-hidden">
+                                    {group.subItems.map((subItem) => (
+                                      <Link
+                                        key={subItem.href + subItem.name}
+                                        href={subItem.href}
+                                        role="menuitem"
+                                        className="block px-4 py-2.5 text-sm text-[#004e7c] hover:bg-[#00558a] hover:text-white font-medium transition-colors leading-snug"
+                                        onClick={() => setOpenDropdown(null)}
+                                      >
+                                        {subItem.name}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                )}
                               </motion.div>
                             )}
                           </AnimatePresence>
@@ -466,7 +498,7 @@ export default function Header() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="lg:hidden ml-1 text-[#004e7c]"
+                className="xl:hidden ml-1 text-[#004e7c]"
                 onClick={() => setIsMobileMenuOpen((prev) => !prev)}
                 aria-label="Toggle navigation menu"
                 aria-expanded={isMobileMenuOpen}
@@ -489,7 +521,7 @@ export default function Header() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3, ease }}
-              className="lg:hidden overflow-hidden border-t border-slate-100"
+              className="xl:hidden overflow-hidden border-t border-slate-100"
             >
               <nav aria-label="Mobile Navigation" className="bg-white px-4 pt-3 pb-6 shadow-2xl max-h-[82vh] overflow-y-auto" suppressHydrationWarning>
                 <ul className="space-y-1.5">
@@ -591,32 +623,37 @@ export default function Header() {
                   </li>
 
                   <li className="pt-4 flex flex-col items-center gap-3 border-t border-slate-100 mt-3">
-                    <LocaleSwitcher />
-                    <div className="flex items-center gap-4 pt-1">
-                      <Link
-                        href="https://www.facebook.com/konkanarabiahospitalitygroup"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="Facebook"
-                      >
-                        <FacebookIcon size={24} className="w-6 h-6" />
-                      </Link>
-                      <Link
-                        href="https://www.instagram.com/konkanarabiaholidays"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="Instagram"
-                      >
-                        <InstagramIcon size={24} className="w-6 h-6" />
-                      </Link>
-                      <Link
-                        href="https://www.youtube.com/@KonkanArabiaholiday"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="YouTube"
-                      >
-                        <YoutubeIcon size={24} className="w-6 h-6" />
-                      </Link>
+                    <div className="flex flex-wrap items-center justify-center gap-3 w-full">
+                      <LocaleSwitcher
+                        label="Language & Currency"
+                        className="h-9 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-[#004e7c] hover:bg-amber-50 hover:text-[#D9411A] font-semibold text-xs gap-2"
+                      />
+                      <div className="flex items-center gap-3">
+                        <Link
+                          href="https://www.facebook.com/konkanarabiahospitalitygroup"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Facebook"
+                        >
+                          <FacebookIcon size={24} className="w-6 h-6" />
+                        </Link>
+                        <Link
+                          href="https://www.instagram.com/konkanarabiaholidays"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Instagram"
+                        >
+                          <InstagramIcon size={24} className="w-6 h-6" />
+                        </Link>
+                        <Link
+                          href="https://www.youtube.com/@KonkanArabiaholiday"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="YouTube"
+                        >
+                          <YoutubeIcon size={24} className="w-6 h-6" />
+                        </Link>
+                      </div>
                     </div>
                     <div className="text-center text-xs text-slate-500 space-y-1 pt-1">
                       <p className="font-semibold text-slate-700">+91-9370528517 | Goa: +91 86258 07465 | +971-555995260</p>

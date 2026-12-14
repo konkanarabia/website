@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Briefcase, CheckCircle2, Clock, MapPin } from 'lucide-react';
 import PageBanner from '@/components/site/PageBanner';
-import PlaceholderNotice from '@/components/site/PlaceholderNotice';
 import { getJobBySlug } from '@/app/actions/careers';
 import { Button } from '@/components/ui/button';
 import { jsonLd } from '@/lib/json-ld';
@@ -87,13 +86,6 @@ export default async function JobDetailsPage({
       />
 
       <div className="container mx-auto px-4 sm:px-6 max-w-5xl py-14 space-y-8">
-        {!shouldEmitJobPostingSchema && (
-          <PlaceholderNotice
-            title="Sample Role Template Notice"
-            message="This listing is an editable role template or draft awaiting live verification by HR. General applications remain welcome via the online application form."
-          />
-        )}
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-10 space-y-8">
             <section className="space-y-3">

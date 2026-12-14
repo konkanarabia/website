@@ -104,10 +104,10 @@ export async function getJobBySlug(slug: string): Promise<PublicJobView | null> 
 
 function filterJobViews(
   items: PublicJobView[],
-  options?: { department?: string; location?: string; internshipsOnly?: boolean },
+  options?: { department?: string; location?: string },
 ): PublicJobView[] {
   return items.filter((job) => {
-    if (options?.internshipsOnly && !job.isInternship) return false;
+    if (job.isInternship) return false;
     if (
       options?.department &&
       options.department !== 'All' &&
@@ -168,7 +168,6 @@ export async function upsertJobPosting(payload: unknown) {
   });
 
   revalidatePath('/careers');
-  revalidatePath('/careers/internships');
   revalidatePath(`/careers/${data.slug}`);
   revalidatePath('/admin/careers');
   return { success: true, id: String(updated._id) };
@@ -191,7 +190,6 @@ export async function deleteJobPosting(slug: string) {
   });
 
   revalidatePath('/careers');
-  revalidatePath('/careers/internships');
   revalidatePath('/admin/careers');
   return { success: true };
 }

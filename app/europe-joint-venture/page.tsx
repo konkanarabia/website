@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 
 export default function EuropeJointVenturePage() {
   return (
-    <main>
+    <div>
       <EuropeJVContent />
-    </main>
+    </div>
   );
 }

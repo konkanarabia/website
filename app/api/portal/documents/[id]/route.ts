@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import TravelDocument from '@/lib/models/TravelDocument';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import { sanitizeUploadFilename } from '@/lib/upload-validation';
 
 export async function GET(
@@ -9,7 +9,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     const { id } = await params;
 
     await dbConnect();
@@ -45,7 +45,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     const { id } = await params;
 
     await dbConnect();

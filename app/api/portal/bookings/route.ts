@@ -3,12 +3,12 @@ import { randomBytes } from 'node:crypto';
 import dbConnect from '@/lib/mongodb';
 import Booking from '@/lib/models/Booking';
 import PortalNotification from '@/lib/models/PortalNotification';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import { customerBookingRequestSchema } from '@/lib/portal-validations';
 
 export async function GET() {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     await dbConnect();
     const bookings = await Booking.find({ userId: user.id }).sort({ createdAt: -1 }).lean();
     return NextResponse.json({ success: true, bookings });
@@ -22,7 +22,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     const body = await request.json();
     const parsed = customerBookingRequestSchema.safeParse(body);
     if (!parsed.success) {

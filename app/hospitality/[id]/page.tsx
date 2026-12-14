@@ -57,7 +57,7 @@ export default async function HospitalityDetailPage({ params }: { params: Promis
   ];
 
   return (
-    <main className="bg-white min-h-screen pt-24">
+    <div className="bg-white min-h-screen pt-24">
       {/* Schema.org LodgingBusiness & Breadcrumb */}
       <script
         type="application/ld+json"
@@ -88,6 +88,6 @@ export default async function HospitalityDetailPage({ params }: { params: Promis
         category="hospitality"
         categoryTitle="Hospitality & Stays"
       />
-    </main>
+    </div>
   );
 }

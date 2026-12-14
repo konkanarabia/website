@@ -56,7 +56,7 @@ export default async function VisaPage({ params }: { params: Promise<{ id: strin
   ];
 
   return (
-    <main className="bg-white min-h-screen pt-24">
+    <div className="bg-white min-h-screen pt-24">
       {/* Schema.org Service & Breadcrumb */}
       <script
         type="application/ld+json"
@@ -82,6 +82,6 @@ export default async function VisaPage({ params }: { params: Promise<{ id: strin
         category="visas"
         categoryTitle="Visa Processing"
       />
-    </main>
+    </div>
   );
 }

@@ -5,7 +5,7 @@ import { COMPANY_INFO, LEGAL_POLICIES } from "@/lib/corporate-data";
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-50 text-slate-800 pt-16 pb-10 border-t border-slate-200">
+    <footer className="bg-slate-50 text-slate-800 pt-16 pb-24 sm:pb-10 border-t border-slate-200">
       <div className="container mx-auto px-4 max-w-[1440px]">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {/* Column 1: Brand & Statutory Credentials */}
@@ -59,20 +59,18 @@ export default function Footer() {
           {/* Column 2: Business Divisions */}
           <div className="space-y-4">
             <h4 className="text-base md:text-lg font-bold text-slate-900 pb-2 border-b border-slate-200">
-              Business Divisions
+              Our Business
             </h4>
             <ul className="space-y-2.5 text-sm">
               {[
                 { label: "Holidays Hub", href: "/holidays" },
-                { label: "Domestic & Int'l Tours", href: "/destinations" },
+                { label: "Tour Packages", href: "/destinations" },
                 { label: "Custom Tour Builder", href: "/holidays/custom-tours" },
-                { label: "PedneCar (Goa Fleet)", href: "/pednecar" },
-                { label: "PedneCar Fare Calculator", href: "/pednecar/fare-calculator" },
+                { label: "PedneCar Goa Fleet", href: "/pednecar" },
+                { label: "Fare Calculator", href: "/pednecar/fare-calculator" },
                 { label: "Hotels & Resorts", href: "/hospitality" },
-                { label: "Dining & Restaurants", href: "/restaurants" },
+                { label: "Dining, Theme Bars & Events", href: "/restaurants" },
                 { label: "Visa Assistance", href: "/visas" },
-                { label: "Franchise Apply & Track", href: "/franchise/apply" },
-                { label: "Corporate & Global Business", href: "/corporate" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
@@ -89,31 +87,20 @@ export default function Footer() {
           {/* Column 3: Company & Resources */}
           <div className="space-y-4">
             <h4 className="text-base md:text-lg font-bold text-slate-900 pb-2 border-b border-slate-200">
-              Company &amp; Resources
+              Company &amp; Ventures
             </h4>
             <ul className="space-y-2.5 text-sm">
               {[
-                { label: "About KonkanArabia", href: "/about" },
-                { label: "Our Story", href: "/story" },
-                { label: "Mission & Vision", href: "/mission-vision" },
-                { label: "Leadership", href: "/leadership" },
-                { label: "Our Team", href: "/team" },
-                { label: "Board of Directors", href: "/board" },
-                { label: "Staff Directory", href: "/directory" },
+                { label: "About Us & Our Story", href: "/about" },
+                { label: "Our Management Team", href: "/team" },
                 { label: "Careers", href: "/careers" },
-                { label: "Internships", href: "/careers/internships" },
-                { label: "Our Partners", href: "/partners" },
-                { label: "Certifications & Licenses", href: "/certifications" },
-                { label: "Travel Blog", href: "/blog" },
-                { label: "Company Gallery", href: "/gallery" },
-                { label: "News & Updates", href: "/news" },
-                { label: "Press & Media Kit", href: "/press" },
-                { label: "Testimonials & Reviews", href: "/testimonials" },
-                { label: "FAQs", href: "/faqs" },
-                { label: "Contact Directory", href: "/contact-directory" },
-                { label: "Customer Portal", href: "/portal/login" },
-                { label: "Partner Onboarding Portal", href: "/partner/register" },
-                { label: "Employee Workspace", href: "/employee/login" },
+                { label: "Our Partners & B2B", href: "/partners" },
+                { label: "Europe Joint Venture", href: "/europe-joint-venture" },
+                { label: "Software & Portals", href: "/digital-solutions" },
+                { label: "Franchise Opportunities", href: "/franchise" },
+                { label: "Finance & Advisors", href: "/finance" },
+                { label: "Travel Blog & Gallery", href: "/blog" },
+                { label: "FAQs & Reviews", href: "/faqs" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
@@ -125,6 +112,11 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            <div className="pt-2 border-t border-slate-200 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold text-[#004e7c]">
+              <Link href="/portal/login" className="hover:underline">Customer Portal</Link>
+              <Link href="/partner/register" className="hover:underline">Partner Portal</Link>
+              <Link href="/employee/login" className="hover:underline">Staff Portal</Link>
+            </div>
           </div>
 
           {/* Column 4: Verified Offices & Direct Lines */}

@@ -16,6 +16,7 @@ import { CURRENCY_SYMBOLS } from "@/lib/currency";
 
 interface LocaleSwitcherProps {
   className?: string;
+  label?: string;
 }
 
 // List of supported locales with their display names
@@ -39,7 +40,7 @@ const SUPPORTED_CURRENCIES = [
   { code: "INR", name: "Indian Rupee (₹)" },
 ];
 
-export function LocaleSwitcher({ className }: LocaleSwitcherProps) {
+export function LocaleSwitcher({ className, label }: LocaleSwitcherProps) {
   const { locale, currency, setLocale, setCurrency } = useI18n();
 
   return (
@@ -47,11 +48,12 @@ export function LocaleSwitcher({ className }: LocaleSwitcherProps) {
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
-          size="icon"
+          size={label ? "sm" : "icon"}
           className={className}
           aria-label="Change language and currency"
         >
-          <Globe className="h-4 w-4" />
+          <Globe className="h-4 w-4 shrink-0" />
+          {label ? <span>{label}</span> : null}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

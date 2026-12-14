@@ -3,7 +3,6 @@ import Link from 'next/link';
 import {
   Briefcase,
   Compass,
-  FileCheck2,
   Gift,
   Globe,
   Heart,
@@ -59,21 +58,15 @@ const HOLIDAY_CATEGORIES = [
     icon: Plane,
   },
   {
-    title: 'Documents & Pre-Departure Checklist',
-    desc: 'Interactive readiness checklist for passports, visas, insurance & airport pickups.',
-    href: '/holidays/documents-checklist',
-    icon: FileCheck2,
-  },
-  {
     title: 'India–Europe Luxury Tours',
     desc: 'Curated European itineraries through our strategic Travel Studio by Eva Pérez alliance.',
     href: '/europe-joint-venture',
     icon: Globe,
   },
   {
-    title: 'Corporate Travel Desk',
+    title: 'Corporate Travel & B2B Desk',
     desc: 'GST-compliant business travel, executive flights & Dubai corporate hotel coordination.',
-    href: '/corporate',
+    href: '/partners',
     icon: Briefcase,
   },
 ];

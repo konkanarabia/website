@@ -43,7 +43,14 @@ export const LEGAL_PAGE_CONTENT: Record<
         id: 'data-retention-and-rights',
         heading: 'Retention, Security & Your Rights',
         paragraphs: [
-          `Access to enquiry, booking, and applicant data is restricted to authorized staff under role-based controls. To request access, correction, or deletion of personal records (subject to statutory tourism and tax retention requirements in India/UAE), write to ${EMAIL} or ${HQ}.`,
+          `Access to enquiry, booking, and applicant data is restricted to authorized staff under role-based controls, salted scrypt authentication, HMAC-signed HTTP-only cookies, schema validation, and audit logging. To request access, correction, or deletion of personal records (subject to statutory tourism and tax retention requirements in India/UAE), write to ${EMAIL} or ${HQ}.`,
+        ],
+      },
+      {
+        id: 'cookies-and-preferences',
+        heading: 'Session Cookies, Localization & Analytics',
+        paragraphs: [
+          'Authenticated portal routes use strictly necessary HTTP-only session cookies, while browser storage preserves language and currency preferences. Basic page telemetry and configured Google Analytics (G-K09V6901MT) help monitor site reliability and may be controlled through browser settings.',
         ],
       },
     ],
@@ -51,7 +58,7 @@ export const LEGAL_PAGE_CONTENT: Record<
   'terms-and-conditions': {
     title: 'Terms and Conditions',
     description:
-      'General rules governing access to konkanarabiahospitalitygroup.com, content intellectual property, acceptable use, and service scope.',
+      'Website usage rules, booking obligations, franchise disclosures, travel disclaimers, and governing law across KonkanArabia Hospitality Group.',
     sections: [
       {
         id: 'acceptance',
@@ -62,232 +69,59 @@ export const LEGAL_PAGE_CONTENT: Record<
       },
       {
         id: 'platform-services',
-        heading: 'Nature of Online Listings & Quotes',
+        heading: 'Indicative Listings, Booking Terms & Quotes',
         paragraphs: [
-          'Destination packages, hospitality listings, PedneCar vehicle categories, visa guidance, and restaurant showcases displayed online represent general service portfolios and indicative planning information. Written confirmation, availability verification, and itemized commercial quotes issued by authorized representatives govern all confirmed transactions.',
+          'Destination packages, hospitality listings, PedneCar vehicle categories, multi-currency estimates, visa guidance, and pre-opening project timelines (such as Resort SuvarnKonkan Palace targeted for 2027) represent general planning information. Written Proforma Invoices, Booking Confirmations, valid passports (minimum 6 months beyond travel return), and applicable taxes (GSTIN: 27AAKCK6182G1Z7) govern all confirmed transactions.',
         ],
       },
       {
         id: 'acceptable-use',
-        heading: 'Acceptable Website Conduct',
-        paragraphs: ['Users must not engage in prohibited or abusive platform activity:'],
+        heading: 'Acceptable Website Conduct & Franchise Disclosures',
+        paragraphs: ['Users and prospective partners must comply with platform and commercial guidelines:'],
         bullets: [
-          'Submitting automated spam enquiries, forged contact credentials, or unauthorized scraping requests.',
-          'Attempting to probe, bypass, or disrupt authentication, session tokens, upload filters, or administrative routes.',
-          'Reproducing registered marks, brand photography, or proprietary company documentation without prior written consent.',
+          'Submitting automated spam enquiries, forged credentials, or unauthorized scraping is strictly prohibited.',
+          'Submitting an online franchise form does not constitute a franchise grant or ROI guarantee; commercial rights arise solely from signed written agreements.',
+          'KonkanArabia®, PedneCar, Mumbai to Malabar Food Express, Suvarna’s Konkan Swad, and site media remain proprietary corporate intellectual property.',
         ],
       },
       {
         id: 'governing-law',
-        heading: 'Jurisdiction & Counsel Review Note',
+        heading: 'Governing Law & Jurisdiction',
         paragraphs: [
-          'Subject to final legal counsel verification for specific domestic vs. UAE service contracts, general disputes arising from website usage shall be subject to competent courts in Maharashtra, India.',
-        ],
-      },
-    ],
-  },
-  'cancellation-policy': {
-    title: 'Cancellation Policy',
-    description:
-      'Framework outlining cancellation notices, supplier charges, force majeure handling, and division-specific booking rules.',
-    sections: [
-      {
-        id: 'cancellation-notice',
-        heading: 'Written Cancellation Requirement',
-        paragraphs: [
-          `All requests to cancel or reschedule confirmed holiday packages, hotel stays, PedneCar fleet bookings, or event engagements must be submitted in writing via our official booking email (${EMAIL}) referencing your confirmed booking or enquiry reference.`,
-        ],
-      },
-      {
-        id: 'supplier-penalties',
-        heading: 'Third-Party Supplier & Seasonal Rules',
-        paragraphs: [
-          'Hospitality and travel arrangements involve third-party airlines, hotels, cruise lines, immigration authorities, and transport partners whose cancellation windows apply alongside KonkanArabia administrative fees:',
-        ],
-        bullets: [
-          'Airfares & Peak-Season Hotel Inventory: Certain discounted tickets and peak-date coastal/international resort rooms may carry strict 100% non-refundable supplier conditions communicated at quote confirmation.',
-          'PedneCar Vehicle & Airport Transfers: Written cancellation notice should be communicated to the Mapusa Goa Fleet Desk (+91 86258 07465) prior to vehicle dispatch.',
-          'Visa Assistance Fees: Government embassy/immigration application charges are non-refundable once filed with authorities.',
-        ],
-      },
-      {
-        id: 'custom-schedules',
-        heading: 'Confirmed Itemized Schedule Precedence',
-        paragraphs: [
-          'Because itineraries vary between domestic Konkan/Goa trips and international Dubai/European bookings, the explicit cancellation slab stated on your issued written Proforma Invoice or Booking Confirmation always supersedes general summary guidance. Exact numeric penalty percentages are intentionally omitted from this template until ratified by management.',
+          'Subject to specific written destination or UAE entity contracts, disputes arising from website usage shall be governed by applicable Indian law and subject to competent courts in Maharashtra, India.',
         ],
       },
     ],
   },
   'refund-policy': {
-    title: 'Refund Policy',
+    title: 'Cancellation & Refund Policy',
     description:
-      'Eligibility guidelines, settlement workflows, supplier recovery dependencies, and payment channels for approved refunds.',
+      'Written cancellation notice requirements, third-party supplier conditions, refund eligibility, and settlement workflows.',
     sections: [
       {
-        id: 'refund-eligibility',
-        heading: 'Refund Eligibility',
+        id: 'cancellation-notice',
+        heading: 'Written Cancellation Requirement',
         paragraphs: [
-          'Approved refunds apply only to verified refundable balances after deducting applicable third-party supplier cancellation penalties, non-refundable visa/government fees, payment gateway processing charges, and documented service charges set out in the confirmed booking agreement.',
+          `All requests to cancel or reschedule confirmed holiday packages, hotel stays, PedneCar fleet bookings, or event engagements must be submitted in writing via our official booking email (${EMAIL}) referencing your confirmed booking reference.`,
         ],
       },
       {
-        id: 'settlement-process',
-        heading: 'Processing & Settlement Channels',
+        id: 'supplier-penalties',
+        heading: 'Third-Party Supplier & Service Rules',
         paragraphs: [
-          'Refunds are credited strictly to the original remitter account or payment source used for the booking settlement, following receipt of finalized credit confirmations from involved airlines, hotels, or overseas DMCs.',
-        ],
-      },
-      {
-        id: 'no-shows',
-        heading: 'No-Shows & Unutilized Services',
-        paragraphs: [
-          'Partial trip curtailments, unused sightseeing vouchers, missed airport pickups where no prior delay notice was provided, or hotel no-shows are generally ineligible for refund unless explicitly recovered from the respective supplier in writing.',
-        ],
-      },
-    ],
-  },
-  'cookie-policy': {
-    title: 'Cookie Policy',
-    description:
-      'Transparency on cookies and browser storage used for security sessions, localization preferences, and optional site telemetry.',
-    sections: [
-      {
-        id: 'essential-cookies',
-        heading: 'Strictly Necessary Session Cookies',
-        paragraphs: [
-          'Authenticated portal routes rely on HTTP-only, HMAC-signed security cookies (such as session tokens) to verify logged-in users and protect accounts against cross-site or unauthorized requests.',
-        ],
-      },
-      {
-        id: 'preference-storage',
-        heading: 'Localization & Currency Preferences',
-        paragraphs: [
-          'Our internationalization and multi-currency UI stores your chosen display language and currency in browser storage so holiday prices and translated interfaces remain consistent as you browse.',
-        ],
-      },
-      {
-        id: 'analytics-tags',
-        heading: 'Analytics & Performance Measurement',
-        paragraphs: [
-          'The site includes internal page-view tracking (/api/track) skipping private administrative workspaces, as well as Google Tag Manager / Google Analytics (G-K09V6901MT) as configured in the application layout. You may control analytics cookies using your browser settings.',
-        ],
-      },
-    ],
-  },
-  disclaimer: {
-    title: 'Website & Travel Disclaimer',
-    description:
-      'Clarifications on indicative travel pricing, visual media, third-party operational changes, and AI-assisted travel tips.',
-    sections: [
-      {
-        id: 'indicative-pricing',
-        heading: 'Indicative Pricing & Dynamic Availability',
-        paragraphs: [
-          'All starting prices, hotel availability calendars, and multi-currency conversions shown across the website are provided for planning reference only and do not constitute a binding offer until confirmed in an official written quotation.',
-        ],
-      },
-      {
-        id: 'weather-ai-tools',
-        heading: 'Travel Assistant & Packing Information',
-        paragraphs: [
-          'Interactive utilities such as Aura Travel Chat and Weather/Packing advisories offer general planning suggestions and must not be treated as official aviation, health, entry/visa, or legal advice. Always verify current government travel advisories before departure.',
-        ],
-      },
-      {
-        id: 'project-timelines',
-        heading: 'Upcoming Developments & External Links',
-        paragraphs: [
-          'Pre-opening project timelines (such as Resort SuvarnKonkan Palace targeted for 2027) and architectural imagery represent current development plans subject to regulatory and construction schedules.',
-        ],
-      },
-    ],
-  },
-  'booking-terms': {
-    title: 'Booking Terms & Conditions',
-    description:
-      'Customer obligations covering traveler identity accuracy, passport/visa compliance, check-in norms, and vehicle usage.',
-    sections: [
-      {
-        id: 'traveler-documents',
-        heading: 'Passport, Visa & Identity Accuracy',
-        paragraphs: [
-          'Guests are responsible for verifying accurate legal names matching government IDs or passports, adequate passport validity (typically minimum 6 months beyond return travel date), and timely visa submission.',
-        ],
-      },
-      {
-        id: 'checkin-transport',
-        heading: 'Accommodation & PedneCar Transport Conduct',
-        paragraphs: [
-          'Standard hotel check-in/out timings, statutory photo ID verification at resort reception, and permitted passenger capacity/luggage limits in PedneCar tourist vehicles apply to all bookings.',
-        ],
-      },
-      {
-        id: 'pricing-taxes',
-        heading: 'Taxes, Exchange Fluctuations & Revisions',
-        paragraphs: [
-          'Confirmed invoices incorporate applicable GST (India GSTIN: 27AAKCK6182G1Z7) or UAE statutory levies prevailing at billing. Sudden regulatory tax changes, airline fuel surcharges, or currency shifts prior to full ticketing may be reflected before final issuance.',
-        ],
-      },
-    ],
-  },
-  'franchise-terms': {
-    title: 'Franchise Terms & Disclosures',
-    description:
-      'Pre-enquiry disclosures governing KonkanArabia hospitality, Suvarna’s Konkan Swad, and Mumbai to Malabar Food Express franchise evaluations.',
-    sections: [
-      {
-        id: 'non-binding-enquiry',
-        heading: 'Enquiries Do Not Constitute Franchise Grants',
-        paragraphs: [
-          'Submitting an online franchise form, downloading marketing materials, or attending initial discovery discussions does not create a franchise agreement, exclusivity, or territorial reservation.',
-        ],
-      },
-      {
-        id: 'financial-representations',
-        heading: 'No Unverified Financial Guarantees',
-        paragraphs: [
-          'Franchise formats across QSR, dine-in, or hospitality units depend on real-estate location, lease terms, municipal food/hospitality licenses, staffing, and operator execution. KonkanArabia issues zero guaranteed profit or ROI assurances online; any commercial benchmarks are evaluated strictly within formal Franchise Disclosure & definitive agreements.',
-        ],
-      },
-      {
-        id: 'brand-ip',
-        heading: 'Trademark & Concept Protection',
-        paragraphs: [
-          'KonkanArabia®, PedneCar, Mumbai to Malabar Food Express, Suvarna’s Konkan Swad, and related marks remain exclusive corporate assets usable only under executed written license agreements.',
-        ],
-      },
-    ],
-  },
-  'data-protection': {
-    title: 'Data Protection Information',
-    description:
-      'Technical, organizational, and access-control measures protecting personal data across public forms and authenticated portals.',
-    sections: [
-      {
-        id: 'security-controls',
-        heading: 'Application & Storage Safeguards',
-        paragraphs: [
-          'KonkanArabia applies layered application security controls across public and administrative endpoints:',
+          'Travel and hospitality arrangements involve third-party airlines, hotels, immigration authorities, and transport partners whose policies apply alongside administrative service fees:',
         ],
         bullets: [
-          'Input Validation & HTML Sanitization: Strict schema enforcement (Zod) and rich-text sanitization against injection payloads.',
-          'Authentication & Revocation: Scrypt salted credential hashing, HMAC-signed HTTP-only session cookies, database-backed revocable sessions, and failed-login throttling.',
-          'Upload Restrictions & Logging: Strict MIME type, extension, and size validation for document uploads alongside administrative audit trails.',
+          'Airfares & Peak-Season Hotel Inventory: Certain discounted tickets and peak-date coastal/international resort rooms carry strict supplier non-refundable terms communicated at quote confirmation.',
+          'PedneCar Vehicle & Airport Transfers: Written cancellation notice should be communicated to the Mapusa Goa Fleet Desk (+91 86258 07465) prior to vehicle dispatch.',
+          'Visa Assistance Fees: Government embassy and immigration application charges are non-refundable once filed with authorities.',
         ],
       },
       {
-        id: 'no-excess-collection',
-        heading: 'Data Minimization & Role Isolation',
+        id: 'refund-eligibility',
+        heading: 'Refund Eligibility & Settlement Channels',
         paragraphs: [
-          'Customers, employees, managers, HR personnel, partners, and system administrators are strictly partitioned via role-based access control (RBAC) so sensitive personnel, payroll, passport, or financial files are never exposed to unauthorized roles.',
-        ],
-      },
-      {
-        id: 'incident-grievance',
-        heading: 'Security Reporting & Data Requests',
-        paragraphs: [
-          `Suspected unauthorized account access or formal data protection enquiries should be directed promptly to ${EMAIL} or our Navi Mumbai Corporate HQ (${HQ}).`,
+          'Approved refunds apply to verified refundable balances after deducting third-party supplier cancellation penalties, non-refundable government/visa charges, and payment gateway processing fees stated on your issued written Proforma Invoice or Booking Confirmation. Refunds are credited to the original remitter account or payment source after supplier credit confirmation. Unused services or no-shows without prior notice are generally non-refundable.',
         ],
       },
     ],

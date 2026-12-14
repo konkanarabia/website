@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen, Newspaper } from 'lucide-react';
 import PageBanner from '@/components/site/PageBanner';
-import PlaceholderNotice from '@/components/site/PlaceholderNotice';
+import { VERIFIED_NEWS_UPDATES } from '@/lib/corporate-data';
 import { getPublishedPostsByType } from '@/lib/public-cms';
 import { sanitizeRichHtml } from '@/lib/sanitize';
 
 export const revalidate = 120;
 
 export const metadata: Metadata = {
-  title: 'Travel Journal & Editorial Blog',
+  title: 'Travel Journal, News & Updates',
   description:
-    'Travel guides, Konkan & Goa trip planning resources, Dubai travel insights, and coastal culinary heritage highlights from KonkanArabia Hospitality Group.',
+    'Travel guides, Konkan & Goa trip planning resources, official group news updates, and coastal culinary heritage highlights from KonkanArabia Hospitality Group.',
   alternates: { canonical: '/blog' },
 };
 
@@ -71,7 +71,7 @@ export default async function BlogPage() {
         ]}
         actions={[
           { label: 'Plan a Holiday Package', href: '/enquiry' },
-          { label: 'Company News & Updates', href: '/news', variant: 'secondary' },
+          { label: 'Company Gallery', href: '/gallery', variant: 'secondary' },
         ]}
       />
 
@@ -176,10 +176,59 @@ export default async function BlogPage() {
           ))}
         </div>
 
-        <PlaceholderNotice
-          title="Editorial Blog Connected to Admin Content CMS"
-          message="Division destination guides are published below alongside live editorial dispatches managed through the Admin Content & Blog CMS."
-        />
+        <section className="space-y-6">
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#0066a1]">
+              <Newspaper className="h-3.5 w-3.5" />
+              Group Dispatches &amp; Announcements
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
+              Latest KonkanArabia News &amp; Milestones
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {VERIFIED_NEWS_UPDATES.map((item) => (
+              <article
+                key={item.id}
+                className="bg-white rounded-3xl border border-slate-200/80 shadow-soft overflow-hidden flex flex-col hover:shadow-lift transition-shadow"
+              >
+                <div className="relative h-56 w-full bg-slate-100">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                  <span className="absolute top-4 left-4 rounded-full bg-amber-500 text-slate-950 px-3 py-1 text-xs font-bold uppercase tracking-wider">
+                    {item.category}
+                  </span>
+                </div>
+                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-2.5">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#0066a1]">
+                      {item.date}
+                    </p>
+                    <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                      {item.summary}
+                    </p>
+                  </div>
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-2 text-sm font-bold text-[#0066a1] hover:text-[#D9411A] pt-2 transition-colors"
+                  >
+                    <span>Explore Division</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

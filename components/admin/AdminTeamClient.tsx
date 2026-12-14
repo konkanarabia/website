@@ -269,7 +269,7 @@ export default function AdminTeamClient({
                   setFormState({ ...formState, showInPublicDirectory: e.target.checked })
                 }
               />
-              <span>Show in /directory</span>
+              <span>Show on /team Directory</span>
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -279,7 +279,7 @@ export default function AdminTeamClient({
                   setFormState({ ...formState, isPlaceholder: e.target.checked })
                 }
               />
-              <span>Mark as Editable Placeholder</span>
+              <span>Mark as Draft Profile</span>
             </label>
           </div>
           <Button type="submit" disabled={saving} className="w-full">
@@ -298,7 +298,7 @@ export default function AdminTeamClient({
           {members.length === 0 ? (
             <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500 text-sm">
               <Users className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-              No custom TeamMember records in MongoDB yet. Verified alliance partner Eva Pérez &amp; editable placeholders are rendered until you save entries here.
+              No custom TeamMember records in MongoDB yet. Default verified leadership and alliance profiles are rendered until you save entries here.
             </div>
           ) : (
             members.map((m) => (

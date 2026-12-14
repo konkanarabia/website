@@ -154,6 +154,15 @@ export async function requirePortalUser(): Promise<PortalSessionUser> {
   return user;
 }
 
+export async function requireCustomerPortalUser(): Promise<PortalSessionUser> {
+  const user = await getCurrentPortalUser();
+  if (!user) throw new PortalUnauthorizedError();
+  if (!['customer', 'admin'].includes(user.role)) {
+    throw new PortalUnauthorizedError('Customer portal authentication required');
+  }
+  return user;
+}
+
 export async function requirePortalRoles(allowedRoles: UserRole[]): Promise<PortalSessionUser> {
   const user = await requirePortalUser();
   if (!allowedRoles.includes(user.role)) {

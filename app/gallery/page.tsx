@@ -40,15 +40,15 @@ export default async function GalleryPage() {
         <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
-              Need High-Resolution Media Assets for Press Coverage?
+              Looking for Verified Brand &amp; Corporate Credentials?
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Download our verified Corporate Profile PDF and brand guidelines via our Press & Media center.
+              Download our official Company Profile PDF, brand wordmark, and statutory licenses.
             </p>
           </div>
-          <Link href="/press">
+          <Link href="/certifications">
             <Button className="bg-[#004e7c] hover:bg-[#003b5e] text-white font-bold rounded-xl px-6">
-              Visit Press Center
+              Certifications &amp; Profile
             </Button>
           </Link>
         </div>

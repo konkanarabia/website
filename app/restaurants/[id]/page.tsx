@@ -56,7 +56,7 @@ export default async function RestaurantDetailPage({ params }: { params: Promise
   ];
 
   return (
-    <main className="bg-white min-h-screen pt-24">
+    <div className="bg-white min-h-screen pt-24">
       {/* Schema.org FoodEstablishment & Breadcrumb */}
       <script
         type="application/ld+json"
@@ -80,8 +80,8 @@ export default async function RestaurantDetailPage({ params }: { params: Promise
         item={withSanitizedDetails(JSON.parse(JSON.stringify(res)))} 
         allItems={JSON.parse(JSON.stringify(allRes))}
         category="restaurants"
-        categoryTitle="Food & Restaurants"
+        categoryTitle="Food, Theme Restaurants & Bar"
       />
-    </main>
+    </div>
   );
 }

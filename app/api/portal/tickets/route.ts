@@ -3,12 +3,12 @@ import { randomBytes } from 'node:crypto';
 import dbConnect from '@/lib/mongodb';
 import SupportTicket from '@/lib/models/SupportTicket';
 import PortalNotification from '@/lib/models/PortalNotification';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import { supportTicketCreateSchema } from '@/lib/portal-validations';
 
 export async function GET() {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     await dbConnect();
     const tickets = await SupportTicket.find({ userId: user.id })
       .sort({ updatedAt: -1 })
@@ -24,7 +24,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     const body = await request.json();
     const parsed = supportTicketCreateSchema.safeParse(body);
     if (!parsed.success) {

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Award, Briefcase, GraduationCap, Heart, MapPin } from 'lucide-react';
+import { Award, Briefcase, Heart, MapPin } from 'lucide-react';
 import PageBanner from '@/components/site/PageBanner';
-import PlaceholderNotice from '@/components/site/PlaceholderNotice';
 import CareersExplorer from '@/components/site/CareersExplorer';
 import { getOpenJobs } from '@/app/actions/careers';
 import { Button } from '@/components/ui/button';
@@ -12,7 +11,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'Careers & Job Openings',
   description:
-    'Explore career opportunities across KonkanArabia Hospitality Group—holiday travel consulting, PedneCar Goa fleet logistics, resorts, culinary venues, and internships.',
+    'Explore career opportunities across KonkanArabia Hospitality Group—holiday travel consulting, PedneCar Goa fleet logistics, resorts, and culinary venues.',
   alternates: { canonical: '/careers' },
 };
 
@@ -31,8 +30,7 @@ export default async function CareersPage() {
           { label: 'Careers', href: '/careers' },
         ]}
         actions={[
-          { label: 'Internship Opportunities', href: '/careers/internships' },
-          { label: 'General Application', href: '/careers/general-application/apply', variant: 'secondary' },
+          { label: 'General Application', href: '/careers/general-application/apply' },
         ]}
       />
 
@@ -68,13 +66,6 @@ export default async function CareersPage() {
           ))}
         </div>
 
-        {!hasLiveDatabaseJobs && (
-          <PlaceholderNotice
-            title="Recruitment Pipeline Notice — Editable Role Templates Shown"
-            message="No live database vacancies are currently published in the hiring queue. The roles listed below are editable sample role templates representing active business divisions; submit an application or general resume below and HR can publish verified live openings via Admin → Careers."
-          />
-        )}
-
         <section className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -86,12 +77,6 @@ export default async function CareersPage() {
                 Explore Openings by Department &amp; Location
               </h2>
             </div>
-            <Link href="/careers/internships">
-              <Button variant="outline" className="rounded-xl border-[#0066a1]/30 text-[#004e7c] font-semibold">
-                <GraduationCap className="h-4 w-4 mr-2" />
-                View Internships
-              </Button>
-            </Link>
           </div>
 
           <CareersExplorer jobs={jobs} hasLiveDatabaseJobs={hasLiveDatabaseJobs} />

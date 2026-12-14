@@ -1,10 +1,10 @@
 import dbConnect from '@/lib/mongodb';
 import Booking from '@/lib/models/Booking';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import CustomerBookingsClient from '@/components/portal/CustomerBookingsClient';
 
 export default async function CustomerBookingsPage() {
-  const user = await requirePortalUser();
+  const user = await requireCustomerPortalUser();
   await dbConnect();
   const bookings = await Booking.find({ userId: user.id })
     .sort({ createdAt: -1 })

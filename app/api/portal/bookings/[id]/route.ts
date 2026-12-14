@@ -2,14 +2,14 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import Booking from '@/lib/models/Booking';
 import PortalNotification from '@/lib/models/PortalNotification';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     const { id } = await params;
     const body = await request.json();
     const action = body?.action;

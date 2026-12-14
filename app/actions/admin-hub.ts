@@ -475,8 +475,6 @@ export async function upsertContentPostAdmin(payload: {
     summary: `Published ${payload.postType} post "${payload.title}"`,
   });
   revalidatePath('/blog');
-  revalidatePath('/news');
-  revalidatePath('/press');
   revalidatePath('/admin/cms');
   return { success: true };
 }

@@ -1,10 +1,10 @@
 import dbConnect from '@/lib/mongodb';
 import PortalNotification from '@/lib/models/PortalNotification';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import CustomerNotificationsClient from '@/components/portal/CustomerNotificationsClient';
 
 export default async function CustomerNotificationsPage() {
-  const user = await requirePortalUser();
+  const user = await requireCustomerPortalUser();
   await dbConnect();
   const notifications = await PortalNotification.find({ userId: user.id })
     .sort({ createdAt: -1 })

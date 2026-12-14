@@ -14,11 +14,11 @@ import TravelDocument from '@/lib/models/TravelDocument';
 import Invoice from '@/lib/models/Invoice';
 import PortalNotification from '@/lib/models/PortalNotification';
 import SupportTicket from '@/lib/models/SupportTicket';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import { Button } from '@/components/ui/button';
 
 export default async function CustomerDashboardPage() {
-  const user = await requirePortalUser();
+  const user = await requireCustomerPortalUser();
   await dbConnect();
 
   const [bookings, savedCount, docsCount, invoices, unreadNotifs, openTickets] =

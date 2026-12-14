@@ -7,7 +7,7 @@ export default function NotFound() {
     { label: 'Holiday Packages', href: '/destinations', icon: Sparkles },
     { label: 'PedneCar Fleet (Goa)', href: '/pednecar', icon: Car },
     { label: 'Hotels & Resorts', href: '/hospitality', icon: Hotel },
-    { label: 'Contact Directory', href: '/contact-directory', icon: MapPin },
+    { label: 'Contact & Offices', href: '/contact', icon: MapPin },
   ];
 
   return (

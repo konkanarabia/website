@@ -92,8 +92,8 @@ export default async function DestinationList() {
           })}
         </div>
       ) : (
-        <div className="py-20 text-center bg-slate-50 rounded-3xl border-2 border-dashed border-slate-200">
-           <p className="text-slate-400 font-bold italic">New Curated Packages Coming Soon...</p>
+        <div className="py-16 text-center bg-slate-50 rounded-3xl border border-slate-200 px-6">
+           <p className="text-slate-600 font-semibold">Custom itineraries for this region are available through our Travel Desk.</p>
         </div>
       )}
     </div>

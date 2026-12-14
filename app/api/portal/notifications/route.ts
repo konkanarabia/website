@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import PortalNotification from '@/lib/models/PortalNotification';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 
 export async function PATCH(request: Request) {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     const body = await request.json();
 
     await dbConnect();

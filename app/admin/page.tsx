@@ -8,6 +8,7 @@ import { getPaginatedRestaurants } from '@/app/actions/restaurants';
 import { getEnquiryCount, getPaginatedEnquiries, getEnquiryStats } from '@/app/actions/enquiries';
 import { getReviewCount, getPaginatedReviews } from '@/app/actions/reviews';
 import Link from 'next/link';
+import Image from 'next/image';
 import { redirect } from 'next/navigation';
 import { isAdmin } from '@/lib/auth';
 
@@ -345,7 +346,7 @@ export default async function AdminDashboard(props: {
                     <td className="px-6 py-4">
                       {dest.image ? (
                         <div className="w-16 h-12 rounded-md overflow-hidden bg-gray-100 relative shadow-sm border border-gray-200">
-                          <img src={dest.image} alt={dest.name} className="w-full h-full object-cover" />
+                          <Image src={dest.image} alt={dest.name} fill className="object-cover" sizes="64px" />
                         </div>
                       ) : (
                         <div className="w-16 h-12 rounded-md bg-gray-100 flex items-center justify-center border border-gray-200 text-gray-400">
@@ -455,7 +456,7 @@ export default async function AdminDashboard(props: {
                     <td className="px-6 py-4">
                       {!isPlaceholderImage(v.image) ? (
                         <div className="w-16 h-12 rounded-md overflow-hidden bg-gray-100 relative shadow-sm border border-gray-200">
-                          <img src={v.image} alt={v.name} className="w-full h-full object-cover" />
+                          <Image src={v.image} alt={v.name} fill className="object-cover" sizes="64px" />
                         </div>
                       ) : (
                         <div className={`w-16 h-12 rounded-md flex items-center justify-center ${v.listColor || 'bg-gray-100 text-gray-500'} border border-gray-100`}>
@@ -568,7 +569,7 @@ export default async function AdminDashboard(props: {
                     <td className="px-6 py-4">
                       {!isPlaceholderImage(v.image) ? (
                         <div className="w-16 h-12 rounded-md overflow-hidden bg-gray-100 relative shadow-sm border border-gray-200">
-                          <img src={v.image} alt={v.name} className="w-full h-full object-cover" />
+                          <Image src={v.image} alt={v.name} fill className="object-cover" sizes="64px" />
                         </div>
                       ) : (
                         <div className={`w-16 h-12 rounded-md flex items-center justify-center ${v.listColor || 'bg-gray-100 text-gray-500'} border border-gray-100`}>
@@ -681,7 +682,7 @@ export default async function AdminDashboard(props: {
                     <td className="px-6 py-4">
                       {!isPlaceholderImage(e.image) ? (
                         <div className="w-16 h-12 rounded-md overflow-hidden bg-gray-100 relative shadow-sm border border-gray-200">
-                          <img src={e.image} alt={e.name} className="w-full h-full object-cover" />
+                          <Image src={e.image} alt={e.name} fill className="object-cover" sizes="64px" />
                         </div>
                       ) : (
                         <div className={`w-16 h-12 rounded-md flex items-center justify-center ${e.listColor || 'bg-gray-100 text-gray-500'} border border-gray-100`}>
@@ -784,7 +785,7 @@ export default async function AdminDashboard(props: {
                         <div className="flex items-center gap-4">
                           <div className="relative h-12 w-16 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 flex-shrink-0">
                             {!isPlaceholderImage(h.image) ? (
-                              <img src={h.image} alt={h.name} className="h-full w-full object-cover" />
+                              <Image src={h.image} alt={h.name} fill className="object-cover" sizes="64px" />
                             ) : (
                               <div className="flex h-full w-full items-center justify-center text-slate-400">
                                 <ImageIcon size={20} />
@@ -877,7 +878,7 @@ export default async function AdminDashboard(props: {
                         <div className="flex items-center gap-4">
                           <div className="relative h-12 w-16 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 flex-shrink-0">
                             {!isPlaceholderImage(r.image) ? (
-                              <img src={r.image} alt={r.name} className="h-full w-full object-cover" />
+                              <Image src={r.image} alt={r.name} fill className="object-cover" sizes="64px" />
                             ) : (
                               <div className="flex h-full w-full items-center justify-center text-slate-400">
                                 <ImageIcon size={20} />

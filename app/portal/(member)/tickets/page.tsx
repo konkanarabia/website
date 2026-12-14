@@ -1,10 +1,10 @@
 import dbConnect from '@/lib/mongodb';
 import SupportTicket from '@/lib/models/SupportTicket';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import CustomerTicketsClient from '@/components/portal/CustomerTicketsClient';
 
 export default async function CustomerTicketsPage() {
-  const user = await requirePortalUser();
+  const user = await requireCustomerPortalUser();
   await dbConnect();
   const tickets = await SupportTicket.find({ userId: user.id })
     .sort({ updatedAt: -1 })

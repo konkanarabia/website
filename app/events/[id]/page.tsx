@@ -56,7 +56,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
   ];
 
   return (
-    <main className="bg-white min-h-screen pt-24">
+    <div className="bg-white min-h-screen pt-24">
       {/* Schema.org Service & Breadcrumb */}
       <script
         type="application/ld+json"
@@ -82,6 +82,6 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         category="events"
         categoryTitle="Event Management"
       />
-    </main>
+    </div>
   );
 }

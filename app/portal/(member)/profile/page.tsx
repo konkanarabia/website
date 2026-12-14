@@ -1,8 +1,8 @@
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import CustomerProfileClient from '@/components/portal/CustomerProfileClient';
 
 export default async function CustomerProfilePage() {
-  const user = await requirePortalUser();
+  const user = await requireCustomerPortalUser();
 
   return (
     <div className="space-y-6">

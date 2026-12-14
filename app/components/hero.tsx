@@ -392,11 +392,11 @@ export default function Hero() {
                   </motion.div>
 
                   {/* Masked Headline Words — freshcart-landing signature style */}
-                  <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-black mb-4 text-white tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
+                  <h1 className="flex w-full max-w-full flex-wrap justify-center gap-x-[0.25em] text-center text-3xl sm:text-5xl lg:text-6xl font-serif font-black mb-4 text-white tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
                     {words.map((word, wIdx) => (
                       <span
                         key={`${word}-${wIdx}`}
-                        className="mr-[0.25em] inline-block overflow-hidden pb-[0.08em] align-bottom"
+                        className="inline-block overflow-hidden pb-[0.08em] align-bottom"
                       >
                         <motion.span
                           key={`word-${slide.id}-${wIdx}-${isActive}`}

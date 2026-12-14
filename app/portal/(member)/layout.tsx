@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { getCurrentPortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import CustomerPortalShell from '@/components/portal/CustomerPortalShell';
 
 export const dynamic = 'force-dynamic';
@@ -9,8 +9,10 @@ export default async function CustomerMemberLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const user = await getCurrentPortalUser();
-  if (!user) {
+  let user;
+  try {
+    user = await requireCustomerPortalUser();
+  } catch {
     redirect('/portal/login');
   }
 

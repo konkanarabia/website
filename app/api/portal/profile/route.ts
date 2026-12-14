@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import User from '@/lib/models/User';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import { customerProfileUpdateSchema } from '@/lib/portal-validations';
 
 export async function PATCH(request: Request) {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     const body = await request.json();
     const parsed = customerProfileUpdateSchema.safeParse(body);
     if (!parsed.success) {

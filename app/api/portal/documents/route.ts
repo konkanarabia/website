@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import TravelDocument from '@/lib/models/TravelDocument';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import { validateUploadedDocument } from '@/lib/upload-validation';
 
 export async function GET() {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     await dbConnect();
     const docs = await TravelDocument.find({ userId: user.id })
       .select('-dataBase64')
@@ -23,7 +23,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     const formData = await request.formData();
 
     const title = String(formData.get('title') || '').trim().slice(0, 120);

@@ -35,13 +35,13 @@ export interface PublicJobView {
 
 /**
  * Verified public corporate leadership, MCA statutory board directors,
- * international alliance partner, and platform engineering profile.
+ * international alliance partner, and technical and creative leadership profile.
  */
 export const VERIFIED_AND_PLACEHOLDER_TEAM: PublicTeamProfile[] = [
   {
     slug: 'sudesh-pednekar',
     name: 'Sudesh Pednekar',
-    designation: 'Founder',
+    designation: 'Founder & MD',
     department: 'Founder & Executive Leadership',
     category: 'founder',
     bio: 'Founder of KonkanArabia Hospitality & Holiday Group, leading strategic vision, coastal hospitality partnerships, regional tourism growth, and group ventures across India and Dubai.',
@@ -55,10 +55,10 @@ export const VERIFIED_AND_PLACEHOLDER_TEAM: PublicTeamProfile[] = [
   {
     slug: 'meerabai-mahadev-ankolekar',
     name: 'Meerabai Mahadev Ankolekar',
-    designation: 'Director — Board of Directors',
-    department: 'Board of Directors',
+    designation: 'CEO & COO',
+    department: 'Executive Leadership',
     category: 'board',
-    bio: 'Registered Director of Konkanarabia Hospitality and Holiday Management Private Limited (CIN: U55101PN2023PTC225460, incorporated November 6, 2023 under ROC Pune), providing statutory governance and strategic oversight across coastal hospitality, tourism, and group divisions.',
+    bio: 'Chief Executive Officer and Chief Operating Officer of Konkanarabia Hospitality and Holiday Management Private Limited, providing executive leadership across coastal hospitality, tourism, and group divisions.',
     qualifications: 'MCA Registered Director (Appointed November 6, 2023)',
     location: 'Malvan, Sindhudurg & Navi Mumbai, India',
     photoUrl: '/team/meerabai-mahadev-ankolekar.webp',
@@ -70,7 +70,7 @@ export const VERIFIED_AND_PLACEHOLDER_TEAM: PublicTeamProfile[] = [
   {
     slug: 'rutvi-raghob-ankolekar',
     name: 'Rutvi Raghob Ankolekar',
-    designation: 'Director — Board of Directors',
+    designation: 'Director',
     department: 'Board of Directors',
     category: 'board',
     bio: 'Registered Director of Konkanarabia Hospitality and Holiday Management Private Limited (CIN: U55101PN2023PTC225460, incorporated November 6, 2023 under ROC Pune), overseeing corporate administration, regulatory compliance, and multi-division hospitality operations.',
@@ -99,10 +99,10 @@ export const VERIFIED_AND_PLACEHOLDER_TEAM: PublicTeamProfile[] = [
   {
     slug: 'manthan-ankolekar',
     name: 'Manthan Ankolekar',
-    designation: 'Full-Stack Software Engineer — Digital Platform & Systems',
-    department: 'Technology & Digital Platforms',
+    designation: 'Technical & Creative Director',
+    department: 'Technology & Creative Direction',
     category: 'department-head',
-    bio: 'Full-Stack Software Engineer architecting and building KonkanArabia Hospitality Group’s digital platform—spanning multi-division tourism showcases, PedneCar fleet tools, AI concierge and automated enquiry workflows, and customer, employee, partner, and admin portals.',
+    bio: 'Leads technical and creative direction for KonkanArabia Hospitality Group’s digital platform and brand experience, spanning multi-division tourism showcases, PedneCar fleet tools, AI concierge and automated enquiry workflows, and customer, employee, partner, and admin portals.',
     qualifications: 'B.E. in Computer Science & Engineering, Sahyadri College of Engineering & Management',
     location: 'Karnataka & Maharashtra, India',
     photoUrl: '/team/manthan-ankolekar.webp',
@@ -125,7 +125,7 @@ export const SAMPLE_CAREER_TEMPLATES: PublicJobView[] = [
     department: 'Holidays & Tours',
     location: 'Vashi, Navi Mumbai',
     employmentType: 'Full-Time',
-    experienceLevel: '[EDITABLE TEMPLATE] 1–3 Years Experience',
+    experienceLevel: '1–3 Years Experience',
     description:
       'Design tailored domestic (Konkan, Goa, Kerala, Rajasthan, Kashmir) and international (UAE, Europe, SE Asia) holiday itineraries, coordinate supplier rates, and manage guest enquiries end to end.',
     requirements: [
@@ -149,7 +149,7 @@ export const SAMPLE_CAREER_TEMPLATES: PublicJobView[] = [
     department: 'PedneCar Mobility',
     location: 'Mapusa, Goa',
     employmentType: 'Full-Time',
-    experienceLevel: '[EDITABLE TEMPLATE] Goa Operations Desk',
+    experienceLevel: 'Goa Operations Desk',
     description:
       'Coordinate yellow-plate tourist taxis, Toyota Rumion MUVs, and MOPA / Dabolim airport pickups while maintaining courteous guest service and vehicle readiness.',
     requirements: [
@@ -165,26 +165,23 @@ export const SAMPLE_CAREER_TEMPLATES: PublicJobView[] = [
     isVerifiedLive: false,
     isTemplate: true,
   },
-  {
-    slug: 'hospitality-operations-internship',
-    title: 'Hospitality, Tourism & Business Operations Internship',
-    department: 'Hospitality & Management',
-    location: 'Navi Mumbai / Goa / Konkan',
-    employmentType: 'Internship',
-    experienceLevel: '[EDITABLE TEMPLATE] Final-Year Students & Fresh Graduates',
-    description:
-      'Hands-on hospitality training track spanning guest relations, resort front-office operations, holiday packaging assistance, culinary event support, and digital operations.',
-    requirements: [
-      'Pursuing or completed degree/diploma in Hotel Management, Tourism, or Business Administration.',
-      'Enthusiasm for coastal hospitality and multicultural guest service.',
-    ],
-    responsibilities: [
-      'Assist resort & sales coordinators with guest welcome logistics and itinerary preparation.',
-      'Support destination cataloging, franchise documentation, and customer feedback collection.',
-    ],
-    isInternship: true,
-    status: 'open',
-    isVerifiedLive: false,
-    isTemplate: true,
-  },
 ];
+
+const TEAM_MONOGRAM_SLUGS = new Set([
+  'meerabai-mahadev-ankolekar',
+  'rutvi-raghob-ankolekar',
+]);
+
+/** Returns Tailwind image sizing and focal classes for team cards and profile pages. */
+export function getTeamPhotoObjectClass(
+  member: Pick<PublicTeamProfile, 'slug' | 'photoUrl'>,
+): string {
+  if (member.photoUrl.includes('KonkanArabia-New-Logo')) {
+    return 'object-contain bg-white p-10';
+  }
+  const isMonogramCard =
+    member.photoUrl.startsWith('/team/') &&
+    !member.photoUrl.includes('-photo-') &&
+    TEAM_MONOGRAM_SLUGS.has(member.slug);
+  return isMonogramCard ? 'object-cover object-center' : 'object-cover object-top';
+}

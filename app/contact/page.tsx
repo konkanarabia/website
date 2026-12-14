@@ -185,7 +185,7 @@ export default function ContactPage() {
                       <TranslatedText text="Address:" />
                     </p>
                     <p className="text-slate-600">
-                      <TranslatedText text="Binshama 2, Al Barsha 1, Opp. Armada Residence, Dubai, UAE." />
+                      <TranslatedText text="507, Binshama 2, Al Barsha 1, Opp. Armada Residence, Dubai, UAE." />
                     </p>
                   </div>
                 </div>
@@ -302,11 +302,13 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-500 uppercase tracking-widest">
+                    <label htmlFor="contact_name" className="text-sm font-bold text-slate-500 uppercase tracking-widest">
                       <TranslatedText text="Full Name" />
                     </label>
                     <Input
+                      id="contact_name"
                       name="name"
+                      autoComplete="name"
                       placeholder={namePlaceholder}
                       value={formData.name}
                       onChange={handleChange}
@@ -321,12 +323,14 @@ export default function ContactPage() {
                     {errors.name && <p className="text-xs font-semibold text-red-500 mt-1">{errors.name}</p>}
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-500 uppercase tracking-widest">
+                    <label htmlFor="contact_email" className="text-sm font-bold text-slate-500 uppercase tracking-widest">
                       <TranslatedText text="Email Address" />
                     </label>
                     <Input
+                      id="contact_email"
                       type="email"
                       name="email"
+                      autoComplete="email"
                       placeholder={emailPlaceholder}
                       value={formData.email}
                       onChange={handleChange}
@@ -342,7 +346,7 @@ export default function ContactPage() {
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-500 uppercase tracking-widest">
+                  <label htmlFor="phone" className="text-sm font-bold text-slate-500 uppercase tracking-widest">
                     <TranslatedText text="Phone Number" />
                   </label>
                   <PhoneInput
@@ -357,10 +361,11 @@ export default function ContactPage() {
                   {errors.phone && <p className="text-xs font-semibold text-red-500 mt-1">{errors.phone}</p>}
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-500 uppercase tracking-widest">
+                  <label htmlFor="contact_message" className="text-sm font-bold text-slate-500 uppercase tracking-widest">
                     <TranslatedText text="Message" />
                   </label>
                   <Textarea
+                    id="contact_message"
                     name="message"
                     rows={6}
                     value={formData.message}

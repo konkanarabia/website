@@ -5,7 +5,6 @@ import dbConnect, { isMongoConfigured } from '@/lib/mongodb';
 import Review from '@/lib/models/Review';
 import Destination from '@/lib/models/Destination';
 import PageBanner from '@/components/site/PageBanner';
-import PlaceholderNotice from '@/components/site/PlaceholderNotice';
 import { Button } from '@/components/ui/button';
 import { getPublishedPortalFeedback } from '@/lib/public-cms';
 
@@ -76,7 +75,7 @@ export default async function TestimonialsPage() {
         badge="Authentic Guest Feedback"
         title="Traveler"
         highlight="Testimonials"
-        description="We publish only real reviews submitted directly through destination pages and moderated for authenticity—never fabricated endorsements."
+        description="We publish approved guest reviews submitted directly through our destination pages and moderated for authenticity."
         breadcrumbs={[
           { label: 'Resources', href: '/testimonials' },
           { label: 'Testimonials', href: '/testimonials' },
@@ -146,25 +145,26 @@ export default async function TestimonialsPage() {
             </div>
           </>
         ) : (
-          <div className="space-y-6">
-            <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-10 text-center space-y-4">
-              <MessageSquareQuote className="h-12 w-12 text-[#004e7c]/40 mx-auto" />
-              <h2 className="text-2xl font-serif font-bold text-slate-900">
-                Guest Reviews Load Live From Our Verified Database
-              </h2>
-              <p className="text-slate-600 max-w-xl mx-auto text-sm sm:text-base">
-                No guest review records are currently stored or reachable in this snapshot. Select any holiday destination page to read or contribute verified traveler feedback once connected.
-              </p>
-              <Link href="/destinations" className="inline-block pt-2">
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-10 text-center space-y-4">
+            <MessageSquareQuote className="h-12 w-12 text-[#004e7c]/40 mx-auto" />
+            <h2 className="text-2xl font-serif font-bold text-slate-900">
+              Share Your Experience With KonkanArabia
+            </h2>
+            <p className="text-slate-600 max-w-xl mx-auto text-sm sm:text-base">
+              We publish verified reviews directly from guests who travel with us. Browse a destination package or write to our hospitality team to share feedback from your trip.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
+              <Link href="/destinations">
                 <Button className="bg-[#004e7c] hover:bg-[#003b5e] text-white font-bold rounded-xl px-6">
                   Visit Destinations
                 </Button>
               </Link>
+              <Link href="/contact">
+                <Button variant="outline" className="rounded-xl border-slate-300 font-semibold px-6">
+                  Submit Trip Feedback
+                </Button>
+              </Link>
             </div>
-            <PlaceholderNotice
-              title="Zero Fabricated Reviews Policy"
-              message="In accordance with strict factual integrity standards, synthetic ratings or invented testimonials are never displayed here. Only authentic submitted reviews stored in the Review collection appear on this page."
-            />
           </div>
         )}
       </div>

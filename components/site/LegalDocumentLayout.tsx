@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { Scale, ShieldCheck, Building2, Mail, Phone } from 'lucide-react';
 import PageBanner from './PageBanner';
-import PlaceholderNotice from './PlaceholderNotice';
 import { COMPANY_INFO, LEGAL_POLICIES, OFFICE_LOCATIONS } from '@/lib/corporate-data';
 
 export interface LegalSection {
@@ -37,24 +36,15 @@ export default function LegalDocumentLayout({
       />
 
       <div className="container mx-auto px-4 sm:px-6 max-w-6xl py-12 md:py-16">
-        <div className="mb-8">
-          <PlaceholderNotice
-            variant="legal"
-            tag="COMPANY LEGAL REVIEW REQUIRED"
-            title="Standard Compliance Template — Requires Counsel Sign-Off"
-            message={`This ${title} document has been structured for KonkanArabia Hospitality Group using verified registration and contact records (${COMPANY_INFO.legalName}, CIN U55101PN2023PTC225460). Final clauses, statutory opt-outs, jurisdiction terms, and commercial refund timelines should be reviewed and approved by the company's legal counsel before enforceable commercial reliance. ${COMPANY_INFO.legalNameVerificationNote}`}
-          />
-        </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Policy Content */}
           <article className="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-10 space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100 text-xs sm:text-sm text-slate-500">
               <div className="inline-flex items-center gap-2 font-semibold text-[#004e7c]">
                 <Scale className="h-4 w-4 text-amber-600" />
-                <span>Document Reference: KA-POL-{slug.toUpperCase()}</span>
+                <span>{COMPANY_INFO.legalName} (CIN: U55101PN2023PTC225460)</span>
               </div>
-              <span>Status: Draft Policy Template for Company Review</span>
+              <span>Reference: KA-POL-{slug.toUpperCase()}</span>
             </div>
 
             {sections.map((section, index) => (
@@ -144,10 +134,10 @@ export default function LegalDocumentLayout({
                   View Official Certifications →
                 </Link>
                 <Link
-                  href="/contact-directory"
+                  href="/contact"
                   className="block text-sm font-semibold text-[#0066a1] hover:underline"
                 >
-                  Open Contact Directory →
+                  Contact Offices &amp; Helpdesk →
                 </Link>
               </div>
             </div>

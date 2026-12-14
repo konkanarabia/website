@@ -32,6 +32,8 @@ describe('sitemap', () => {
       '/restaurants',
       '/franchise',
       '/pednecar',
+      '/digital-solutions',
+      '/finance',
     ]) {
       expect(urls).toContain(`${BASE}${route}`);
     }

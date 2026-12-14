@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { FileCheck2, ExternalLink, Download, ShieldCheck } from 'lucide-react';
 import PageBanner from '@/components/site/PageBanner';
 import CertificateShowcase from '@/app/components/certificate-showcase';
-import PlaceholderNotice from '@/components/site/PlaceholderNotice';
 import { COMPANY_INFO, STATUTORY_REGISTRATIONS } from '@/lib/corporate-data';
 import { Button } from '@/components/ui/button';
 
@@ -27,19 +26,12 @@ export default function CertificationsPage() {
           { label: 'Certifications & Licenses', href: '/certifications' },
         ]}
         actions={[
-          { label: 'Contact Corporate Desk', href: '/contact-directory' },
+          { label: 'Contact Corporate Desk', href: '/contact' },
           { label: 'B2B Partnerships', href: '/partners', variant: 'secondary' },
         ]}
       />
 
       <div className="container mx-auto px-4 sm:px-6 max-w-6xl py-16 space-y-12">
-        <PlaceholderNotice
-          variant="info"
-          tag="STATUTORY DISCLOSURE & ADMIN SYNC NOTE"
-          title="Verified Public Registry Records"
-          message={`${COMPANY_INFO.legalNameVerificationNote} Documents shown below reflect verified certificates stored in the corporate repository. Updated annual Goa Travel Agent renewal certificates can be uploaded via the administration portal when issued.`}
-        />
-
         <section className="bg-white rounded-3xl border border-slate-200/80 shadow-soft overflow-hidden">
           <div className="px-6 sm:px-8 py-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -55,12 +47,20 @@ export default function CertificationsPage() {
                 </p>
               </div>
             </div>
-            <a href="/downloads/KonkanArabia_Company_Profile.pdf" download>
-              <Button variant="outline" className="rounded-xl border-[#0066a1]/30 text-[#004e7c] font-semibold">
-                <Download className="h-4 w-4 mr-2" />
-                Company Profile PDF
-              </Button>
-            </a>
+            <div className="flex flex-wrap gap-2.5">
+              <a href="/logo/KonkanArabia-New-Logo.webp" download>
+                <Button variant="outline" className="rounded-xl border-slate-300 text-slate-700 font-semibold">
+                  <Download className="h-4 w-4 mr-2" />
+                  Brand Logo (WEBP)
+                </Button>
+              </a>
+              <a href="/downloads/KonkanArabia_Company_Profile.pdf" download>
+                <Button variant="outline" className="rounded-xl border-[#0066a1]/30 text-[#004e7c] font-semibold">
+                  <Download className="h-4 w-4 mr-2" />
+                  Company Profile PDF
+                </Button>
+              </a>
+            </div>
           </div>
 
           <div className="divide-y divide-slate-100">
@@ -114,7 +114,7 @@ export default function CertificationsPage() {
               Government GeM buyers, corporate travel desks, and B2B partners can request certified copies directly through our Corporate HQ.
             </p>
           </div>
-          <Link href="/contact-directory">
+          <Link href="/contact">
             <Button className="bg-[#004e7c] hover:bg-[#003b5e] text-white font-bold rounded-xl px-6">
               Contact Compliance Desk
             </Button>

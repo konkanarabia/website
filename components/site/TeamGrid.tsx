@@ -3,10 +3,10 @@
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Linkedin, Mail, MapPin, Search, UserCheck } from 'lucide-react';
+import { Linkedin, Mail, MapPin, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import type { PublicTeamProfile } from '@/lib/careers-defaults';
+import { getTeamPhotoObjectClass, type PublicTeamProfile } from '@/lib/careers-defaults';
 
 interface TeamGridProps {
   members: PublicTeamProfile[];
@@ -91,24 +91,8 @@ export default function TeamGrid({ members, showFilters = true }: TeamGridProps)
                     alt={member.name}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className={
-                      member.photoUrl.includes('KonkanArabia-New-Logo')
-                        ? 'object-contain bg-white p-10'
-                        : member.photoUrl.startsWith('/team/') && !member.photoUrl.includes('-photo-')
-                          ? 'object-cover object-center'
-                          : 'object-cover object-top'
-                    }
+                    className={getTeamPhotoObjectClass(member)}
                   />
-                  {member.isPlaceholder ? (
-                    <span className="absolute top-3 left-3 rounded-full bg-amber-100/95 text-amber-900 border border-amber-300 px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
-                      Editable Placeholder
-                    </span>
-                  ) : (
-                    <span className="absolute top-3 left-3 rounded-full bg-emerald-600 text-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1">
-                      <UserCheck className="h-3 w-3" />
-                      Verified Profile
-                    </span>
-                  )}
                 </div>
 
                 <div className="p-6 space-y-3">

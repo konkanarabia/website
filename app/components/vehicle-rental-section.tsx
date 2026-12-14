@@ -67,7 +67,7 @@ export default function VehicleRentalSection() {
       models: "Force Traveler • Executive Mini Coach",
       capacity: "12, 17 & 26 Seater Options",
       features: "High-roof AC, pushback luxury seating, mic system & oversized luggage hold",
-      image: "/vehicles/vehicle-2.webp",
+      image: "/vehicles/pednecar-tempo-traveler.webp",
       badge: "Ideal for Groups, Weddings & Corporate Trips",
       link: "/pednecar"
     },
@@ -114,9 +114,9 @@ export default function VehicleRentalSection() {
         <motion.div
           variants={fadeUp}
           {...inView}
-          className="mb-20 rounded-3xl overflow-hidden shadow-2xl border border-amber-200/60 bg-slate-900 text-white relative group"
+          className="mb-20 rounded-3xl overflow-hidden shadow-2xl border border-amber-200/60 bg-slate-900 text-white relative group md:min-h-[460px]"
         >
-          <div className="relative h-72 sm:h-96 md:h-[460px] w-full overflow-hidden">
+          <div className="relative h-56 sm:h-72 md:absolute md:inset-0 md:h-auto w-full overflow-hidden">
             <Image
               src="/vehicles/pednecar-hero-banner.jpg"
               alt="PedneCar Goa Tourist Vehicle Service - Your Goa Travel Partner"
@@ -126,11 +126,12 @@ export default function VehicleRentalSection() {
             />
             {/* Subtle Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+          </div>
             
             {/* Overlay content badge on banner */}
-            <div className="absolute bottom-6 left-6 right-6 md:bottom-10 md:left-10 md:right-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
-              <div className="max-w-2xl bg-slate-950/70 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-xl">
-                <span className="inline-block px-3 py-1 bg-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider rounded-md mb-2">
+            <div className="relative z-10 flex flex-col md:absolute md:bottom-10 md:left-10 md:right-10 md:flex-row items-start md:items-end justify-between gap-4 md:gap-6 p-4 sm:p-6 md:p-0">
+              <div className="w-full min-w-0 md:max-w-2xl bg-slate-950 md:bg-slate-950/70 md:backdrop-blur-md p-5 sm:p-6 md:p-8 rounded-2xl border border-white/10 shadow-xl">
+                <span className="inline-flex max-w-full flex-wrap px-3 py-1 bg-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider rounded-md mb-2">
                   <TranslatedText text="Official Goa Tourist Fleet • Toyota Rumion" />
                 </span>
                 <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight mb-2">
@@ -141,34 +142,33 @@ export default function VehicleRentalSection() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <Link href="/pednecar">
+              <div className="flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center md:w-auto md:flex-wrap">
+                <Link href="/pednecar" className="w-full sm:w-auto">
                   <motion.div
                     whileHover={{ scale: 1.04 }}
                     whileTap={{ scale: 0.96 }}
                     transition={spring}
                   >
-                    <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-6 py-6 rounded-xl shadow-lg shadow-amber-500/30 flex items-center gap-2 group/btn cursor-pointer">
+                    <Button className="w-full sm:w-auto whitespace-normal text-center bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-6 py-6 rounded-xl shadow-lg shadow-amber-500/30 flex items-center gap-2 group/btn cursor-pointer">
                       <TranslatedText text="View PedneCar Details" />
-                      <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-5 h-5 shrink-0 group-hover/btn:translate-x-1 transition-transform" />
                     </Button>
                   </motion.div>
                 </Link>
-                <a href="tel:+918625807465">
+                <a href="tel:+918625807465" className="w-full sm:w-auto">
                   <motion.div
                     whileHover={{ scale: 1.04 }}
                     whileTap={{ scale: 0.96 }}
                     transition={spring}
                   >
-                    <Button variant="outline" className="bg-white/10 hover:bg-white/20 text-white border-white/20 backdrop-blur-md px-6 py-6 rounded-xl font-bold flex items-center gap-2 cursor-pointer">
-                      <Phone className="w-4 h-4 text-amber-400" />
+                    <Button variant="outline" className="w-full sm:w-auto whitespace-normal text-center bg-white/10 hover:bg-white/20 text-white border-white/20 backdrop-blur-md px-6 py-6 rounded-xl font-bold flex items-center gap-2 cursor-pointer">
+                      <Phone className="w-4 h-4 text-amber-400 shrink-0" />
                       <span>+91 86258 07465</span>
                     </Button>
                   </motion.div>
                 </a>
               </div>
             </div>
-          </div>
         </motion.div>
 
         {/* 4 Core Services Grid with Stagger */}
@@ -302,7 +302,7 @@ export default function VehicleRentalSection() {
         <motion.div
           variants={fadeUp}
           {...inView}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 p-6 sm:p-8 bg-white rounded-3xl border border-slate-200/80 shadow-soft"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16 p-6 sm:p-8 bg-white rounded-3xl border border-slate-200/80 shadow-soft"
         >
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
@@ -383,7 +383,7 @@ export default function VehicleRentalSection() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-4">
+            <div className="lg:col-span-5 flex min-w-0 flex-col sm:flex-row lg:flex-col gap-4">
               <a
                 href="https://wa.me/918625807465?text=Hello%20PedneCar%2C%20I%20would%20like%20to%20enquire%20about%20Toyota%20Rumion%20vehicle%20rental%20in%20Goa."
                 target="_blank"
@@ -395,8 +395,8 @@ export default function VehicleRentalSection() {
                   whileTap={{ scale: 0.98 }}
                   transition={spring}
                 >
-                  <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-6 rounded-2xl text-base shadow-lg shadow-emerald-900/30 flex items-center justify-center gap-2 cursor-pointer">
-                    <MessageCircle className="w-5 h-5" />
+                  <Button className="w-full min-w-0 whitespace-normal text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-6 rounded-2xl text-base shadow-lg shadow-emerald-900/30 flex items-center justify-center gap-2 cursor-pointer">
+                    <MessageCircle className="w-5 h-5 shrink-0" />
                     <TranslatedText text="Instant WhatsApp Booking" />
                   </Button>
                 </motion.div>
@@ -408,9 +408,9 @@ export default function VehicleRentalSection() {
                   whileTap={{ scale: 0.98 }}
                   transition={spring}
                 >
-                  <Button className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-6 rounded-2xl text-base shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer">
+                  <Button className="w-full min-w-0 whitespace-normal text-center bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-6 rounded-2xl text-base shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer">
                     <TranslatedText text="Visit Dedicated PedneCar Page" />
-                    <ArrowRight className="w-5 h-5" />
+                    <ArrowRight className="w-5 h-5 shrink-0" />
                   </Button>
                 </motion.div>
               </Link>

@@ -28,12 +28,14 @@ export default function PageBanner({
   imageSrc = '/hero/about-hero.webp',
   actions,
 }: PageBannerProps) {
+  const fullHeading = highlight ? `${title} ${highlight}` : title;
+
   return (
     <section className="relative overflow-hidden bg-[#003454] text-white pt-14 pb-16 md:pt-20 md:pb-24">
       <div className="absolute inset-0 opacity-30">
         <Image
           src={imageSrc}
-          alt={title}
+          alt={fullHeading}
           fill
           priority
           className="object-cover object-center"
@@ -50,9 +52,18 @@ export default function PageBanner({
             {badge}
           </div>
         )}
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-serif font-black tracking-tight text-white max-w-4xl leading-tight mb-5">
-          {title}{' '}
-          {highlight && <span className="text-amber-300">{highlight}</span>}
+        <h1
+          aria-label={fullHeading}
+          className="text-3xl sm:text-5xl md:text-6xl font-serif font-black tracking-tight text-white max-w-4xl leading-tight mb-5"
+        >
+          {highlight ? (
+            <>
+              {title}{' '}
+              <span className="text-amber-300">{highlight}</span>
+            </>
+          ) : (
+            title
+          )}
         </h1>
         <p className="text-base sm:text-lg md:text-xl text-slate-200 max-w-3xl leading-relaxed font-normal">
           {description}

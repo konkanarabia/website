@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import Image from 'next/image';
 import { MapPin, ZoomIn } from 'lucide-react';
 import {
@@ -12,55 +12,20 @@ import {
 } from '@/components/ui/dialog';
 import { VERIFIED_GALLERY_PHOTOS, type GalleryPhoto } from '@/lib/corporate-data';
 
-const GALLERY_CATEGORIES = [
-  'All',
-  'Hospitality',
-  'Holidays',
-  'PedneCar Fleet',
-  'Food & Franchise',
-  'Global Alliances',
-] as const;
-
 export default function GalleryExplorer({
   extraPhotos = [],
 }: {
   extraPhotos?: GalleryPhoto[];
 }) {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const allPhotos = useMemo(
     () => [...extraPhotos, ...VERIFIED_GALLERY_PHOTOS],
     [extraPhotos],
   );
 
-  const filteredPhotos = useMemo(() => {
-    if (selectedCategory === 'All') return allPhotos;
-    return allPhotos.filter((p) => p.category === selectedCategory);
-  }, [allPhotos, selectedCategory]);
-
   return (
     <div className="space-y-10">
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        {GALLERY_CATEGORIES.map((category) => {
-          const active = selectedCategory === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setSelectedCategory(category)}
-              className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all ${
-                active
-                  ? 'bg-[#004e7c] text-white shadow-md'
-                  : 'bg-white text-slate-700 border border-slate-200 hover:border-[#0066a1] hover:text-[#004e7c]'
-              }`}
-            >
-              {category}
-            </button>
-          );
-        })}
-      </div>
-
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredPhotos.map((photo) => (
+        {allPhotos.map((photo) => (
           <Dialog key={photo.id}>
             <DialogTrigger asChild>
               <button

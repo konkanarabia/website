@@ -16,7 +16,7 @@ export default async function VisasPage() {
   const visas = await getVisas();
   
   return (
-    <main className="bg-slate-50 min-h-screen pt-24 pb-20">
+    <div className="bg-slate-50 min-h-screen pt-24 pb-20">
       <ItemList 
         items={JSON.parse(JSON.stringify(visas))}
         category="visas"
@@ -25,6 +25,6 @@ export default async function VisasPage() {
         icon="Plane"
         accentColor="text-emerald-600"
       />
-    </main>
+    </div>
   );
 }

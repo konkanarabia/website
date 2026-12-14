@@ -365,7 +365,7 @@ export default function AdminCareersClient({
           <div className="lg:col-span-7 space-y-3">
             {jobs.length === 0 ? (
               <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500 text-sm">
-                No database vacancies created yet. Public /careers displays clearly flagged editable templates until you publish live roles here.
+                No database vacancies created yet. Default hospitality &amp; operations positions are displayed on /careers until you publish custom roles here.
               </div>
             ) : (
               jobs.map((job) => (

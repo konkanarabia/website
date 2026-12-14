@@ -16,7 +16,7 @@ export default async function VehiclesPage() {
   const vehicles = await getVehicles();
   
   return (
-    <main className="bg-slate-50 min-h-screen pt-24 pb-20">
+    <div className="bg-slate-50 min-h-screen pt-24 pb-20">
       <ItemList 
         items={JSON.parse(JSON.stringify(vehicles))}
         category="vehicles"
@@ -25,6 +25,6 @@ export default async function VehiclesPage() {
         icon="Car"
         accentColor="text-amber-600"
       />
-    </main>
+    </div>
   );
 }

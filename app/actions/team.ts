@@ -11,6 +11,28 @@ import {
   type PublicTeamProfile,
 } from '@/lib/careers-defaults';
 
+const PUBLIC_LEADERSHIP_ROLES: Record<
+  string,
+  Pick<PublicTeamProfile, 'designation' | 'department'>
+> = {
+  'sudesh-pednekar': {
+    designation: 'Founder & MD',
+    department: 'Founder & Executive Leadership',
+  },
+  'meerabai-mahadev-ankolekar': {
+    designation: 'CEO & COO',
+    department: 'Executive Leadership',
+  },
+  'rutvi-raghob-ankolekar': {
+    designation: 'Director',
+    department: 'Board of Directors',
+  },
+  'manthan-ankolekar': {
+    designation: 'Technical & Creative Director',
+    department: 'Technology & Creative Direction',
+  },
+};
+
 /**
  * Public action: loads active TeamMember profiles from MongoDB,
  * falling back cleanly to verified alliance partner Eva Pérez + explicit
@@ -34,22 +56,26 @@ export async function getPublicTeamMembers(): Promise<{
       return { members: VERIFIED_AND_PLACEHOLDER_TEAM, fromDatabase: false };
     }
 
-    const mapped: PublicTeamProfile[] = docs.map((d: any) => ({
-      slug: String(d.slug),
-      name: String(d.name),
-      designation: String(d.designation),
-      department: String(d.department),
-      category: d.category || 'team',
-      bio: String(d.bio || ''),
-      qualifications: d.qualifications ? String(d.qualifications) : undefined,
-      location: String(d.location || 'Navi Mumbai HQ'),
-      photoUrl: String(d.photoUrl || '/logo/KonkanArabia-New-Logo.webp'),
-      email: d.email ? String(d.email) : undefined,
-      linkedinUrl: d.linkedinUrl ? String(d.linkedinUrl) : undefined,
-      isPlaceholder: Boolean(d.isPlaceholder),
-      showInPublicDirectory: Boolean(d.showInPublicDirectory),
-      sortOrder: Number(d.sortOrder ?? 100),
-    }));
+    const mapped: PublicTeamProfile[] = docs.map((d: any) => {
+      const slug = String(d.slug);
+      const publicRole = PUBLIC_LEADERSHIP_ROLES[slug];
+      return {
+        slug,
+        name: String(d.name),
+        designation: publicRole?.designation ?? String(d.designation),
+        department: publicRole?.department ?? String(d.department),
+        category: d.category || 'team',
+        bio: String(d.bio || ''),
+        qualifications: d.qualifications ? String(d.qualifications) : undefined,
+        location: String(d.location || 'Navi Mumbai HQ'),
+        photoUrl: String(d.photoUrl || '/logo/KonkanArabia-New-Logo.webp'),
+        email: d.email ? String(d.email) : undefined,
+        linkedinUrl: d.linkedinUrl ? String(d.linkedinUrl) : undefined,
+        isPlaceholder: Boolean(d.isPlaceholder),
+        showInPublicDirectory: Boolean(d.showInPublicDirectory),
+        sortOrder: Number(d.sortOrder ?? 100),
+      };
+    });
 
     return { members: mapped, fromDatabase: true };
   } catch {
@@ -102,9 +128,6 @@ export async function upsertTeamMember(payload: unknown) {
   });
 
   revalidatePath('/team');
-  revalidatePath('/leadership');
-  revalidatePath('/board');
-  revalidatePath('/directory');
   revalidatePath(`/team/${data.slug}`);
   revalidatePath('/admin/team');
   return { success: true, id: String(saved._id) };
@@ -127,9 +150,6 @@ export async function deleteTeamMember(slug: string) {
   });
 
   revalidatePath('/team');
-  revalidatePath('/leadership');
-  revalidatePath('/board');
-  revalidatePath('/directory');
   revalidatePath('/admin/team');
   return { success: true };
 }

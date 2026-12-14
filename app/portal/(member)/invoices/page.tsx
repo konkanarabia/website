@@ -2,11 +2,11 @@ import Link from 'next/link';
 import { FileText, ArrowRight } from 'lucide-react';
 import dbConnect from '@/lib/mongodb';
 import Invoice from '@/lib/models/Invoice';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import { Button } from '@/components/ui/button';
 
 export default async function CustomerInvoicesPage() {
-  const user = await requirePortalUser();
+  const user = await requireCustomerPortalUser();
   await dbConnect();
   const invoices = await Invoice.find({ userId: user.id })
     .sort({ issuedAt: -1 })

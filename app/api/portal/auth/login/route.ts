@@ -85,6 +85,15 @@ export async function POST(request: Request) {
         { status: 403 },
       );
     }
+    if (
+      portalContext === 'customer' &&
+      !['customer', 'admin'].includes(user.role)
+    ) {
+      return NextResponse.json(
+        { success: false, error: 'This login is restricted to Customer portal accounts.' },
+        { status: 403 },
+      );
+    }
 
     await User.updateOne({ _id: user._id }, { $set: { lastLoginAt: new Date() } });
     await startPortalSession(String(user._id), user.role);

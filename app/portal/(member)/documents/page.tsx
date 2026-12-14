@@ -1,10 +1,10 @@
 import dbConnect from '@/lib/mongodb';
 import TravelDocument from '@/lib/models/TravelDocument';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import CustomerDocumentsClient from '@/components/portal/CustomerDocumentsClient';
 
 export default async function CustomerDocumentsPage() {
-  const user = await requirePortalUser();
+  const user = await requireCustomerPortalUser();
   await dbConnect();
   const docs = await TravelDocument.find({ userId: user.id })
     .select('-dataBase64')

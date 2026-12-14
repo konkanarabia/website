@@ -20,7 +20,7 @@ export default async function HospitalityPage() {
   );
   
   return (
-    <main className="bg-slate-50 min-h-screen pt-24 pb-20">
+    <div className="bg-slate-50 min-h-screen pt-24 pb-20">
       <ItemList 
         items={JSON.parse(JSON.stringify(hospitality))}
         category="hospitality"
@@ -32,6 +32,6 @@ export default async function HospitalityPage() {
       <UpcomingProjectShowcase
         detailHref={suvarnKonkan?.id ? `/hospitality/${suvarnKonkan.id}` : undefined}
       />
-    </main>
+    </div>
   );
 }

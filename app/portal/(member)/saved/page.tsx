@@ -1,10 +1,10 @@
 import dbConnect from '@/lib/mongodb';
 import SavedItem from '@/lib/models/SavedItem';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import CustomerSavedClient from '@/components/portal/CustomerSavedClient';
 
 export default async function CustomerSavedPage() {
-  const user = await requirePortalUser();
+  const user = await requireCustomerPortalUser();
   await dbConnect();
   const items = await SavedItem.find({ userId: user.id }).sort({ createdAt: -1 }).lean();
 

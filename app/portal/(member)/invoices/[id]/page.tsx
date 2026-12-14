@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import dbConnect from '@/lib/mongodb';
 import Invoice from '@/lib/models/Invoice';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import InvoicePrintButton from '@/components/portal/InvoicePrintButton';
 import { COMPANY_INFO, OFFICE_LOCATIONS } from '@/lib/corporate-data';
 
@@ -12,7 +12,7 @@ export default async function CustomerInvoiceDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const user = await requirePortalUser();
+  const user = await requireCustomerPortalUser();
   const { id } = await params;
 
   await dbConnect();

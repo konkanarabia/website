@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import CustomerFeedback from '@/lib/models/CustomerFeedback';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import { customerFeedbackSchema } from '@/lib/portal-validations';
 
 export async function GET() {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     await dbConnect();
     const list = await CustomerFeedback.find({ userId: user.id })
       .sort({ createdAt: -1 })
@@ -22,7 +22,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     const body = await request.json();
     const parsed = customerFeedbackSchema.safeParse(body);
     if (!parsed.success) {

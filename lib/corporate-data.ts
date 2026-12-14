@@ -11,8 +11,6 @@ export const SITE_BASE_URL = 'https://konkanarabiahospitalitygroup.com';
 export const COMPANY_INFO = {
   brandName: 'KonkanArabia Hospitality & Holiday Group',
   legalName: 'KonkanArabia Hospitality & Holiday Management Private Limited',
-  legalNameVerificationNote:
-    'Note for legal review: Official profile and MCA Certificate of Incorporation reference "KonkanArabia Hospitality & Holiday Management Private Limited", while legacy README documentation mentions "(OPC) Private Limited". Confirm active MCA entity style prior to final contract publication.',
   slogan: 'Hospitality is our passion & culture',
   tagline: 'Discover the world with us',
   website: SITE_BASE_URL,
@@ -73,7 +71,7 @@ export const STATUTORY_REGISTRATIONS = [
     label: 'Goa Travel Agent Registration',
     value: 'TRAN011678',
     authority: 'Department of Tourism, Government of Goa',
-    note: 'Recorded certificate validity through 31-Mar-2025; renewal update pending admin upload.',
+    note: 'Registered Tour Operator / Excursion Agent Certificate No. TRAN011678 (North Goa).',
     documentUrl: '/certificates/goa-tourism-registration.webp',
   },
   {
@@ -148,57 +146,24 @@ export const OFFICE_LOCATIONS = [
 export const LEGAL_POLICIES = [
   {
     slug: 'privacy-policy',
-    title: 'Privacy Policy',
+    title: 'Privacy, Cookies & Data Protection',
     shortLabel: 'Privacy Policy',
-    description: 'How KonkanArabia collects, processes, protects, and retains traveler, customer, employee, and partner personal data.',
+    description:
+      'How KonkanArabia collects, secures, and manages personal data, session cookies, and preference controls across our digital platforms.',
   },
   {
     slug: 'terms-and-conditions',
-    title: 'Terms and Conditions',
+    title: 'Terms & Conditions',
     shortLabel: 'Terms & Conditions',
-    description: 'General website access terms, intellectual property notice, service scope, and governing law for digital channels.',
-  },
-  {
-    slug: 'cancellation-policy',
-    title: 'Cancellation Policy',
-    shortLabel: 'Cancellation Policy',
-    description: 'Standard cancellation notice windows and airline/hotel/transport supplier rules governing travel bookings.',
+    description:
+      'Website usage rules, booking obligations, franchise disclosures, travel disclaimers, and governing terms across KonkanArabia services.',
   },
   {
     slug: 'refund-policy',
-    title: 'Refund Policy',
-    shortLabel: 'Refund Policy',
-    description: 'Refund eligibility criteria, supplier settlement timelines, non-refundable components, and processing methods.',
-  },
-  {
-    slug: 'cookie-policy',
-    title: 'Cookie Policy',
-    shortLabel: 'Cookie Policy',
-    description: 'Details of essential security session cookies, language/currency preferences, and analytics telemetry.',
-  },
-  {
-    slug: 'disclaimer',
-    title: 'Website & Travel Disclaimer',
-    shortLabel: 'Disclaimer',
-    description: 'General informational disclaimer covering indicative pricing, third-party supplier inventory, and itinerary changes.',
-  },
-  {
-    slug: 'booking-terms',
-    title: 'Booking Terms & Conditions',
-    shortLabel: 'Booking Terms',
-    description: 'Customer responsibilities regarding passports, visas, hotel check-in, PedneCar transfers, and quote confirmation.',
-  },
-  {
-    slug: 'franchise-terms',
-    title: 'Franchise Terms & Disclosures',
-    shortLabel: 'Franchise Terms',
-    description: 'Pre-contractual disclosures governing franchise enquiries, evaluations, and trademark use across culinary & hospitality brands.',
-  },
-  {
-    slug: 'data-protection',
-    title: 'Data Protection Information',
-    shortLabel: 'Data Protection',
-    description: 'Information security controls, encryption, access safeguards, data subject rights, and grievance redressal.',
+    title: 'Cancellation & Refund Policy',
+    shortLabel: 'Cancellation & Refunds',
+    description:
+      'Written cancellation procedures, third-party supplier rules, refund eligibility criteria, and settlement timelines.',
   },
 ] as const;
 
@@ -291,6 +256,14 @@ export const VERIFIED_GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'PedneCar Fleet',
     location: 'Mapusa, Goa',
     caption: 'Chauffeur-driven 7-seater MUVs for Goa sightseeing and MOPA/Dabolim transfers.',
+  },
+  {
+    id: 'pednecar-tempo-traveler',
+    src: '/vehicles/pednecar-tempo-traveler.webp',
+    title: 'PedneCar Luxury Tempo Traveler',
+    category: 'PedneCar Fleet',
+    location: 'Goa & Outstation',
+    caption: 'High-roof 12, 17, and 26 seater tourist coaches for groups, weddings, and coastal tours.',
   },
   {
     id: 'pednecar-banner',

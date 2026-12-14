@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import SupportTicket from '@/lib/models/SupportTicket';
-import { requirePortalUser } from '@/lib/portal-auth';
+import { requireCustomerPortalUser } from '@/lib/portal-auth';
 
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const user = await requirePortalUser();
+    const user = await requireCustomerPortalUser();
     const { id } = await params;
     const body = await request.json();
     const message = String(body?.message || '').trim();

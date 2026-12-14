@@ -127,7 +127,7 @@ export default function PedneCarPage() {
         'Destination wedding guest shuttles',
         'Outstation & sightseeing permits'
       ],
-      image: '/vehicles/vehicle-2.webp',
+      image: '/vehicles/pednecar-tempo-traveler.webp',
       link: '/enquiry/vehicle-rental'
     },
     {
@@ -150,7 +150,7 @@ export default function PedneCarPage() {
   ];
 
   return (
-    <main className="bg-slate-50 min-h-screen pt-24 pb-20">
+    <div className="bg-slate-50 min-h-screen pt-24 pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -421,6 +421,6 @@ export default function PedneCarPage() {
         </div>
 
       </div>
-    </main>
+    </div>
   );
 }
