@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Calculator, Car, Info, PhoneCall, ArrowRight } from 'lucide-react';
+import { Calculator, Car, PhoneCall, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Price } from '@/components/ui/price';
@@ -53,13 +53,10 @@ export default function FareCalculator() {
   }, [tripMode, selectedVehicle, distanceKm, hours, days]);
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-10 space-y-8">
-      <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-3 text-xs sm:text-sm text-amber-950">
-        <Info className="h-5 w-5 text-amber-700 shrink-0 mt-0.5" />
-        <p>
-          <strong>Indicative Planning Estimator:</strong> Actual PedneCar fares vary by pickup zone (North vs South Goa, MOPA vs Dabolim), night hours, state border permits, tolls, and seasonal demand. Confirm exact rate with Goa dispatch (+91 86258 07465).
-        </p>
-      </div>
+    <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-10 space-y-6">
+      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Estimated PedneCar planning ranges—actual fares vary by pickup zone (North vs South Goa, MOPA vs Dabolim), night hours, permits, tolls, and season. Confirm exact rates with Goa dispatch (+91 86258 07465).
+      </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-5">
