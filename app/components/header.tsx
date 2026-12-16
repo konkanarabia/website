@@ -158,9 +158,9 @@ export default function Header() {
     <>
       {/* Top Concierge & Executive Action Bar */}
       <div className="hidden xl:block bg-[#003b5e] border-b border-white/10 text-white">
-        <div className="container mx-auto px-4 max-w-[1536px] h-9 flex items-center justify-between gap-2 2xl:gap-4 text-[11px] 2xl:text-[11.5px] whitespace-nowrap">
+        <div className="w-full mx-auto px-4 max-w-[1536px] h-9 flex items-center justify-between gap-4 text-[11px] 2xl:text-[11.5px] whitespace-nowrap">
           {/* Left: Concierge Contact Links */}
-          <div className="flex items-center gap-2 2xl:gap-3 min-w-0 font-medium text-white/90">
+          <div className="flex items-center gap-2 2xl:gap-2.5 min-w-0 font-medium text-white/90 shrink-0">
             <a
               href="tel:+919370528517"
               className="inline-flex items-center gap-1 hover:text-amber-300 transition-colors shrink-0"
@@ -173,14 +173,14 @@ export default function Header() {
               href="tel:+918625807465"
               className="hover:text-amber-300 transition-colors shrink-0"
             >
-              PedneCar Goa: +91 86258 07465
+              PedneCar: +91 86258 07465
             </a>
             <span className="hidden 2xl:inline-block h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
             <a
               href="tel:+971555995260"
               className="hidden 2xl:inline hover:text-amber-300 transition-colors shrink-0"
             >
-              Dubai: +971 55599 5260
+              +971 55 599 5260
             </a>
             <span className="h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
             <a
@@ -194,8 +194,8 @@ export default function Header() {
           </div>
 
           {/* Right: Editorial Quick Actions, Locale, Socials & Customer Portal */}
-          <div className="flex items-center gap-2.5 2xl:gap-3 shrink-0">
-            <div className="flex items-center gap-2 2xl:gap-3 font-medium">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 2xl:gap-2.5 font-medium">
               <Link
                 href="/contact"
                 className="text-white/85 hover:text-white transition-colors"
@@ -207,14 +207,14 @@ export default function Header() {
                 href="/partner/register"
                 className="hidden 2xl:inline text-white/85 hover:text-white transition-colors"
               >
-                Become a Partner
+                Partners
               </Link>
               <span className="h-3 w-px bg-white/15" aria-hidden="true" />
               <Link
                 href="/franchise"
                 className="text-amber-300 hover:text-amber-200 font-semibold transition-colors"
               >
-                Franchise Enquiry
+                Franchise
               </Link>
               <span className="h-3 w-px bg-white/15" aria-hidden="true" />
               <Link

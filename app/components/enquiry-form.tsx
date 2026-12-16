@@ -349,8 +349,10 @@ export default function EnquiryForm() {
           </div>
 
           <div>
-            <Label className="mb-2 block">{t('preferred_contact')}</Label>
+            <p className="text-sm font-medium leading-none mb-2">{t('preferred_contact')}</p>
             <RadioGroup
+              name="preferredContact"
+              aria-label="Preferred contact method"
               value={formData.preferredContact}
               onValueChange={handleSelectChange("preferredContact")}
               className="flex gap-4"
@@ -379,6 +381,7 @@ export default function EnquiryForm() {
             <div>
               <Label htmlFor="travelType">{t('travel_type')} *</Label>
               <Select
+                name="travelType"
                 value={formData.travelType}
                 onValueChange={handleSelectChange("travelType")}
                 disabled={isSubmitting}
@@ -504,6 +507,7 @@ export default function EnquiryForm() {
           <div>
             <Label htmlFor="travelersCount">{t('travelers')}</Label>
             <Select
+              name="travelersCount"
               value={
                 formData.travelers === 11
                   ? "morethan10"
@@ -586,6 +590,7 @@ export default function EnquiryForm() {
               <div>
                 <Label htmlFor="budgetCurrency">Budget Currency</Label>
                 <Select
+                  name="budgetCurrency"
                   value={formData.budgetCurrency}
                   onValueChange={handleSelectChange("budgetCurrency")}
                   disabled={isSubmitting}

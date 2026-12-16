@@ -189,6 +189,8 @@ export default function TravelChat() {
             {/* Input */}
             <form onSubmit={handleSend} className="p-4 bg-white border-t border-gray-100 flex items-center gap-2">
               <input
+                id="aura-chat-input"
+                name="query"
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}

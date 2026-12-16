@@ -357,10 +357,12 @@ export default function CustomTourBuilder() {
           </div>
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-bold uppercase text-slate-500">
+          <label htmlFor="custom-tour-notes" className="text-xs font-bold uppercase text-slate-500">
             Special Requests, Visas, Airport Pickups or Dietary Notes
           </label>
           <Textarea
+            id="custom-tour-notes"
+            name="message"
             rows={3}
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
