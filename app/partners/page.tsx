@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function PartnersPage() {
   return (
     <div className="pt-20 bg-slate-50">
-      <Partners />
+      <Partners headingTag="h1" />
       <section id="b2b-enquiry" className="container mx-auto px-4 max-w-4xl pb-20 scroll-mt-24">
         <DivisionEnquiryBox
           travelType="B2B Partnership"

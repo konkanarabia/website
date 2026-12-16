@@ -384,6 +384,7 @@ export default function EnquiryForm() {
                 disabled={isSubmitting}
               >
                 <SelectTrigger
+                  id="travelType"
                   className={cn(errors.travelType && "border-destructive")}
                 >
                   <SelectValue placeholder="Select travel type" />

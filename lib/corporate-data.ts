@@ -141,6 +141,8 @@ export const OFFICE_LOCATIONS = [
     phones: ['+91-9370528517'],
     email: 'bookings@konkanarabiahospitalitygroup.com',
     hours: 'By appointment / Regional hospitality coordination',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Hotel+Malvan+Kinara+Malvan+Sindhudurg+Maharashtra+416606',
   },
   {
     id: 'goa-pednecar',
@@ -151,6 +153,8 @@ export const OFFICE_LOCATIONS = [
     phones: ['+91 86258 07465', '+91-9326380922'],
     email: 'bookings@konkanarabiahospitalitygroup.com',
     hours: '24/7 Dispatch & Airport Transfer Operations (MOPA & Dabolim)',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Magic+Marvel+Peddem+Mapusa+Goa+403507',
   },
   {
     id: 'dubai-uae',
@@ -161,6 +165,8 @@ export const OFFICE_LOCATIONS = [
     phones: ['+971-555995260', '+971 55 733 7618'],
     email: 'konkanarabiatourism@gmail.com',
     hours: 'Sun – Fri / UAE Business Hours (GST)',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Binshama+2+Al+Barsha+1+Dubai+UAE',
   },
   {
     id: 'europe-jv',

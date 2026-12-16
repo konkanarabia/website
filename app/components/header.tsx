@@ -157,13 +157,13 @@ export default function Header() {
   return (
     <>
       {/* Top Concierge & Executive Action Bar */}
-      <div className="hidden lg:block bg-[#003b5e] border-b border-white/10 text-white">
-        <div className="container mx-auto px-4 max-w-[1536px] h-9 flex items-center justify-between gap-4 text-[11.5px] whitespace-nowrap">
+      <div className="hidden xl:block bg-[#003b5e] border-b border-white/10 text-white">
+        <div className="container mx-auto px-4 max-w-[1536px] h-9 flex items-center justify-between gap-2 2xl:gap-4 text-[11px] 2xl:text-[11.5px] whitespace-nowrap">
           {/* Left: Concierge Contact Links */}
-          <div className="flex items-center gap-3 min-w-0 font-medium text-white/90">
+          <div className="flex items-center gap-2 2xl:gap-3 min-w-0 font-medium text-white/90">
             <a
               href="tel:+919370528517"
-              className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors shrink-0"
+              className="inline-flex items-center gap-1 hover:text-amber-300 transition-colors shrink-0"
             >
               <Phone className="h-3 w-3 text-amber-400 shrink-0" />
               <span>+91 93705 28517</span>
@@ -182,33 +182,30 @@ export default function Header() {
             >
               Dubai: +971 55599 5260
             </a>
-            <span className="hidden xl:inline-block h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
+            <span className="h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
             <a
               href="mailto:bookings@konkanarabiahospitalitygroup.com"
-              className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors min-w-0"
+              className="inline-flex items-center gap-1 hover:text-amber-300 transition-colors shrink-0"
               title="bookings@konkanarabiahospitalitygroup.com"
             >
               <Mail className="h-3 w-3 text-amber-400 shrink-0" />
-              <span className="hidden xl:inline truncate max-w-[260px]">
-                bookings@konkanarabiahospitalitygroup.com
-              </span>
-              <span className="xl:hidden">Concierge Desk</span>
+              <span>bookings@konkanarabiahospitalitygroup.com</span>
             </a>
           </div>
 
           {/* Right: Editorial Quick Actions, Locale, Socials & Customer Portal */}
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="flex items-center gap-3 font-medium">
+          <div className="flex items-center gap-2.5 2xl:gap-3 shrink-0">
+            <div className="flex items-center gap-2 2xl:gap-3 font-medium">
               <Link
                 href="/contact"
                 className="text-white/85 hover:text-white transition-colors"
               >
                 Get a Quote
               </Link>
-              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+              <span className="hidden 2xl:inline-block h-3 w-px bg-white/15" aria-hidden="true" />
               <Link
                 href="/partner/register"
-                className="text-white/85 hover:text-white transition-colors"
+                className="hidden 2xl:inline text-white/85 hover:text-white transition-colors"
               >
                 Become a Partner
               </Link>
@@ -230,45 +227,37 @@ export default function Header() {
 
             <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1.5">
               <LocaleSwitcher className="h-7 w-7 rounded-md text-white/85 hover:text-white hover:bg-white/15" />
               <Link
                 href="https://www.facebook.com/konkanarabiahospitalitygroup"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-7 w-7 rounded-md flex items-center justify-center text-white/75 hover:text-white hover:bg-white/15 transition-colors"
+                className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-amber-300 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
                 aria-label="Facebook"
-                title="Facebook"
+                title="Follow us on Facebook"
               >
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
-                  <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.7V22h3.4z" />
-                </svg>
+                <FacebookIcon size={20} className="w-5 h-5" />
               </Link>
               <Link
                 href="https://www.instagram.com/konkanarabiaholidays"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-7 w-7 rounded-md flex items-center justify-center text-white/75 hover:text-white hover:bg-white/15 transition-colors"
+                className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-amber-300 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
                 aria-label="Instagram"
-                title="Instagram"
+                title="Follow us on Instagram"
               >
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current" strokeWidth="2" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
-                </svg>
+                <InstagramIcon size={20} className="w-5 h-5" />
               </Link>
               <Link
                 href="https://www.youtube.com/@KonkanArabiaholiday"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-7 w-7 rounded-md flex items-center justify-center text-white/75 hover:text-white hover:bg-white/15 transition-colors"
+                className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-amber-300 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
                 aria-label="YouTube"
-                title="YouTube"
+                title="Subscribe on YouTube"
               >
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
-                  <path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29.4 29.4 0 0 0 1 12a29.4 29.4 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29.4 29.4 0 0 0 23 12a29.4 29.4 0 0 0-.5-4.8zM9.8 15.1V8.9l5.5 3.1-5.5 3.1z" />
-                </svg>
+                <YoutubeIcon size={20} className="w-5 h-5" />
               </Link>
             </div>
 

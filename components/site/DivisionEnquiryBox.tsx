@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { format } from 'date-fns';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -30,6 +30,7 @@ export default function DivisionEnquiryBox({
   submitLabel = 'Submit Enquiry',
 }: DivisionEnquiryBoxProps) {
   const { toast } = useToast();
+  const fieldPrefix = useId();
   const [formLoadedAt] = useState(() => Date.now());
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -117,17 +118,23 @@ export default function DivisionEnquiryBox({
       noValidate
     >
       <div className="hidden" aria-hidden="true">
+        <label htmlFor={`${fieldPrefix}-website-hp`}>Website</label>
         <input
+          id={`${fieldPrefix}-website-hp`}
           type="text"
           name="website_hp"
           tabIndex={-1}
+          autoComplete="off"
           value={formData.website_hp}
           onChange={(e) => setFormData({ ...formData, website_hp: e.target.value })}
         />
+        <label htmlFor={`${fieldPrefix}-business-url`}>Business URL</label>
         <input
+          id={`${fieldPrefix}-business-url`}
           type="text"
           name="business_url"
           tabIndex={-1}
+          autoComplete="off"
           value={formData.business_url}
           onChange={(e) => setFormData({ ...formData, business_url: e.target.value })}
         />
@@ -140,8 +147,11 @@ export default function DivisionEnquiryBox({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className="text-xs font-bold uppercase text-slate-500">Full Name / Contact *</label>
+          <label htmlFor={`${fieldPrefix}-name`} className="text-xs font-bold uppercase text-slate-500">Full Name / Contact *</label>
           <Input
+            id={`${fieldPrefix}-name`}
+            name="name"
+            autoComplete="name"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             placeholder="Your full name"
@@ -150,9 +160,12 @@ export default function DivisionEnquiryBox({
           {errors.name && <p className="text-xs font-semibold text-red-600">{errors.name}</p>}
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-bold uppercase text-slate-500">Email *</label>
+          <label htmlFor={`${fieldPrefix}-email`} className="text-xs font-bold uppercase text-slate-500">Email *</label>
           <Input
+            id={`${fieldPrefix}-email`}
+            name="email"
             type="email"
+            autoComplete="email"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="name@example.com"
@@ -161,9 +174,9 @@ export default function DivisionEnquiryBox({
           {errors.email && <p className="text-xs font-semibold text-red-600">{errors.email}</p>}
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-bold uppercase text-slate-500">Phone *</label>
+          <label htmlFor={`${fieldPrefix}-phone`} className="text-xs font-bold uppercase text-slate-500">Phone *</label>
           <PhoneInput
-            id={`phone-${travelType}`}
+            id={`${fieldPrefix}-phone`}
             name="phone"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -173,8 +186,10 @@ export default function DivisionEnquiryBox({
           {errors.phone && <p className="text-xs font-semibold text-red-600">{errors.phone}</p>}
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-bold uppercase text-slate-500">{destinationLabel} *</label>
+          <label htmlFor={`${fieldPrefix}-destination`} className="text-xs font-bold uppercase text-slate-500">{destinationLabel} *</label>
           <Input
+            id={`${fieldPrefix}-destination`}
+            name="destination"
             value={formData.destination}
             onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
             placeholder={destinationPlaceholder}
@@ -183,8 +198,10 @@ export default function DivisionEnquiryBox({
           {errors.destination && <p className="text-xs font-semibold text-red-600">{errors.destination}</p>}
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-bold uppercase text-slate-500">Target Date *</label>
+          <label htmlFor={`${fieldPrefix}-date`} className="text-xs font-bold uppercase text-slate-500">Target Date *</label>
           <Input
+            id={`${fieldPrefix}-date`}
+            name="departureDate"
             type="date"
             value={formData.departureDate}
             onChange={(e) => setFormData({ ...formData, departureDate: e.target.value })}
@@ -192,8 +209,10 @@ export default function DivisionEnquiryBox({
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-bold uppercase text-slate-500">Party / Unit Count *</label>
+          <label htmlFor={`${fieldPrefix}-travelers`} className="text-xs font-bold uppercase text-slate-500">Party / Unit Count *</label>
           <Input
+            id={`${fieldPrefix}-travelers`}
+            name="travelers"
             type="number"
             min={1}
             max={500}
@@ -205,8 +224,10 @@ export default function DivisionEnquiryBox({
       </div>
 
       <div className="space-y-1.5">
-        <label className="text-xs font-bold uppercase text-slate-500">Additional Requirements</label>
+        <label htmlFor={`${fieldPrefix}-message`} className="text-xs font-bold uppercase text-slate-500">Additional Requirements</label>
         <Textarea
+          id={`${fieldPrefix}-message`}
+          name="message"
           rows={3}
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}

@@ -283,7 +283,7 @@ export default function FranchiseContent() {
   };
 
   return (
-    <div className="bg-white text-slate-800 min-h-screen font-sans selection:bg-amber-100 selection:text-amber-900">
+    <div className="bg-white text-slate-800 min-h-screen font-sans selection:bg-amber-100 selection:text-amber-900 overflow-x-clip">
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-12 pb-20 md:pt-16 md:pb-28 bg-gradient-to-b from-amber-50/60 via-slate-50/80 to-white border-b border-slate-200">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,rgba(245,158,11,0.12),rgba(255,255,255,0))] pointer-events-none"></div>
@@ -294,7 +294,7 @@ export default function FranchiseContent() {
               <span>A KonkanArabia Hospitality Group Concept</span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-black tracking-tight text-slate-900 leading-tight">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-black tracking-tight text-slate-900 leading-tight break-words">
               MUMBAI TO MALABAR <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700">
                 FOOD EXPRESS

@@ -30,9 +30,12 @@ export default function LoginPage() {
         <p className="text-gray-500 text-center mb-8">Enter your secure password to continue</p>
         <form onSubmit={handleLogin} className="space-y-6">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+            <label htmlFor="admin-password" className="block text-sm font-semibold text-gray-700 mb-2">Password</label>
             <input 
+              id="admin-password"
+              name="password"
               type="password" 
+              autoComplete="current-password"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-shadow"
               value={password}
               placeholder="••••••••"

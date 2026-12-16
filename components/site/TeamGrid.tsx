@@ -85,7 +85,7 @@ export default function TeamGrid({ members, showFilters = true }: TeamGridProps)
               className="bg-white rounded-3xl border border-slate-200/80 shadow-soft hover:shadow-lift overflow-hidden flex flex-col justify-between transition-all"
             >
               <div>
-                <div className="relative h-64 w-full bg-slate-100 overflow-hidden">
+                <div className="relative h-72 w-full bg-slate-100 overflow-hidden">
                   <Image
                     src={member.photoUrl || '/logo/KonkanArabia-New-Logo.webp'}
                     alt={member.name}

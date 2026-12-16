@@ -12,6 +12,8 @@ import { contactFormSchema, formatZodErrors, nameSchema, emailSchema } from "@/l
 import { cn } from "@/lib/utils"
 import { PhoneInput } from "@/components/ui/phone-input"
 import { BrandName } from "@/components/BrandName"
+import { FacebookIcon, InstagramIcon, YoutubeIcon, WhatsAppIcon } from "@/app/components/social-icons"
+import { COMPANY_INFO, OFFICE_LOCATIONS } from "@/lib/corporate-data"
 
 
 export default function ContactPage() {
@@ -166,6 +168,16 @@ export default function ContactPage() {
                     <p className="text-slate-700 font-medium">+91-9326380922</p>
                   </div>
                 </div>
+                <div className="pt-2 border-t border-slate-100">
+                  <a
+                    href={OFFICE_LOCATIONS[0].mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#004e7c] hover:text-[#D9411A] transition-colors"
+                  >
+                    <span>📍 View Vashi HQ Google Location ↗</span>
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -213,6 +225,16 @@ export default function ContactPage() {
                     <p className="text-slate-600 text-sm break-all pt-1 font-medium">konkanarabiatourism@gmail.com</p>
                   </div>
                 </div>
+                <div className="pt-2 border-t border-slate-100">
+                  <a
+                    href={OFFICE_LOCATIONS[3].mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#004e7c] hover:text-[#D9411A] transition-colors"
+                  >
+                    <span>📍 View Dubai Desk Google Location ↗</span>
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -252,6 +274,65 @@ export default function ContactPage() {
                     </p>
                   </div>
                 </div>
+                <div className="pt-2 border-t border-amber-200/70">
+                  <a
+                    href={OFFICE_LOCATIONS[2].mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-[#D9411A] transition-colors"
+                  >
+                    <span>📍 View Goa Head Office on Google ↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-3xl shadow-xl border border-slate-200 space-y-4">
+              <div className="space-y-1">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#0066a1]">
+                  Social Media Channels
+                </p>
+                <h2 className="text-xl font-bold text-slate-900">
+                  <TranslatedText text="Follow & Message Us" />
+                </h2>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <a
+                  href={COMPANY_INFO.socials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-2xl border border-slate-200 hover:border-[#1877F2]/60 hover:bg-blue-50/40 px-3.5 py-2.5 text-xs font-bold text-slate-800 transition-all"
+                >
+                  <FacebookIcon size={20} className="w-5 h-5" />
+                  <span>Facebook</span>
+                </a>
+                <a
+                  href={COMPANY_INFO.socials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-2xl border border-slate-200 hover:border-pink-400/60 hover:bg-pink-50/40 px-3.5 py-2.5 text-xs font-bold text-slate-800 transition-all"
+                >
+                  <InstagramIcon size={20} className="w-5 h-5" />
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href={COMPANY_INFO.socials.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-2xl border border-slate-200 hover:border-red-400/60 hover:bg-red-50/40 px-3.5 py-2.5 text-xs font-bold text-slate-800 transition-all"
+                >
+                  <YoutubeIcon size={20} className="w-5 h-5" />
+                  <span>YouTube</span>
+                </a>
+                <a
+                  href="https://wa.me/919370528517"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-2xl border border-slate-200 hover:border-emerald-400/60 hover:bg-emerald-50/40 px-3.5 py-2.5 text-xs font-bold text-slate-800 transition-all"
+                >
+                  <WhatsAppIcon size={20} className="w-5 h-5" />
+                  <span>WhatsApp</span>
+                </a>
               </div>
             </div>
           </div>
@@ -403,18 +484,23 @@ export default function ContactPage() {
         {/* Map Section */}
         <div className="mt-12">
           <div className="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
-            <div className="p-6 border-b border-slate-100 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#0066a1]/10 flex items-center justify-center text-[#0066a1]">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div className="p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#0066a1]/10 flex items-center justify-center text-[#0066a1] shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900">
+                    <TranslatedText text="Find Our Vashi Office on Google" />
+                  </h2>
+                  <p className="text-slate-500 text-sm">
+                    <TranslatedText text="Haware Fantasia Business Park, Sector 30A, Vashi, Navi Mumbai – 400703" />
+                  </p>
+                </div>
               </div>
-              <div>
-                <h2 className="text-xl font-bold text-slate-900">
-                  <TranslatedText text="Find Our Vashi Office" />
-                </h2>
-                <p className="text-slate-500 text-sm">
-                  <TranslatedText text="Haware Fantasia Business Park, Sector 30A, Vashi, Navi Mumbai – 400703" />
-                </p>
-              </div>
+              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700">
+                Verified Google Business Location
+              </span>
             </div>
             <div className="w-full h-[420px]">
               <iframe

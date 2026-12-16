@@ -31,7 +31,7 @@ export default async function DestinationList() {
             {icon}
             {title}
           </div>
-          <h2 className="text-4xl font-serif font-black text-slate-900 tracking-tight">{title} <span className="text-amber-600">Escapes</span></h2>
+          <h2 className="text-4xl font-serif font-black text-slate-900 tracking-tight">{title}{' '}<span className="text-amber-600">Escapes</span></h2>
           <p className="text-slate-500 mt-2 font-medium">{subtitle}</p>
         </div>
         <div className="text-sm font-bold text-slate-600 bg-amber-50 px-4 py-2 rounded-full border border-amber-200/60">

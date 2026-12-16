@@ -256,7 +256,7 @@ export default function Hero() {
   const activeSlide = heroSlides[activeIndex];
 
   return (
-    <section className="relative h-[460px] sm:h-[500px] md:h-[600px] overflow-hidden bg-[#002238]">
+    <section className="relative h-[480px] sm:h-[530px] md:h-[620px] lg:h-[600px] overflow-hidden bg-[#002238]">
       <Swiper
         ref={swiperRef}
         modules={[Navigation, Pagination, Autoplay, EffectFade]}
@@ -275,6 +275,7 @@ export default function Hero() {
       >
         {heroSlides.map((slide, sIdx) => {
           const isActive = sIdx === activeIndex;
+          const HeadlineTag = isActive ? 'h1' : 'h2';
           const words = slide.title.split(" ");
 
           if (slide.isBanner) {
@@ -285,14 +286,14 @@ export default function Hero() {
                   <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#D9411A]/20 blur-3xl" />
                   <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-amber-400/15 blur-3xl" />
 
-                  <div className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-8 md:px-14 lg:px-16 pt-4 pb-10 md:py-0 flex flex-col md:grid md:grid-cols-12 items-center justify-center gap-3 sm:gap-5 md:gap-8 lg:gap-10">
-                    {/* Crisp 16:9 Showcase Card (shown first on mobile, right column on desktop) */}
+                  <div className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-8 md:px-14 lg:px-16 pt-4 pb-10 lg:py-0 flex flex-col lg:grid lg:grid-cols-12 items-center justify-center gap-3 sm:gap-5 lg:gap-10">
+                    {/* Crisp 16:9 Showcase Card (shown first on mobile/tablet, right column on desktop) */}
                     <motion.div
                       key={`banner-img-${slide.id}-${isActive}`}
                       initial={{ opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.6, ease }}
-                      className="w-full max-w-[330px] sm:max-w-[440px] md:max-w-none md:col-span-7 md:order-2"
+                      className="w-full max-w-[330px] sm:max-w-[440px] md:max-w-[500px] lg:max-w-none lg:col-span-7 lg:order-2"
                     >
                       <div className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden border border-amber-300/40 shadow-[0_20px_50px_rgba(0,0,0,0.45)] bg-[#001b30]">
                         <Image
@@ -305,8 +306,8 @@ export default function Hero() {
                       </div>
                     </motion.div>
 
-                    {/* Brand Editorial Intro (below on mobile, left column on desktop) */}
-                    <div className="w-full md:col-span-5 md:order-1 flex flex-col items-center md:items-start text-center md:text-left">
+                    {/* Brand Editorial Intro (below on mobile/tablet, left column on desktop) */}
+                    <div className="w-full lg:col-span-5 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left">
                       <motion.div
                         key={`badge-${slide.id}-${isActive}`}
                         initial={{ opacity: 0, y: -10 }}
@@ -318,7 +319,7 @@ export default function Hero() {
                         <TranslatedText text={slide.badge} />
                       </motion.div>
 
-                      <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-black text-white tracking-tight leading-[1.12] mb-2 sm:mb-3">
+                      <HeadlineTag className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-black text-white tracking-tight leading-[1.12] mb-2 sm:mb-3">
                         <span className="block text-sm sm:text-base md:text-lg font-sans font-semibold uppercase tracking-[0.2em] text-amber-300 mb-1">
                           <TranslatedText text="Welcome To" />
                         </span>
@@ -326,13 +327,13 @@ export default function Hero() {
                         <span className="block text-base sm:text-xl md:text-2xl font-serif font-bold text-slate-100 mt-1">
                           <TranslatedText text="Hospitality Group" />
                         </span>
-                      </h1>
+                      </HeadlineTag>
 
-                      <p className="text-xs sm:text-sm md:text-base text-slate-200/90 font-medium max-w-md mb-3 sm:mb-6 text-pretty line-clamp-2 sm:line-clamp-none">
+                      <p className="text-xs sm:text-sm md:text-base text-slate-200/90 font-medium max-w-md mb-3 sm:mb-5 text-pretty line-clamp-2 sm:line-clamp-none">
                         <TranslatedText text={slide.subtitle} />
                       </p>
 
-                      <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3">
+                      <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
                         <Link href={slide.link}>
                           <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} transition={spring}>
                             <Button
@@ -392,7 +393,7 @@ export default function Hero() {
                   </motion.div>
 
                   {/* Masked Headline Words — freshcart-landing signature style */}
-                  <h1 className="flex w-full max-w-full flex-wrap justify-center gap-x-[0.25em] text-center text-3xl sm:text-5xl lg:text-6xl font-serif font-black mb-4 text-white tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
+                  <HeadlineTag className="flex w-full max-w-full flex-wrap justify-center gap-x-[0.25em] text-center text-3xl sm:text-5xl lg:text-6xl font-serif font-black mb-4 text-white tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
                     {words.map((word, wIdx) => (
                       <span
                         key={`${word}-${wIdx}`}
@@ -417,7 +418,7 @@ export default function Hero() {
                         </motion.span>
                       </span>
                     ))}
-                  </h1>
+                  </HeadlineTag>
 
                   {/* Subtitle with soft fadeUp */}
                   <motion.p
@@ -508,7 +509,7 @@ export default function Hero() {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         transition={spring}
-        className="absolute top-1/2 left-4 z-20 -translate-y-1/2 hidden sm:block"
+        className="hidden md:block absolute top-[28%] lg:top-1/2 left-4 z-20 -translate-y-1/2"
       >
         <Button
           variant="outline"
@@ -525,7 +526,7 @@ export default function Hero() {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         transition={spring}
-        className="absolute top-1/2 right-4 z-20 -translate-y-1/2 hidden sm:block"
+        className="hidden md:block absolute top-[28%] lg:top-1/2 right-4 z-20 -translate-y-1/2"
       >
         <Button
           variant="outline"

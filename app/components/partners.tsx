@@ -82,7 +82,12 @@ const PartnerSection = ({ title, items }: { title: string; items: { name: string
   </motion.div>
 );
 
-export default function Partners() {
+export default function Partners({
+  headingTag = "h2",
+}: {
+  headingTag?: "h1" | "h2";
+} = {}) {
+  const Heading = headingTag;
   return (
     <section className="py-20 bg-slate-50/60 overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
@@ -91,9 +96,9 @@ export default function Partners() {
           {...inView}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-serif font-black text-slate-900 mb-4 tracking-tight">
+          <Heading className="text-4xl md:text-5xl font-serif font-black text-slate-900 mb-4 tracking-tight">
             <TranslatedText text="Our Strategic Partners" />
-          </h2>
+          </Heading>
           <div className="w-24 h-1 bg-amber-500 mx-auto rounded-full mb-4" />
           <p className="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg">
             <TranslatedText text="We collaborate with the world's leading airline, hotel, and travel brands to ensure exceptional standards for every journey." />

@@ -61,10 +61,10 @@ export default function FareCalculator() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-5">
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
               1. Trip Category
-            </label>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            </p>
+            <div role="group" aria-label="Trip Category" className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {[
                 { id: 'airport', label: 'Airport Transfer' },
                 { id: 'one-way', label: 'One-Way Taxi' },
@@ -94,6 +94,7 @@ export default function FareCalculator() {
             </label>
             <select
               id="fare-vehicle"
+              name="vehicleId"
               value={vehicleId}
               onChange={(e) => setVehicleId(e.target.value)}
               className="w-full h-12 rounded-xl border border-slate-200 px-3 text-sm font-medium bg-white"
@@ -113,6 +114,7 @@ export default function FareCalculator() {
               </label>
               <Input
                 id="fare-hours"
+                name="hours"
                 type="number"
                 min={2}
                 max={24}
@@ -129,6 +131,7 @@ export default function FareCalculator() {
                 </label>
                 <Input
                   id="fare-km"
+                  name="distanceKm"
                   type="number"
                   min={10}
                   max={2500}
@@ -144,6 +147,7 @@ export default function FareCalculator() {
                   </label>
                   <Input
                     id="fare-days"
+                    name="days"
                     type="number"
                     min={1}
                     max={30}

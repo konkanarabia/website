@@ -11,10 +11,22 @@ interface Message {
   content: string;
 }
 
+const INITIAL_PROMPTS = [
+  'Plan a Goa & Konkan tour',
+  'Dubai packages & UAE visa help',
+  'Book PedneCar Goa airport taxi',
+  'Resorts & Konkan Swad dining',
+  'Office Google location & contacts',
+] as const;
+
 export default function TravelChat() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'assistant', content: "Hello! I'm Aura, your travel concierge. Looking for the perfect getaway? Tell me what you're in the mood for!" }
+    {
+      role: 'assistant',
+      content:
+        "Namaste! I'm **Aura**, the KonkanArabia AI Concierge. Ask me about **Holidays & Dubai**, **PedneCar Goa Taxis**, **Resorts**, **Konkan Swad Dining**, **UAE Visas**, or our **Google office locations**.",
+    },
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -24,41 +36,60 @@ export default function TravelChat() {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, isLoading]);
 
-  const handleSend = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim() || isLoading) return;
+  const sendMessageText = async (rawText: string) => {
+    const userMessage = rawText.trim();
+    if (!userMessage || isLoading) return;
 
-    const userMessage = input.trim();
+    const priorHistory = messages.slice(-6);
     setInput('');
-    setMessages(prev => [...prev, { role: 'user', content: userMessage }]);
+    setMessages((prev) => [...prev, { role: 'user', content: userMessage }]);
     setIsLoading(true);
 
     try {
-      const response = await getTravelAdvice(userMessage);
+      const response = await getTravelAdvice(userMessage, priorHistory);
       const reply = response.text?.trim();
       if (reply) {
-        setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
+        setMessages((prev) => [...prev, { role: 'assistant', content: reply }]);
       } else {
-        setMessages(prev => [...prev, { role: 'assistant', content: "I'm sorry, I'm having a bit of trouble connecting. Could you try asking again?" }]);
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content:
+              "I'm having trouble connecting right now. Please try again or reach our desk directly at **+91-9370528517**.",
+          },
+        ]);
       }
-    } catch (error) {
-      setMessages(prev => [...prev, { role: 'assistant', content: "Something went wrong. Please try again later." }]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          content:
+            'Something went wrong. You can submit an enquiry directly via [Contact Us](/contact) or call **+91-9370528517**.',
+        },
+      ]);
     } finally {
       setIsLoading(false);
     }
   };
 
+  const handleSend = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await sendMessageText(input);
+  };
+
   return (
-    <div className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 ${isOpen ? 'z-[60]' : 'z-40'} flex flex-col items-end`}>
+    <div className={`fixed bottom-3 right-3 sm:bottom-5 sm:right-5 ${isOpen ? 'z-[60]' : 'z-40'} flex flex-col items-end`}>
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="mb-4 w-[calc(100vw-2rem)] sm:w-[380px] h-[500px] sm:h-[550px] max-h-[min(75dvh,calc(100dvh-6.5rem))] sm:max-h-[min(80dvh,calc(100dvh-7rem))] bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden"
+            className="mb-4 w-[calc(100vw-1.5rem)] max-w-[390px] sm:w-[390px] h-[500px] sm:h-[550px] max-h-[min(75dvh,calc(100dvh-6.5rem))] sm:max-h-[min(80dvh,calc(100dvh-7rem))] bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="p-4 bg-gradient-to-r from-blue-600 to-indigo-700 text-white flex items-center justify-between">
@@ -102,11 +133,23 @@ export default function TravelChat() {
                   >
                     <ReactMarkdown
                       components={{
-                        p: ({ node, ...props }) => <p className="mb-2 last:mb-0" {...props} />,
-                        strong: ({ node, ...props }) => <strong className="font-semibold" {...props} />,
-                        ul: ({ node, ...props }) => <ul className="list-disc ml-4 mb-2" {...props} />,
-                        ol: ({ node, ...props }) => <ol className="list-decimal ml-4 mb-2" {...props} />,
-                        li: ({ node, ...props }) => <li className="mb-1" {...props} />
+                        p: ({ node: _node, ...props }) => <p className="mb-2 last:mb-0" {...props} />,
+                        strong: ({ node: _node, ...props }) => <strong className="font-semibold" {...props} />,
+                        ul: ({ node: _node, ...props }) => <ul className="list-disc ml-4 mb-2" {...props} />,
+                        ol: ({ node: _node, ...props }) => <ol className="list-decimal ml-4 mb-2" {...props} />,
+                        li: ({ node: _node, ...props }) => <li className="mb-1" {...props} />,
+                        a: ({ node: _node, href = '', ...props }) => {
+                          const isExternal = href.startsWith('http');
+                          return (
+                            <a
+                              href={href}
+                              target={isExternal ? '_blank' : undefined}
+                              rel={isExternal ? 'noopener noreferrer' : undefined}
+                              className="text-[#0066a1] underline font-semibold hover:text-[#D9411A]"
+                              {...props}
+                            />
+                          );
+                        },
                       }}
                     >
                       {m.content}
@@ -114,6 +157,25 @@ export default function TravelChat() {
                   </div>
                 </div>
               ))}
+              {messages.length === 1 && !isLoading && (
+                <div className="space-y-1.5 pt-1">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Quick Topics
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {INITIAL_PROMPTS.map((prompt) => (
+                      <button
+                        key={prompt}
+                        type="button"
+                        onClick={() => void sendMessageText(prompt)}
+                        className="text-left text-xs font-medium bg-white hover:bg-[#004e7c] text-[#004e7c] hover:text-white border border-slate-200 hover:border-[#004e7c] rounded-full px-3 py-1.5 transition-colors shadow-2xs"
+                      >
+                        {prompt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               {isLoading && (
                 <div className="flex justify-start">
                   <div className="bg-white border border-gray-100 p-3 rounded-2xl rounded-tl-none shadow-sm flex items-center gap-2">
@@ -131,11 +193,14 @@ export default function TravelChat() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask Aura anything..."
-                className="flex-1 bg-gray-100 border-none rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                aria-label="Ask Aura AI Concierge"
+                className="flex-1 min-w-0 bg-gray-100 border-none rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-all"
               />
-              <button 
+              <button
+                type="submit"
+                aria-label="Send message"
                 disabled={!input.trim() || isLoading}
-                className="p-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 text-white rounded-xl transition-all shadow-md active:scale-95"
+                className="p-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 text-white rounded-xl transition-all shadow-md active:scale-95 shrink-0"
               >
                 <Send className="w-5 h-5" />
               </button>
@@ -146,11 +211,11 @@ export default function TravelChat() {
 
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-tr from-blue-600 to-indigo-700 rounded-full shadow-2xl flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all group relative"
+        className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-tr from-blue-600 to-indigo-700 rounded-full shadow-2xl flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all group relative"
         aria-label="Toggle AI Concierge"
       >
-        <div className="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 bg-red-500 rounded-full border-4 border-white"></div>
-        {isOpen ? <X className="w-7 h-7 sm:w-8 sm:h-8" /> : <MessageCircle className="w-7 h-7 sm:w-8 sm:h-8 group-hover:rotate-12 transition-transform" />}
+        <div className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-emerald-400 rounded-full border-2 border-white"></div>
+        {isOpen ? <X className="w-6 h-6 sm:w-7 sm:h-7" /> : <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7 group-hover:rotate-12 transition-transform" />}
       </button>
     </div>
   );

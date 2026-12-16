@@ -59,7 +59,9 @@ export default function EmployeeLoginPage() {
           </label>
           <Input
             id="emp-email"
+            name="email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -81,7 +83,9 @@ export default function EmployeeLoginPage() {
           </div>
           <Input
             id="emp-password"
+            name="password"
             type="password"
+            autoComplete="current-password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}

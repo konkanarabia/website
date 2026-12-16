@@ -28,8 +28,17 @@ interface DetailClientProps {
   categoryTitle: string;
 }
 
+const SINGULAR_CATEGORY_LABELS: Record<DetailClientProps['category'], string> = {
+	vehicles: 'Vehicle',
+	visas: 'Visa',
+	events: 'Event',
+	hospitality: 'Stay',
+	restaurants: 'Restaurant',
+};
+
 export default function DetailClient({ item, allItems, category, categoryTitle }: DetailClientProps) {
 	const router = useRouter();
+	const singularLabel = SINGULAR_CATEGORY_LABELS[category];
 	const [thumbPick, setThumbPick] = useState<{
 		sid: number;
 		url: string;
@@ -247,13 +256,7 @@ export default function DetailClient({ item, allItems, category, categoryTitle }
 					<div className="mt-8">
 						<Link href={enquiryHref} className="block w-full">
 							<Button size="lg" className="w-full py-7 font-bold rounded-xl shadow-lg transition-all hover:scale-[1.01] active:scale-[0.99]">
-								Enquire About This {
-									category === 'vehicles' ? 'Vehicle' : 
-									category === 'visas' ? 'Visa' : 
-									category === 'events' ? 'Event' : 
-									category === 'hospitality' ? 'Stay' : 
-									'Restaurant'
-								}
+								Enquire About This {singularLabel}
 							</Button>
 						</Link>
 					</div>
@@ -325,8 +328,8 @@ export default function DetailClient({ item, allItems, category, categoryTitle }
 			)}
 
 			<div className="flex justify-between items-center mt-16 gap-4 border-t pt-8">
-				<Button variant="outline" onClick={handlePrev} className="flex-1 sm:flex-none">Previous {categoryTitle.slice(0, -1)}</Button>
-				<Button variant="outline" onClick={handleNext} className="flex-1 sm:flex-none">Next {categoryTitle.slice(0, -1)}</Button>
+				<Button variant="outline" onClick={handlePrev} className="flex-1 sm:flex-none">Previous {singularLabel}</Button>
+				<Button variant="outline" onClick={handleNext} className="flex-1 sm:flex-none">Next {singularLabel}</Button>
 			</div>
 		</div>
 	);

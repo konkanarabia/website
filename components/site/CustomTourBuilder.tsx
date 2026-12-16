@@ -136,17 +136,23 @@ export default function CustomTourBuilder() {
   return (
     <form onSubmit={handleSubmit} className="space-y-8" noValidate>
       <div className="hidden" aria-hidden="true">
+        <label htmlFor="custom-tour-website-hp">Website</label>
         <input
+          id="custom-tour-website-hp"
           type="text"
           name="website_hp"
           tabIndex={-1}
+          autoComplete="off"
           value={formData.website_hp}
           onChange={(e) => setFormData({ ...formData, website_hp: e.target.value })}
         />
+        <label htmlFor="custom-tour-business-url">Business URL</label>
         <input
+          id="custom-tour-business-url"
           type="text"
           name="business_url"
           tabIndex={-1}
+          autoComplete="off"
           value={formData.business_url}
           onChange={(e) => setFormData({ ...formData, business_url: e.target.value })}
         />
@@ -160,8 +166,10 @@ export default function CustomTourBuilder() {
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase text-slate-500">Trip Style *</label>
+            <label htmlFor="custom-tour-style" className="text-xs font-bold uppercase text-slate-500">Trip Style *</label>
             <select
+              id="custom-tour-style"
+              name="travelType"
               value={formData.travelType}
               onChange={(e) => setFormData({ ...formData, travelType: e.target.value })}
               className="w-full h-11 rounded-xl border border-slate-200 px-3 text-sm bg-white"
@@ -175,21 +183,25 @@ export default function CustomTourBuilder() {
             </select>
           </div>
           <div className="space-y-1.5 md:col-span-2">
-            <label className="text-xs font-bold uppercase text-slate-500">
+            <label htmlFor="custom-tour-destination" className="text-xs font-bold uppercase text-slate-500">
               Destination(s) / Route *
             </label>
             <Input
+              id="custom-tour-destination"
+              name="destination"
               value={formData.destination}
               onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
-              placeholder="e.g., Goa + Devbag, Dubai + Abu Dhabi, Kerala, Madrid &amp; Paris..."
+              placeholder="e.g., Goa + Devbag, Dubai + Abu Dhabi, Kerala, Madrid & Paris..."
               className="h-11 rounded-xl border-slate-200"
             />
             {errors.destination && <p className="text-xs font-semibold text-red-600">{errors.destination}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase text-slate-500">Departure Date *</label>
+            <label htmlFor="custom-tour-departure" className="text-xs font-bold uppercase text-slate-500">Departure Date *</label>
             <Input
+              id="custom-tour-departure"
+              name="departureDate"
               type="date"
               value={formData.departureDate}
               onChange={(e) => setFormData({ ...formData, departureDate: e.target.value })}
@@ -198,8 +210,10 @@ export default function CustomTourBuilder() {
             {errors.departureDate && <p className="text-xs font-semibold text-red-600">{errors.departureDate}</p>}
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase text-slate-500">Return Date *</label>
+            <label htmlFor="custom-tour-return" className="text-xs font-bold uppercase text-slate-500">Return Date *</label>
             <Input
+              id="custom-tour-return"
+              name="returnDate"
               type="date"
               value={formData.returnDate}
               onChange={(e) => setFormData({ ...formData, returnDate: e.target.value })}
@@ -208,8 +222,10 @@ export default function CustomTourBuilder() {
             {errors.returnDate && <p className="text-xs font-semibold text-red-600">{errors.returnDate}</p>}
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase text-slate-500">Travelers *</label>
+            <label htmlFor="custom-tour-travelers" className="text-xs font-bold uppercase text-slate-500">Travelers *</label>
             <Input
+              id="custom-tour-travelers"
+              name="travelers"
               type="number"
               min={1}
               max={100}
@@ -228,8 +244,10 @@ export default function CustomTourBuilder() {
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase text-slate-500">Preferred Stay Category</label>
+            <label htmlFor="custom-tour-hotel-tier" className="text-xs font-bold uppercase text-slate-500">Preferred Stay Category</label>
             <select
+              id="custom-tour-hotel-tier"
+              name="hotelTier"
               value={hotelTier}
               onChange={(e) => setHotelTier(e.target.value)}
               className="w-full h-11 rounded-xl border border-slate-200 px-3 text-sm bg-white"
@@ -242,8 +260,10 @@ export default function CustomTourBuilder() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold uppercase text-slate-500">Currency</label>
+              <label htmlFor="custom-tour-currency" className="text-xs font-bold uppercase text-slate-500">Currency</label>
               <select
+                id="custom-tour-currency"
+                name="budgetCurrency"
                 value={formData.budgetCurrency}
                 onChange={(e) => setFormData({ ...formData, budgetCurrency: e.target.value })}
                 className="w-full h-11 rounded-xl border border-slate-200 px-3 text-sm bg-white"
@@ -255,8 +275,10 @@ export default function CustomTourBuilder() {
               </select>
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-bold uppercase text-slate-500">Max Budget</label>
+              <label htmlFor="custom-tour-budget" className="text-xs font-bold uppercase text-slate-500">Max Budget</label>
               <Input
+                id="custom-tour-budget"
+                name="budgetMax"
                 type="number"
                 min={5000}
                 value={formData.budgetMax}
@@ -295,8 +317,11 @@ export default function CustomTourBuilder() {
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase text-slate-500">Full Name *</label>
+            <label htmlFor="custom-tour-name" className="text-xs font-bold uppercase text-slate-500">Full Name *</label>
             <Input
+              id="custom-tour-name"
+              name="name"
+              autoComplete="name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               placeholder="Primary traveler name"
@@ -305,9 +330,12 @@ export default function CustomTourBuilder() {
             {errors.name && <p className="text-xs font-semibold text-red-600">{errors.name}</p>}
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase text-slate-500">Email *</label>
+            <label htmlFor="custom-tour-email" className="text-xs font-bold uppercase text-slate-500">Email *</label>
             <Input
+              id="custom-tour-email"
+              name="email"
               type="email"
+              autoComplete="email"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder="name@example.com"
@@ -316,7 +344,7 @@ export default function CustomTourBuilder() {
             {errors.email && <p className="text-xs font-semibold text-red-600">{errors.email}</p>}
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase text-slate-500">Phone *</label>
+            <label htmlFor="custom-tour-phone" className="text-xs font-bold uppercase text-slate-500">Phone *</label>
             <PhoneInput
               id="custom-tour-phone"
               name="phone"

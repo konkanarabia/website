@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BrandName } from "@/components/BrandName";
-import { FacebookIcon, InstagramIcon, YoutubeIcon } from "./social-icons";
-import { COMPANY_INFO, LEGAL_POLICIES } from "@/lib/corporate-data";
+import { FacebookIcon, InstagramIcon, YoutubeIcon, WhatsAppIcon } from "./social-icons";
+import { COMPANY_INFO, LEGAL_POLICIES, OFFICE_LOCATIONS } from "@/lib/corporate-data";
 
 export default function Footer() {
   return (
@@ -25,34 +25,52 @@ export default function Footer() {
                 Verify Certificates →
               </Link>
             </div>
-            <div className="flex pt-2 space-x-4 items-center">
-              <Link
-                href={COMPANY_INFO.socials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:scale-110 transition-transform flex items-center"
-                title="Facebook"
-              >
-                <FacebookIcon size={26} className="w-6 h-6" />
-              </Link>
-              <Link
-                href={COMPANY_INFO.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:scale-110 transition-transform flex items-center"
-                title="Instagram"
-              >
-                <InstagramIcon size={26} className="w-6 h-6" />
-              </Link>
-              <Link
-                href={COMPANY_INFO.socials.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:scale-110 transition-transform flex items-center"
-                title="YouTube"
-              >
-                <YoutubeIcon size={26} className="w-6 h-6" />
-              </Link>
+            <div className="pt-2 space-y-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                Follow Our Social Channels
+              </p>
+              <div className="flex flex-wrap gap-2 items-center">
+                <Link
+                  href={COMPANY_INFO.socials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#1877F2]/50 hover:shadow-sm px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all"
+                  title="Facebook"
+                >
+                  <FacebookIcon size={18} className="w-[18px] h-[18px]" />
+                  <span>Facebook</span>
+                </Link>
+                <Link
+                  href={COMPANY_INFO.socials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-pink-400/60 hover:shadow-sm px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all"
+                  title="Instagram"
+                >
+                  <InstagramIcon size={18} className="w-[18px] h-[18px]" />
+                  <span>Instagram</span>
+                </Link>
+                <Link
+                  href={COMPANY_INFO.socials.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-400/60 hover:shadow-sm px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all"
+                  title="YouTube"
+                >
+                  <YoutubeIcon size={18} className="w-[18px] h-[18px]" />
+                  <span>YouTube</span>
+                </Link>
+                <a
+                  href="https://wa.me/919370528517"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400/60 hover:shadow-sm px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all"
+                  title="WhatsApp Concierge"
+                >
+                  <WhatsAppIcon size={18} className="w-[18px] h-[18px]" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -141,12 +159,28 @@ export default function Footer() {
                 <p className="text-slate-600 text-xs leading-relaxed">
                   Office No:S-144, 2nd Floor, Haware Fantasia Business Park, Sector 30A, Vashi, Navi Mumbai 400703
                 </p>
+                <a
+                  href={OFFICE_LOCATIONS[0].mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block text-[11px] font-bold text-[#0066a1] hover:underline mt-1"
+                >
+                  Open Google Location →
+                </a>
               </div>
               <div className="pt-2 border-t border-slate-200">
                 <p className="text-slate-800 font-bold">Goa Fleet Desk (PedneCar):</p>
                 <p className="text-slate-600 text-xs leading-relaxed">
                   Flat No.203, Magic Marvel, Peddem, Mapusa, Goa 403507
                 </p>
+                <a
+                  href={OFFICE_LOCATIONS[2].mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block text-[11px] font-bold text-[#0066a1] hover:underline mt-1"
+                >
+                  View Goa Desk on Google →
+                </a>
               </div>
               <div className="pt-2 border-t border-slate-200">
                 <p className="text-[#004e7c] font-bold">Dubai: KonkanArabia Tourism LLC</p>

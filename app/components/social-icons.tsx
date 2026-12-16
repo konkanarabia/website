@@ -32,20 +32,15 @@ export function InstagramIcon({ className = "w-5 h-5", size }: IconProps) {
       width={size}
       height={size}
       className={`shrink-0 inline-block ${className}`}
+      style={{
+        background:
+          "linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)",
+        borderRadius: "23%",
+      }}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-label="Instagram"
     >
-      <defs>
-        <linearGradient id="igIconGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#f09433" />
-          <stop offset="25%" stopColor="#e6683c" />
-          <stop offset="50%" stopColor="#dc2743" />
-          <stop offset="75%" stopColor="#cc2366" />
-          <stop offset="100%" stopColor="#bc1888" />
-        </linearGradient>
-      </defs>
-      <rect width="24" height="24" rx="5.5" fill="url(#igIconGradient)" />
       <rect x="5.25" y="5.25" width="13.5" height="13.5" rx="3.8" stroke="white" strokeWidth="1.6" fill="none" />
       <circle cx="12" cy="12" r="3.4" stroke="white" strokeWidth="1.6" fill="none" />
       <circle cx="15.8" cy="8.2" r="1" fill="white" />

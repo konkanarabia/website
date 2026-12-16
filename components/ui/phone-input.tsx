@@ -242,6 +242,8 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <input
                     type="text"
+                    name="countrySearch"
+                    aria-label="Search country code or name"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search country or code..."

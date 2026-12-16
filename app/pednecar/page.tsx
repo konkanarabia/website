@@ -22,6 +22,7 @@ import {
 import TranslatedText from '@/components/TranslatedText';
 import { getPedneCarSchema, getPedneCarFAQSchema } from '@/lib/structured-data';
 import { jsonLd } from '@/lib/json-ld';
+import { OFFICE_LOCATIONS } from '@/lib/corporate-data';
 
 export const metadata: Metadata = {
   title: 'PedneCar • Your Goa Travel Partner | Tourist Taxi & Vehicle Rental Service Mapusa',
@@ -416,6 +417,21 @@ export default function PedneCarPage() {
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
+
+              <a
+                href={OFFICE_LOCATIONS[2].mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full"
+              >
+                <Button
+                  variant="outline"
+                  className="w-full bg-white/10 hover:bg-white/20 text-white border-white/25 font-bold py-5 rounded-2xl text-sm flex items-center justify-center gap-2 transition-all"
+                >
+                  <MapPin className="w-4 h-4 text-amber-400" />
+                  <TranslatedText text="View Goa Desk on Google Maps" />
+                </Button>
+              </a>
             </div>
           </div>
         </div>

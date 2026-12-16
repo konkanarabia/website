@@ -59,7 +59,9 @@ export default function PartnerLoginPage() {
           </label>
           <Input
             id="prt-email"
+            name="email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -81,7 +83,9 @@ export default function PartnerLoginPage() {
           </div>
           <Input
             id="prt-password"
+            name="password"
             type="password"
+            autoComplete="current-password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}

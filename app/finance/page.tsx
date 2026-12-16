@@ -184,7 +184,7 @@ export default function FinancePage() {
         </section>
 
         {/* Billing Support Bar */}
-        <section className="rounded-3xl bg-[#004e7c] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <section className="rounded-3xl bg-[#004e7c] text-white p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-300">
               <Building2 className="h-4 w-4" />

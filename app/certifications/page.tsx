@@ -73,10 +73,10 @@ export default function CertificationsPage() {
                   <FileCheck2 className="h-4 w-4 text-amber-600 shrink-0" />
                   <span>{reg.label}</span>
                 </div>
-                <div className="md:col-span-3 font-mono font-bold text-[#004e7c] text-sm sm:text-base break-all">
+                <div className="md:col-span-4 font-mono font-bold text-[#004e7c] text-sm sm:text-base md:whitespace-nowrap break-words">
                   {reg.value}
                 </div>
-                <div className="md:col-span-5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+                <div className="md:col-span-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
                   <div>
                     <p>{reg.authority}</p>
                     {'note' in reg && reg.note && (
