@@ -11,6 +11,7 @@ import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/dist/style.css';
 import { format } from 'date-fns';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function EditDestinationAdmin({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter();
@@ -192,7 +193,7 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
             </div>
             {(aiImageUrl || currentImageUrl) && (
               <div className="relative w-full h-32 rounded-lg overflow-hidden border border-gray-200 mb-3 shadow-sm">
-                <img src={aiImageUrl || currentImageUrl || ''} alt="Preview" className="w-full h-full object-cover" />
+                <Image src={aiImageUrl || currentImageUrl || ''} alt="Preview" fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
               </div>
             )}
             <input 

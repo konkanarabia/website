@@ -166,6 +166,7 @@ export default function EventEnquiryForm() {
           <Input
             id="name"
             name="name"
+            autoComplete="name"
             required
             value={formData.name}
             onChange={handleChange}
@@ -183,6 +184,7 @@ export default function EventEnquiryForm() {
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             value={formData.email}
             onChange={handleChange}
@@ -207,11 +209,11 @@ export default function EventEnquiryForm() {
           {errors.phone && <p className="text-xs text-red-500 font-medium mt-1">{errors.phone}</p>}
         </div>
         <div className="space-y-2">
-          <Label>
+          <Label htmlFor="eventType">
             <TranslatedText text="Event Type" />
           </Label>
           <Select value={formData.eventType} onValueChange={handleSelectChange("eventType")}>
-            <SelectTrigger>
+            <SelectTrigger id="eventType">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -260,11 +262,11 @@ export default function EventEnquiryForm() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">
-          <Label>
+          <Label htmlFor="guestCount">
             <TranslatedText text="Estimated Guest Count" />
           </Label>
           <Select value={formData.guestCount} onValueChange={handleSelectChange("guestCount")}>
-            <SelectTrigger>
+            <SelectTrigger id="guestCount">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

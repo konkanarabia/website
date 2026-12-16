@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Loader2, ArrowLeft, Plus, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import TiptapEditor from '@/components/TiptapEditor';
 import { isPlaceholderImage } from '@/lib/images';
 import StayLocationFields, { type StayLocationMetadata } from '../StayLocationFields';
@@ -238,7 +239,7 @@ export default function EditHospitalityAdmin({ params }: { params: Promise<{ id:
               <label className="block text-sm font-semibold text-gray-700 mb-1.5">Cover Image</label>
               {currentImageUrl && !isPlaceholderImage(currentImageUrl) && (
                 <div className="relative w-full h-32 rounded-lg overflow-hidden border border-gray-200 mb-3 shadow-sm">
-                  <img src={currentImageUrl} alt="Preview" className="w-full h-full object-cover" />
+                  <Image src={currentImageUrl} alt="Preview" fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
                 </div>
               )}
               <input 

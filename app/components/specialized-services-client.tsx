@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Utensils, Hotel, Store } from "lucide-react";
+import { ArrowRight, ExternalLink, Sparkles, Utensils, Hotel } from "lucide-react";
 import TranslatedText from "@/components/TranslatedText";
 import { imageOrFallback } from '@/lib/images';
 import { fadeUp, inView, spring, stagger } from "@/lib/motion";
@@ -19,6 +19,8 @@ interface ServiceItem {
   image?: string;
   features?: string[];
   link: string;
+  externalUrl?: string;
+  externalLabel?: string;
 }
 
 export default function SpecializedServicesClient({
@@ -32,9 +34,9 @@ export default function SpecializedServicesClient({
         return <Hotel className="w-6 h-6" />;
       case 'restaurants':
         return <Utensils className="w-6 h-6" />;
-      case 'franchise':
+      case 'events':
       default:
-        return <Store className="w-6 h-6" />;
+        return <Sparkles className="w-6 h-6" />;
     }
   };
 
@@ -49,23 +51,23 @@ export default function SpecializedServicesClient({
           <div className="inline-flex items-center gap-3 mb-6">
             <div className="h-[1px] w-8 bg-amber-500/40" />
             <span className="text-amber-700 font-bold tracking-[0.3em] uppercase text-xs sm:text-sm font-sans">
-              <TranslatedText text="Our Extensions" />
+              <TranslatedText text="Managed Divisions" />
             </span>
             <div className="h-[1px] w-8 bg-amber-500/40" />
           </div>
           
           <h2 className="text-4xl md:text-6xl font-serif font-black text-slate-900 mb-8 tracking-tight leading-tight">
-            <TranslatedText text='Hospitality, <span className="text-amber-600">Food & Beverages</span>' isHtml />
+            <TranslatedText text='Hospitality, <span className="text-amber-600">Dining &amp; Events</span>' isHtml />
           </h2>
 
-          <div className="w-full max-w-lg relative group">
+          <div className="w-full max-w-2xl relative group">
             <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-transparent via-amber-500/30 to-transparent" />
-            <div className="relative inline-block px-8 sm:px-12 py-5 sm:py-6 bg-white shadow-soft rounded-3xl border border-slate-100">
+            <div className="relative inline-block px-6 sm:px-10 py-5 bg-white shadow-soft rounded-3xl border border-slate-100">
                <div className="text-[10px] sm:text-xs font-bold text-amber-700 uppercase tracking-[0.2em] mb-2 opacity-80 font-sans">
-                <TranslatedText text="Our Managed Units" />
+                <TranslatedText text="Hospitality · Food & Beverages · Events" />
               </div>
               <div className="text-lg sm:text-2xl font-serif font-bold text-slate-800 tracking-tight leading-relaxed">
-                <TranslatedText text='Hospitality/Hotels, <br className="sm:hidden" /> Food & Beverages / Restaurants' isHtml />
+                <TranslatedText text='Hotel Stays, Theme Restaurants, Bar &amp; Event Management' />
               </div>
             </div>
           </div>
@@ -131,7 +133,7 @@ export default function SpecializedServicesClient({
                   </CardContent>
                 </div>
 
-                <div className="p-8 pt-0 mt-auto">
+                <div className="p-8 pt-0 mt-auto space-y-3">
                   <Link href={service.link} className="inline-block w-full">
                     <motion.div
                       whileHover={{ scale: 1.02 }}
@@ -144,6 +146,17 @@ export default function SpecializedServicesClient({
                       </Button>
                     </motion.div>
                   </Link>
+                  {service.externalUrl && (
+                    <a
+                      href={service.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-xs font-bold text-[#004e7c] hover:bg-slate-50 hover:text-[#D9411A] transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>{service.externalLabel || 'Open External Link'}</span>
+                    </a>
+                  )}
                 </div>
               </Card>
             </motion.div>

@@ -1,8 +1,12 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import TranslatedText from "@/components/TranslatedText";
+import { PartnerLogoImage } from "@/components/shared/PartnerLogoImage";
+import { Button } from "@/components/ui/button";
 import { fadeUp, inView, spring, stagger } from "@/lib/motion";
 
 const LOGO_DEV_TOKEN = process.env.NEXT_PUBLIC_LOGO_DEV_TOKEN;
@@ -21,8 +25,10 @@ const partners = {
   ],
   airlines: [
     { name: "IndiGo", logo: `https://img.logo.dev/goindigo.in?token=${LOGO_DEV_TOKEN}&format=webp` },
-    { name: "SpiceJet", logo: `https://img.logo.dev/spicejet.com?token=${LOGO_DEV_TOKEN}&format=webp` },
     { name: "Air India", logo: "/partners/air-india.svg" },
+    { name: "Air Arabia", logo: `https://img.logo.dev/airarabia.com?token=${LOGO_DEV_TOKEN}&format=webp` },
+    { name: "flydubai", logo: `https://img.logo.dev/flydubai.com?token=${LOGO_DEV_TOKEN}&format=webp` },
+    { name: "Emirates Airlines", logo: `https://img.logo.dev/emirates.com?token=${LOGO_DEV_TOKEN}&format=webp` },
     { name: "Fly91", logo: `https://img.logo.dev/fly91.in?token=${LOGO_DEV_TOKEN}&format=webp` },
   ],
   tour: [
@@ -38,13 +44,6 @@ const partners = {
     { name: "Expedia", logo: `https://img.logo.dev/expedia.com?token=${LOGO_DEV_TOKEN}&format=webp` },
     { name: "Trip.com", logo: `https://img.logo.dev/trip.com?token=${LOGO_DEV_TOKEN}&format=webp` },
     { name: "Airbnb", logo: `https://img.logo.dev/airbnb.com?token=${LOGO_DEV_TOKEN}&format=webp` },
-  ],
-  payment: [
-    { name: "MasterCard", logo: `https://img.logo.dev/mastercard.com?token=${LOGO_DEV_TOKEN}&format=webp` },
-    { name: "Visa", logo: `https://img.logo.dev/visa.com?token=${LOGO_DEV_TOKEN}&format=webp` },
-    { name: "Diners Club", logo: `https://img.logo.dev/dinersclub.com?token=${LOGO_DEV_TOKEN}&format=webp` },
-    { name: "Amex", logo: `https://img.logo.dev/americanexpress.com?token=${LOGO_DEV_TOKEN}&format=webp` },
-    { name: "Razorpay", logo: `https://img.logo.dev/razorpay.com?token=${LOGO_DEV_TOKEN}&format=webp` },
   ],
 };
 
@@ -63,23 +62,18 @@ const PartnerSection = ({ title, items }: { title: string; items: { name: string
           variants={fadeUp}
           whileHover={{ y: -4, scale: 1.04 }}
           transition={spring}
-          className="group relative flex flex-col items-center justify-center p-4 bg-white rounded-2xl shadow-soft hover:shadow-lift transition-shadow duration-300 w-28 h-28 sm:w-32 sm:h-32 border border-slate-200/80"
+          className="group relative flex flex-col items-center justify-center p-3.5 sm:p-4 bg-white rounded-2xl shadow-soft hover:shadow-lift transition-shadow duration-300 w-28 min-h-[7.25rem] sm:w-32 sm:min-h-[8rem] border border-slate-200/80"
         >
           <div className="relative w-20 h-14 sm:w-24 sm:h-16 mb-2 flex items-center justify-center transition-all duration-300 group-hover:scale-108">
-            <img
+            <PartnerLogoImage
               src={partner.logo}
               alt={partner.name}
-              className="max-w-full max-h-full object-contain"
-              loading="lazy"
-              onError={(e) => {
-                const target = e.target as HTMLImageElement;
-                if (!target.src.includes('ui-avatars')) {
-                  target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(partner.name)}&background=f3f4f6&color=4b5563&size=128&bold=true`;
-                }
-              }}
+              width={96}
+              height={64}
+              className="w-full h-full object-contain"
             />
           </div>
-          <span className="text-[10px] font-bold text-slate-500 text-center uppercase tracking-wider truncate max-w-full px-1">
+          <span className="text-[10px] font-bold text-slate-500 text-center uppercase tracking-wider line-clamp-2 leading-tight max-w-full px-1">
             {partner.name}
           </span>
         </motion.div>
@@ -111,71 +105,22 @@ export default function Partners() {
         <PartnerSection title="Booking Partners" items={partners.booking} />
         <PartnerSection title="Tour Partners" items={partners.tour} />
 
-        <motion.div
-          variants={fadeUp}
-          {...inView}
-          className="mt-20 pt-16 border-t border-slate-200"
-        >
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-3 tracking-tight">
-              <TranslatedText text="How to Make Payment?" />
-            </h2>
-            <p className="text-slate-600">
-              <TranslatedText text="Secure, encrypted, and flexible payment options across international cards & EMI." />
-            </p>
-          </div>
-          
-          <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-soft hover:shadow-lift transition-shadow duration-300 overflow-hidden border border-slate-200/80">
-            <div className="p-8 md:p-12">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-                <div>
-                  <h4 className="text-xl font-bold mb-3 text-slate-900 font-serif">
-                    <TranslatedText text="Accepted Methods" />
-                  </h4>
-                  <p className="text-slate-600 mb-6 font-medium text-sm leading-relaxed">
-                    <TranslatedText text="We Accept Mastercard, Visa, Diners, Amex, Debit & Credit Cards through Razorpay secure links." />
-                  </p>
-                  <div className="flex flex-wrap gap-4 items-center">
-                    {partners.payment.map((p) => (
-                      <motion.div
-                        key={p.name}
-                        whileHover={{ scale: 1.1 }}
-                        transition={spring}
-                        className="h-10 w-16 relative"
-                      >
-                        <img 
-                          src={p.logo} 
-                          alt={p.name} 
-                          className="w-full h-full object-contain"
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            if (!target.src.includes('ui-avatars')) {
-                              target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(p.name)}&background=f3f4f6&color=4b5563&size=128&bold=true`;
-                            }
-                          }}
-                        />
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-                <div className="bg-amber-50/80 p-8 rounded-2xl border border-amber-200/80">
-                  <h4 className="text-xl font-serif font-bold mb-3 text-slate-900">
-                    <TranslatedText text="Installment Options" />
-                  </h4>
-                  <p className="text-slate-700 leading-relaxed font-medium text-sm">
-                    <TranslatedText text="Flexible installment options are available based on your Credit Card approvals. Plan your dream trip now and pay at your own pace!" />
-                  </p>
-                  <div className="mt-5 flex items-center text-amber-700 font-bold text-sm">
-                    <span className="text-2xl mr-2 text-amber-600">✓</span>
-                    <span>
-                      <TranslatedText text="Easy EMI Available on Major Credit Cards" />
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <Link href="/partners">
+            <Button className="bg-[#004e7c] hover:bg-[#003b5e] text-white font-bold rounded-xl px-6">
+              View Partner Directory
+              <ArrowRight className="h-4 w-4 ml-2" />
+            </Button>
+          </Link>
+          <Link href="/partner/register">
+            <Button
+              variant="outline"
+              className="border-[#004e7c]/30 text-[#004e7c] font-bold rounded-xl px-6"
+            >
+              Become a Partner
+            </Button>
+          </Link>
+        </div>
       </div>
     </section>
   );

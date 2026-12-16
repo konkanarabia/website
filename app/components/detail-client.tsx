@@ -303,7 +303,7 @@ export default function DetailClient({ item, allItems, category, categoryTitle }
 								className="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-900 text-white text-sm font-semibold rounded-xl hover:bg-amber-600 transition-colors shrink-0 w-fit"
 							>
 								<ExternalLink className="w-4 h-4" />
-								Open in Google Maps
+								{category === 'restaurants' ? 'View on Google' : 'Open in Google Maps'}
 							</a>
 						)}
 					</div>

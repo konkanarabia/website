@@ -42,7 +42,7 @@ const certificates = [
     title: "Goa Travel Agent Registration Certificate",
     issuer: "Department of Tourism, Government of Goa",
     pages: ["/certificates/goa-tourism-registration.webp"],
-    description: "Certificate of Registration as Travel Agent / Excursion Agent / Tour Operator (Certificate No: TRAN011678) issued by the Directorate of Tourism, North Goa, valid through 31-Mar-2025.",
+    description: "Certificate of Registration as Travel Agent / Excursion Agent / Tour Operator (Certificate No: TRAN011678) issued by the Directorate of Tourism, North Goa.",
   },
 ];
 

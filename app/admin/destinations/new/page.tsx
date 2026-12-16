@@ -11,6 +11,7 @@ import { DayPicker } from 'react-day-picker';
 import 'react-day-picker/dist/style.css';
 import { format } from 'date-fns';
 import { Calendar } from 'lucide-react';
+import Image from 'next/image';
 
 export default function NewDestinationAdmin() {
   const router = useRouter();
@@ -295,7 +296,7 @@ export default function NewDestinationAdmin() {
             
             {aiImageUrl ? (
                <div className="relative w-full h-32 rounded-lg overflow-hidden border border-gray-300 group shadow-sm">
-                 <img src={aiImageUrl} alt="Generated Cover" className="w-full h-full object-cover" />
+                 <Image src={aiImageUrl} alt="Generated Cover" fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                    <button type="button" onClick={() => setAiImageUrl(null)} className="text-white text-sm font-bold bg-black/40 px-3 py-1 rounded-full backdrop-blur-sm hover:bg-black/80 transition-colors">Discard Image</button>
                  </div>
@@ -341,7 +342,7 @@ export default function NewDestinationAdmin() {
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0" />
                   <input 
                     type="text" 
-                    className="flex-1 px-3 py-2 rounded-md border border-gray-300 text-sm focus:ring-1 focus:ring-blue-500 outline-none bg-white"
+                    className="min-w-0 flex-1 px-3 py-2 rounded-md border border-gray-300 text-sm focus:ring-1 focus:ring-blue-500 outline-none bg-white"
                     placeholder={`Add ${type.slice(0, -1)}`}
                     value={item}
                     onChange={(e) => handleListChange(type, idx, e.target.value)}

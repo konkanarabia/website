@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import FranchiseContent from '../components/franchise-content';
+import FranchiseTrackWidget from '@/components/site/FranchiseTrackWidget';
 import { getFranchiseFAQSchema } from '@/lib/structured-data';
 import { jsonLd } from '@/lib/json-ld';
 
 export const metadata: Metadata = {
-  title: 'Mumbai to Malabar Food Express — Franchise & Partnership Opportunities | KonkanArabia Hospitality Group',
+  title: 'Mumbai to Malabar Food Express — Franchise & Partnership Opportunities',
   description: 'Explore high-growth franchise & business partnership opportunities with Mumbai to Malabar Food Express. An authentic coastal culinary concept across India, UAE, and South East Asia by KonkanArabia Hospitality Group.',
   keywords: 'Mumbai to Malabar Food Express, Franchise Opportunities, Restaurant Franchise, KonkanArabia Hospitality Group, Indian Coastal Food Franchise, QSR Franchise India, UAE Food Franchise, Cloud Kitchen Franchise, Malvani Food Franchise, Coastal Dining Franchise',
   alternates: {
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function FranchisePage() {
   return (
-    <main>
+    <div>
       {/* Schema.org FAQ Structured Data */}
       <script
         type="application/ld+json"
@@ -38,6 +39,11 @@ export default function FranchisePage() {
         }}
       />
       <FranchiseContent />
-    </main>
+      <section id="track" className="bg-slate-50 border-t border-slate-200 py-14 scroll-mt-24">
+        <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+          <FranchiseTrackWidget />
+        </div>
+      </section>
+    </div>
   );
 }

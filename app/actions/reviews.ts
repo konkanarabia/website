@@ -1,6 +1,6 @@
 'use server'
 
-import dbConnect from '@/lib/mongodb';
+import dbConnect, { isMongoConfigured } from '@/lib/mongodb';
 import Review from '@/lib/models/Review';
 import { geminiGenerateText, getGeminiClient } from '@/lib/gemini-generate';
 import { revalidatePath } from 'next/cache';
@@ -124,8 +124,9 @@ export async function getReviews(destinationId: number) {
     // query operator and return every destination's reviews.
     const destId = Number(destinationId);
     if (!Number.isInteger(destId) || destId <= 0) return [];
-    await dbConnect();
+    if (!isMongoConfigured()) return [];
     try {
+        await dbConnect();
         const reviews = await Review.find({ destinationId: destId }).sort({ createdAt: -1 }).limit(200).lean();
         return JSON.parse(JSON.stringify(reviews));
     } catch (error) {

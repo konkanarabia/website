@@ -166,6 +166,7 @@ export default function VisaEnquiryForm() {
           <Input
             id="name"
             name="name"
+            autoComplete="name"
             required
             value={formData.name}
             onChange={handleChange}
@@ -183,6 +184,7 @@ export default function VisaEnquiryForm() {
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             value={formData.email}
             onChange={handleChange}
@@ -227,11 +229,11 @@ export default function VisaEnquiryForm() {
           {errors.destinationCountry && <p className="text-xs text-red-500 font-medium mt-1">{errors.destinationCountry}</p>}
         </div>
         <div className="space-y-2">
-          <Label>
+          <Label htmlFor="visaType">
             <TranslatedText text="Visa Type" />
           </Label>
           <Select value={formData.visaType} onValueChange={handleSelectChange("visaType")}>
-            <SelectTrigger>
+            <SelectTrigger id="visaType">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -266,11 +268,11 @@ export default function VisaEnquiryForm() {
           </div>
         </div>
         <div className="space-y-2">
-          <Label>
+          <Label htmlFor="passengerCount">
             <TranslatedText text="Number of Applicants" />
           </Label>
           <Select value={formData.passengerCount} onValueChange={handleSelectChange("passengerCount")}>
-            <SelectTrigger>
+            <SelectTrigger id="passengerCount">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
 import Image from "next/image";
+import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import CertificateShowcase from "../components/certificate-showcase";
 import { Globe, Heart, Anchor, Utensils, Hotel, Compass, Quote, Award } from "lucide-react";
 import TranslatedText from "@/components/TranslatedText";
 
 export const metadata: Metadata = {
-  title: 'About Us | Connecting Konkan with Arabian Hospitality',
+  title: 'About Us — Connecting Konkan with Arabian Hospitality',
   description: 'Learn about the story of KonkanArabia. We bridge the unique cultures of Indias Konkan coast and the visionary hospitality of Dubai to create exceptional travel experiences.',
   keywords: 'KonkanArabia story, about us, Konkan hospitality, Dubai travel management, cultural bridge',
+  alternates: { canonical: '/about' },
 };
 
 export default function AboutPage() {
@@ -104,7 +106,7 @@ export default function AboutPage() {
         </div>
 
         {/* Journey Comes Full Circle Poster Section */}
-        <section className="relative rounded-[4rem] px-8 py-20 md:p-24 mb-32 overflow-hidden shadow-2xl bg-gradient-to-b from-[#e0f2fe] via-[#bae6fd] to-white text-slate-800 border border-sky-100">
+        <section id="our-story" className="relative rounded-[4rem] px-8 py-20 md:p-24 mb-32 overflow-hidden shadow-2xl bg-gradient-to-b from-[#e0f2fe] via-[#bae6fd] to-white text-slate-800 border border-sky-100 scroll-mt-24">
           <div className="absolute inset-0 opacity-40 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
           
           <div className="relative z-10 flex flex-col items-center">
@@ -141,7 +143,7 @@ export default function AboutPage() {
         </section>
 
         {/* Philosophy - Warm Light Luxury Theme */}
-        <section className="bg-gradient-to-br from-amber-50/80 via-white to-amber-100/50 border border-amber-200 rounded-[4rem] px-8 py-20 md:p-24 mb-32 text-slate-900 relative overflow-hidden shadow-xl">
+        <section id="values" className="bg-gradient-to-br from-amber-50/80 via-white to-amber-100/50 border border-amber-200 rounded-[4rem] px-8 py-20 md:p-24 mb-32 text-slate-900 relative overflow-hidden shadow-xl scroll-mt-24">
           <div className="absolute top-0 right-0 w-1/2 h-full bg-amber-500/5 blur-[120px] -z-0"></div>
           <div className="absolute bottom-0 left-0 w-1/4 h-1/2 bg-amber-500/10 blur-[100px] -z-0"></div>
           
@@ -320,6 +322,34 @@ export default function AboutPage() {
         </div>
 
         <CertificateShowcase />
+
+        <div className="mt-16 rounded-3xl bg-slate-50 border border-slate-200/80 p-8 sm:p-10">
+          <div className="max-w-3xl mb-6">
+            <h3 className="text-2xl font-serif font-bold text-slate-900">
+              <TranslatedText text="Explore More About KonkanArabia" />
+            </h3>
+            <p className="text-slate-600 text-sm sm:text-base mt-1">
+              <TranslatedText text="Learn more about our heritage, long-term vision, statutory licenses, and regional offices." />
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { label: 'Our Management Team', href: '/team' },
+              { label: 'Certifications & Licenses', href: '/certifications' },
+              { label: 'Careers', href: '/careers' },
+              { label: 'Contact & Offices', href: '/contact' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-2xl bg-white border border-slate-200 px-5 py-4 text-sm font-bold text-[#004e7c] hover:border-[#0066a1] hover:text-[#D9411A] transition-colors flex items-center justify-between"
+              >
+                <span>{item.label}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -42,8 +42,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col min-h-screen pt-16 md:pt-0">
-        <div className="p-4 md:p-8 flex-1">
+      <main className="min-w-0 flex-1 flex flex-col min-h-screen pt-16 md:pt-0">
+        <div className="min-w-0 p-4 md:p-8 flex-1">
           {children}
         </div>
       </main>

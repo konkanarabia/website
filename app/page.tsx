@@ -1,20 +1,22 @@
 import type { Metadata } from 'next';
-import FeaturedDestinations from './components/featured-destinations'
-import Hero from './components/hero'
-import ServiceMarquee from './components/service-marquee'
-import SkillsShowcase from './components/skills-showcase'
-import Testimonials from './components/testimonials'
-import CertificateShowcase from './components/certificate-showcase'
-import Partners from './components/partners'
-import SpecializedServices from './components/specialized-services'
-import UpcomingProject from './components/upcoming-project'
-import LocalSeoSection from './components/local-seo-section'
-import VehicleRentalSection from './components/vehicle-rental-section'
-import { getHomeFAQSchema, getLocalBusinessSchema } from '@/lib/structured-data'
+import Hero from './components/hero';
+import ServiceMarquee from './components/service-marquee';
+import FeaturedDestinations from './components/featured-destinations';
+import VehicleRentalSection from './components/vehicle-rental-section';
+import SpecializedServices from './components/specialized-services';
+import UpcomingProject from './components/upcoming-project';
+import LocalSeoSection from './components/local-seo-section';
+import Partners from './components/partners';
+import FinanceSection from '@/components/home/FinanceSection';
+import CertificateShowcase from './components/certificate-showcase';
+import Testimonials from './components/testimonials';
+import { getHomeFAQSchema, getLocalBusinessSchema } from '@/lib/structured-data';
 import { jsonLd } from '@/lib/json-ld';
 
 export const metadata: Metadata = {
-  title: 'KonkanArabia Hospitality & Holiday Group | Luxury Tours, Goa Taxi & Travel',
+  title: {
+    absolute: 'KonkanArabia Hospitality & Holiday Group | Luxury Tours, Goa Taxi & Travel',
+  },
   description: 'Premier hospitality and travel management in India and UAE. Curated Dubai luxury holidays, PedneCar Goa tourist taxi rentals, visa processing, resort bookings, and coastal restaurant franchises.',
   alternates: {
     canonical: '/',
@@ -55,13 +57,13 @@ export default function Home() {
       />
       <Hero />
       <ServiceMarquee />
-      <SkillsShowcase />
       <FeaturedDestinations />
       <VehicleRentalSection />
       <SpecializedServices />
       <UpcomingProject />
       <LocalSeoSection />
       <Partners />
+      <FinanceSection compact />
       <CertificateShowcase />
       <Testimonials />
     </div>

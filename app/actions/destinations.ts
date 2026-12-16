@@ -38,6 +38,7 @@ export async function getDestinations() {
 }
 
 export async function getPaginatedDestinations(rawPage: number = 1, rawLimit: number = 9) {
+  if (!isMongoConfigured()) return { data: [], totalPages: 0, currentPage: 1, totalCount: 0 };
   const { page, limit } = clampPagination(rawPage, rawLimit);
   try {
     await dbConnect();

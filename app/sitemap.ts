@@ -6,6 +6,8 @@ import Vehicle from '@/lib/models/Vehicle';
 import Hospitality from '@/lib/models/Hospitality';
 import Restaurant from '@/lib/models/Restaurant';
 import Visa from '@/lib/models/Visa';
+import JobPosting from '@/lib/models/JobPosting';
+import TeamMember from '@/lib/models/TeamMember';
 import path from 'path';
 import { readdir } from 'fs/promises';
 
@@ -19,6 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const shouldExcludeRouteSegment = (segment: string) =>
     segment === 'admin' ||
     segment === 'api' ||
+    segment === 'portal' ||
+    segment === 'employee' ||
+    segment === 'partner' ||
     segment === 'thank-you' ||
     segment.startsWith('(') || // route groups
     segment.startsWith('_') || // private conventions
@@ -85,6 +90,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       hospitality,
       restaurants,
       visas,
+      jobs,
+      teamMembers,
     ] = await Promise.all([
       Destination.find().select('id').lean(),
       Event.find().select('id').lean(),
@@ -92,6 +99,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       Hospitality.find().select('id').lean(),
       Restaurant.find().select('id').lean(),
       Visa.find().select('id').lean(),
+      JobPosting.find({ status: 'open' }).select('slug').lean(),
+      TeamMember.find({ isActive: true, showInPublicDirectory: true }).select('slug').lean(),
     ]);
 
     const destinationRoutes = destinations.map((d: any) => ({
@@ -136,6 +145,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
+    const careerRoutes = jobs.map((j: any) => ({
+      url: `${baseUrl}/careers/${j.slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    }));
+
+    const teamRoutes = teamMembers.map((t: any) => ({
+      url: `${baseUrl}/team/${t.slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    }));
+
     dynamicRoutes = [
       ...destinationRoutes,
       ...eventRoutes,
@@ -143,6 +166,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...hospitalityRoutes,
       ...restaurantRoutes,
       ...visaRoutes,
+      ...careerRoutes,
+      ...teamRoutes,
     ];
   } catch (dbErr) {
     console.error('Sitemap dynamic routes fetch error (fallback to static routes):', dbErr);

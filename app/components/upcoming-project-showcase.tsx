@@ -179,7 +179,7 @@ export default function UpcomingProjectShowcase({
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {CONNECTIVITY.map((item) => (
                   <div
                     key={item.label}
@@ -298,10 +298,10 @@ export default function UpcomingProjectShowcase({
                 <TranslatedText text="Designed in alignment with Ministry of Tourism eco-resort standards, Resort SuvarnKonkan Palace welcomes public-private partnerships, institutional tourism empanelment, destination MICE enquiries, and advance retreat planning." />
               </p>
               <div className="pt-2">
-                <Link href="/contact">
-                  <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-6 py-5 rounded-xl inline-flex items-center gap-2 cursor-pointer">
+                <Link href="/contact" className="inline-flex max-w-full">
+                  <Button className="max-w-full whitespace-normal text-center bg-brand-arabia hover:bg-brand-arabia/90 text-slate-950 font-bold px-6 py-5 rounded-xl inline-flex items-center gap-2 cursor-pointer">
                     <TranslatedText text="Connect with KonkanArabia Desk" />
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </Button>
                 </Link>
               </div>

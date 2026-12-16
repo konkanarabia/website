@@ -8,8 +8,9 @@ import { getHospitality } from "../actions/hospitality";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Premium Stays & Resorts | KonkanArabia Hospitality',
+  title: 'Premium Stays & Resorts',
   description: 'Discover luxury beach resorts, boutique stays, and our upcoming 4-star eco-luxury project Resort SuvarnKonkan Palace in Konkan.',
+  alternates: { canonical: '/hospitality' },
 };
 
 export default async function HospitalityPage() {
@@ -19,7 +20,7 @@ export default async function HospitalityPage() {
   );
   
   return (
-    <main className="bg-slate-50 min-h-screen pt-24 pb-20">
+    <div className="bg-slate-50 min-h-screen pt-24 pb-20">
       <ItemList 
         items={JSON.parse(JSON.stringify(hospitality))}
         category="hospitality"
@@ -31,6 +32,6 @@ export default async function HospitalityPage() {
       <UpcomingProjectShowcase
         detailHref={suvarnKonkan?.id ? `/hospitality/${suvarnKonkan.id}` : undefined}
       />
-    </main>
+    </div>
   );
 }

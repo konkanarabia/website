@@ -94,6 +94,10 @@ const PUBLIC_ACTIONS = new Set([
   'translateTextAction',
   'getTravelAdvice',
   'getTravelWeatherAndPacking',
+  'getOpenJobs',
+  'getJobBySlug',
+  'getPublicTeamMembers',
+  'getTeamMemberBySlug',
 ]);
 
 type AnyFn = (...args: unknown[]) => Promise<unknown>;

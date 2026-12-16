@@ -7,15 +7,16 @@ import { getVisas } from "../actions/visas";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Hassle-Free Visa Processing | KonkanArabia Travel Services',
+  title: 'Hassle-Free Visa Processing & Travel Support',
   description: 'Fast and reliable visa processing services for your international travel. We handle everything from documentation to submission for all major destinations.',
+  alternates: { canonical: '/visas' },
 };
 
 export default async function VisasPage() {
   const visas = await getVisas();
   
   return (
-    <main className="bg-slate-50 min-h-screen pt-24 pb-20">
+    <div className="bg-slate-50 min-h-screen pt-24 pb-20">
       <ItemList 
         items={JSON.parse(JSON.stringify(visas))}
         category="visas"
@@ -24,6 +25,6 @@ export default async function VisasPage() {
         icon="Plane"
         accentColor="text-emerald-600"
       />
-    </main>
+    </div>
   );
 }

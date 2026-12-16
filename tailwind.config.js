@@ -28,6 +28,8 @@ module.exports = {
         serif: ['var(--font-serif)'],
       },
       colors: {
+        "brand-konkan": "hsl(var(--brand-konkan))",
+        "brand-arabia": "hsl(var(--brand-arabia))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

@@ -1,0 +1,234 @@
+'use client';
+
+import { useState } from 'react';
+import { format } from 'date-fns';
+import { CheckCircle2, Loader2 } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Button } from '@/components/ui/button';
+import { PhoneInput } from '@/components/ui/phone-input';
+import { useToast } from '@/components/ui/use-toast';
+import { travelEnquirySchema, formatZodErrors } from '@/lib/validations';
+
+interface DivisionEnquiryBoxProps {
+  title: string;
+  subtitle: string;
+  travelType: string;
+  defaultDestination: string;
+  destinationLabel?: string;
+  destinationPlaceholder?: string;
+  submitLabel?: string;
+}
+
+export default function DivisionEnquiryBox({
+  title,
+  subtitle,
+  travelType,
+  defaultDestination,
+  destinationLabel = 'Location / Property / Outlet',
+  destinationPlaceholder = 'Specify city, venue, or service requirement',
+  submitLabel = 'Submit Enquiry',
+}: DivisionEnquiryBoxProps) {
+  const { toast } = useToast();
+  const [formLoadedAt] = useState(() => Date.now());
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    preferredContact: 'email',
+    travelType,
+    destination: defaultDestination,
+    departureDate: format(new Date(Date.now() + 7 * 86400000), 'yyyy-MM-dd'),
+    returnDate: format(new Date(Date.now() + 10 * 86400000), 'yyyy-MM-dd'),
+    travelers: 2,
+    budgetMin: 10000,
+    budgetMax: 200000,
+    budgetCurrency: 'INR',
+    message: '',
+    website_hp: '',
+    business_url: '',
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const payload = { ...formData, _form_loaded_at: formLoadedAt };
+    const parsed = travelEnquirySchema.safeParse(payload);
+    if (!parsed.success) {
+      const errMap = formatZodErrors(parsed.error);
+      setErrors(errMap);
+      toast({
+        title: 'Please check required inputs',
+        description: Object.values(errMap)[0],
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    setErrors({});
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error || 'Could not submit enquiry');
+      }
+      setSubmitted(true);
+      toast({ title: 'Request logged successfully' });
+    } catch (err: any) {
+      toast({
+        title: 'Submission Failed',
+        description: err?.message || 'Unable to submit request.',
+        variant: 'destructive',
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (submitted) {
+    return (
+      <div className="bg-emerald-50 border border-emerald-200 rounded-3xl p-8 text-center space-y-3">
+        <CheckCircle2 className="h-11 w-11 text-emerald-600 mx-auto" />
+        <h3 className="text-xl font-serif font-bold text-slate-900">
+          Thank You, {formData.name}
+        </h3>
+        <p className="text-sm text-slate-700 max-w-md mx-auto">
+          Your {title.toLowerCase()} submission has been received by KonkanArabia’s operations desk. We will contact you shortly via {formData.preferredContact}.
+        </p>
+        <Button type="button" variant="outline" size="sm" onClick={() => setSubmitted(false)}>
+          Send Another Request
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 space-y-5"
+      noValidate
+    >
+      <div className="hidden" aria-hidden="true">
+        <input
+          type="text"
+          name="website_hp"
+          tabIndex={-1}
+          value={formData.website_hp}
+          onChange={(e) => setFormData({ ...formData, website_hp: e.target.value })}
+        />
+        <input
+          type="text"
+          name="business_url"
+          tabIndex={-1}
+          value={formData.business_url}
+          onChange={(e) => setFormData({ ...formData, business_url: e.target.value })}
+        />
+      </div>
+
+      <div>
+        <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">{title}</h3>
+        <p className="text-sm text-slate-600 mt-1">{subtitle}</p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold uppercase text-slate-500">Full Name / Contact *</label>
+          <Input
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            placeholder="Your full name"
+            className="h-11 rounded-xl border-slate-200"
+          />
+          {errors.name && <p className="text-xs font-semibold text-red-600">{errors.name}</p>}
+        </div>
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold uppercase text-slate-500">Email *</label>
+          <Input
+            type="email"
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            placeholder="name@example.com"
+            className="h-11 rounded-xl border-slate-200"
+          />
+          {errors.email && <p className="text-xs font-semibold text-red-600">{errors.email}</p>}
+        </div>
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold uppercase text-slate-500">Phone *</label>
+          <PhoneInput
+            id={`phone-${travelType}`}
+            name="phone"
+            value={formData.phone}
+            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+            error={Boolean(errors.phone)}
+            className="min-h-[44px] rounded-xl border-slate-200"
+          />
+          {errors.phone && <p className="text-xs font-semibold text-red-600">{errors.phone}</p>}
+        </div>
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold uppercase text-slate-500">{destinationLabel} *</label>
+          <Input
+            value={formData.destination}
+            onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
+            placeholder={destinationPlaceholder}
+            className="h-11 rounded-xl border-slate-200"
+          />
+          {errors.destination && <p className="text-xs font-semibold text-red-600">{errors.destination}</p>}
+        </div>
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold uppercase text-slate-500">Target Date *</label>
+          <Input
+            type="date"
+            value={formData.departureDate}
+            onChange={(e) => setFormData({ ...formData, departureDate: e.target.value })}
+            className="h-11 rounded-xl border-slate-200"
+          />
+        </div>
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold uppercase text-slate-500">Party / Unit Count *</label>
+          <Input
+            type="number"
+            min={1}
+            max={500}
+            value={formData.travelers}
+            onChange={(e) => setFormData({ ...formData, travelers: Number(e.target.value) || 1 })}
+            className="h-11 rounded-xl border-slate-200"
+          />
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <label className="text-xs font-bold uppercase text-slate-500">Additional Requirements</label>
+        <Textarea
+          rows={3}
+          value={formData.message}
+          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+          placeholder="Share room count, dietary preferences, vehicle types, or partnership brief..."
+          className="rounded-xl border-slate-200"
+        />
+      </div>
+
+      <Button
+        type="submit"
+        disabled={submitting}
+        className="bg-[#004e7c] hover:bg-[#003b5e] text-white font-bold px-8 h-12 rounded-xl"
+      >
+        {submitting ? (
+          <>
+            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+            Submitting...
+          </>
+        ) : (
+          submitLabel
+        )}
+      </Button>
+    </form>
+  );
+}

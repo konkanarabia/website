@@ -7,15 +7,16 @@ import { getVehicles } from "../actions/vehicles";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Premium Vehicle Rental | Luxury Transport by KonkanArabia',
+  title: 'Premium Vehicle Rental & Fleet Transfers',
   description: 'Rent premium vehicles for your travel needs. From luxury sedans to comfortable group travelers, we provide the best vehicles with professional drivers.',
+  alternates: { canonical: '/vehicles' },
 };
 
 export default async function VehiclesPage() {
   const vehicles = await getVehicles();
   
   return (
-    <main className="bg-slate-50 min-h-screen pt-24 pb-20">
+    <div className="bg-slate-50 min-h-screen pt-24 pb-20">
       <ItemList 
         items={JSON.parse(JSON.stringify(vehicles))}
         category="vehicles"
@@ -24,6 +25,6 @@ export default async function VehiclesPage() {
         icon="Car"
         accentColor="text-amber-600"
       />
-    </main>
+    </div>
   );
 }

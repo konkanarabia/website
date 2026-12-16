@@ -56,7 +56,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
   ];
 
   return (
-    <main className="bg-white min-h-screen pt-24">
+    <div className="bg-white min-h-screen pt-24">
       {/* Schema.org Product & Breadcrumb */}
       <script
         type="application/ld+json"
@@ -82,6 +82,6 @@ export default async function VehiclePage({ params }: { params: Promise<{ id: st
         category="vehicles"
         categoryTitle="Vehicle Rentals"
       />
-    </main>
+    </div>
   );
 }

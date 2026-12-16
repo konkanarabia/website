@@ -485,6 +485,83 @@ export const eventEnquirySchema = z.object({
   _form_loaded_at: z.union([z.number(), z.string()]).optional(),
 });
 
+const safeHttpUrlSchema = z
+  .string()
+  .trim()
+  .optional()
+  .or(z.literal(''))
+  .refine((val) => !val || /^https?:\/\/.+/i.test(val), 'Please enter a valid http(s) URL');
+
+// 8. Careers & Internship Application Schema
+export const jobApplicationSchema = z.object({
+  jobSlug: z.string().trim().min(2).max(120),
+  jobTitle: z.string().trim().min(2).max(140),
+  applicantName: nameSchema,
+  email: emailSchema,
+  phone: phoneSchema,
+  location: z.string().trim().min(2, 'Current city / country is required').max(100),
+  linkedinUrl: safeHttpUrlSchema,
+  portfolioUrl: safeHttpUrlSchema,
+  experienceSummary: z.string().trim().max(1000).optional().or(z.literal('')),
+  coverLetter: z
+    .string({ error: requiredMessage('Please write a brief cover note') })
+    .trim()
+    .min(20, 'Please include at least 20 characters explaining your interest and background')
+    .max(3000, 'Cover note must not exceed 3000 characters'),
+  isInternshipApplication: z.boolean().optional().default(false),
+  website_hp: z.string().optional(),
+  business_url: z.string().optional(),
+  _form_loaded_at: z.union([z.number(), z.string()]).optional(),
+});
+
+// 9. Admin Job Posting Schema
+export const jobPostingInputSchema = z.object({
+  slug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^[a-z0-9-]+$/, 'Slug may only contain lowercase letters, numbers, and hyphens')
+    .min(3)
+    .max(100),
+  title: z.string().trim().min(3).max(120),
+  department: z.string().trim().min(2).max(80),
+  location: z.string().trim().min(2).max(100),
+  employmentType: z.enum(['Full-Time', 'Part-Time', 'Internship', 'Contract']),
+  experienceLevel: z.string().trim().min(2).max(80),
+  description: z.string().trim().min(20).max(8000),
+  requirements: z.array(z.string().trim().min(1).max(300)).default([]),
+  responsibilities: z.array(z.string().trim().min(1).max(300)).default([]),
+  salaryRange: z.string().trim().max(120).optional().or(z.literal('')),
+  isInternship: z.boolean().default(false),
+  status: z.enum(['open', 'paused', 'closed', 'draft']).default('open'),
+  isVerifiedLive: z.boolean().default(false),
+});
+
+// 10. Admin Team Member Schema
+export const teamMemberInputSchema = z.object({
+  slug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^[a-z0-9-]+$/, 'Slug may only contain lowercase letters, numbers, and hyphens')
+    .min(3)
+    .max(100),
+  name: z.string().trim().min(2).max(120),
+  designation: z.string().trim().min(2).max(120),
+  department: z.string().trim().min(2).max(80),
+  category: z.enum(['founder', 'board', 'leadership', 'department-head', 'team']),
+  bio: z.string().trim().min(10).max(4000),
+  qualifications: z.string().trim().max(500).optional().or(z.literal('')),
+  location: z.string().trim().min(2).max(100).default('Navi Mumbai HQ'),
+  photoUrl: z.string().trim().min(1).max(500).default('/logo/KonkanArabia-New-Logo.webp'),
+  email: z.string().trim().email().optional().or(z.literal('')),
+  linkedinUrl: safeHttpUrlSchema,
+  isPlaceholder: z.boolean().default(false),
+  showInPublicDirectory: z.boolean().default(true),
+  sortOrder: z.number().int().min(0).max(9999).default(100),
+  isActive: z.boolean().default(true),
+});
+
 /**
  * Utility to format Zod errors into an error dictionary for UI state
  */

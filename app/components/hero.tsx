@@ -372,6 +372,7 @@ export default function Hero() {
                   fill
                   className={`object-cover ${slide.objectPosition || "object-center"} transition-transform duration-1000 ease-out`}
                   priority={slide.priority}
+                  loading={!slide.priority && sIdx <= 1 ? "eager" : undefined}
                 />
                 {/* Cinematic multi-tier gradients */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/25" />
@@ -391,11 +392,11 @@ export default function Hero() {
                   </motion.div>
 
                   {/* Masked Headline Words — freshcart-landing signature style */}
-                  <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-black mb-4 text-white tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
+                  <h1 className="flex w-full max-w-full flex-wrap justify-center gap-x-[0.25em] text-center text-3xl sm:text-5xl lg:text-6xl font-serif font-black mb-4 text-white tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
                     {words.map((word, wIdx) => (
                       <span
                         key={`${word}-${wIdx}`}
-                        className="mr-[0.25em] inline-block overflow-hidden pb-[0.08em] align-bottom"
+                        className="inline-block overflow-hidden pb-[0.08em] align-bottom"
                       >
                         <motion.span
                           key={`word-${slide.id}-${wIdx}-${isActive}`}

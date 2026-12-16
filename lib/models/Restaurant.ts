@@ -23,6 +23,12 @@ export interface IRestaurant extends Document {
   pricing?: IPricing[];
   availabilityNotes?: string;
   enquiryLink?: string;
+  badge?: string;
+  location?: string;
+  address?: string;
+  phone?: string;
+  mapUrl?: string;
+  mapEmbedUrl?: string;
   
   // Fields for services list
   listIcon?: string;
@@ -54,6 +60,12 @@ const RestaurantSchema = new Schema<IRestaurant>({
   pricing: { type: [PricingSchema], default: [] },
   availabilityNotes: { type: String },
   enquiryLink: { type: String },
+  badge: { type: String },
+  location: { type: String },
+  address: { type: String },
+  phone: { type: String },
+  mapUrl: { type: String },
+  mapEmbedUrl: { type: String },
   
   listIcon: { type: String },
   listColor: { type: String },

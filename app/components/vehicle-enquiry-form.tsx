@@ -170,6 +170,7 @@ export default function VehicleEnquiryForm() {
           <Input
             id="name"
             name="name"
+            autoComplete="name"
             required
             value={formData.name}
             onChange={handleChange}
@@ -187,6 +188,7 @@ export default function VehicleEnquiryForm() {
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             value={formData.email}
             onChange={handleChange}
@@ -211,11 +213,11 @@ export default function VehicleEnquiryForm() {
           {errors.phone && <p className="text-xs text-red-500 font-medium mt-1">{errors.phone}</p>}
         </div>
         <div className="space-y-2">
-          <Label>
+          <Label htmlFor="vehicleType">
             <TranslatedText text="Vehicle Type" />
           </Label>
           <Select value={formData.vehicleType} onValueChange={handleSelectChange("vehicleType")}>
-            <SelectTrigger>
+            <SelectTrigger id="vehicleType">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -233,11 +235,11 @@ export default function VehicleEnquiryForm() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {formData.vehicleType === "car" ? (
           <div className="space-y-2">
-            <Label>
+            <Label htmlFor="carCategory">
               <TranslatedText text="Car Category" />
             </Label>
             <Select value={formData.carCategory} onValueChange={handleSelectChange("carCategory")}>
-              <SelectTrigger>
+              <SelectTrigger id="carCategory">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -258,11 +260,11 @@ export default function VehicleEnquiryForm() {
           </div>
         ) : (
           <div className="space-y-2">
-            <Label>
+            <Label htmlFor="bikeCategory">
               <TranslatedText text="Bike Category" />
             </Label>
             <Select value={formData.bikeCategory} onValueChange={handleSelectChange("bikeCategory")}>
-              <SelectTrigger>
+              <SelectTrigger id="bikeCategory">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -280,11 +282,11 @@ export default function VehicleEnquiryForm() {
           </div>
         )}
         <div className="space-y-2">
-          <Label>
+          <Label htmlFor="passengers">
             <TranslatedText text="Passengers / Riders" />
           </Label>
           <Select value={formData.passengers} onValueChange={handleSelectChange("passengers")}>
-            <SelectTrigger>
+            <SelectTrigger id="passengers">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

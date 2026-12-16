@@ -1,4 +1,12 @@
-import EnquiryForm from '../components/enquiry-form'
+import type { Metadata } from 'next';
+import EnquiryForm from '../components/enquiry-form';
+
+export const metadata: Metadata = {
+  title: 'Plan Your Trip & Holiday Enquiry',
+  description:
+    'Request a custom travel itinerary, Goa PedneCar cab booking, resort reservation, or visa consultation with KonkanArabia Hospitality Group.',
+  alternates: { canonical: '/enquiry' },
+};
 
 export default function EnquiryPage() {
   return (

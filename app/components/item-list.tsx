@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Car, Plane, HeartHandshake, Hotel, Utensils, MapPin } from "lucide-react";
+import { ArrowRight, Car, Plane, HeartHandshake, Hotel, Utensils, MapPin, ExternalLink } from "lucide-react";
 import TranslatedText from "@/components/TranslatedText";
 import { isPlaceholderImage, imageOrFallback } from "@/lib/images";
 
@@ -45,7 +45,9 @@ export default function ItemList({ items, category, title, description, icon: Ic
       {items.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {items.map((item: any) => {
-            const showCoverPhoto = category === 'hospitality' && !isPlaceholderImage(item.image);
+            const showCoverPhoto =
+              (category === 'hospitality' || category === 'restaurants') &&
+              !isPlaceholderImage(item.image);
             return (
               <Card key={item.id} className="group border-none shadow-sm hover:shadow-xl transition-all duration-500 rounded-3xl overflow-hidden bg-white flex flex-col">
                 {showCoverPhoto && (
@@ -92,12 +94,25 @@ export default function ItemList({ items, category, title, description, icon: Ic
                   <p className="text-slate-500 mb-8 leading-relaxed font-medium flex-1">
                     <TranslatedText text={item.description} />
                   </p>
-                  <Link href={item.isCustomLink ? (item.customLinkUrl || "#") : `/${category}/${item.id}`}>
-                    <Button variant="ghost" className={`p-0 h-auto hover:bg-transparent ${accentColor.split(' ')[0]} font-bold flex items-center gap-2 group/btn`}>
-                      <TranslatedText text="Discover More" />
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
-                    </Button>
-                  </Link>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <Link href={item.isCustomLink ? (item.customLinkUrl || "#") : `/${category}/${item.id}`}>
+                      <Button variant="ghost" className={`p-0 h-auto hover:bg-transparent ${accentColor.split(' ')[0]} font-bold flex items-center gap-2 group/btn`}>
+                        <TranslatedText text="Discover More" />
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                      </Button>
+                    </Link>
+                    {item.mapUrl && (
+                      <a
+                        href={item.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#004e7c] hover:text-[#D9411A] bg-slate-100 hover:bg-slate-200/70 px-3 py-1.5 rounded-xl transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>{category === 'restaurants' ? 'View on Google' : 'Google Maps'}</span>
+                      </a>
+                    )}
+                  </div>
                 </CardContent>
               </Card>
             );

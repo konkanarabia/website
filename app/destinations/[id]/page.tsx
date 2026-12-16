@@ -16,6 +16,7 @@ import type { Metadata } from 'next';
 import { getDestinationSchema } from "@/lib/structured-data";
 import { jsonLd } from '@/lib/json-ld';
 import { sanitizeRichHtml } from '@/lib/sanitize';
+import SaveItemButton from '@/components/site/SaveItemButton';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const id = parseItemId((await params).id);
@@ -243,9 +244,20 @@ export default async function DestinationPage({ params }: { params: Promise<{ id
                 </div>
 
                 <div className="space-y-4">
-                  <Link href="/contact" passHref>
+                  <Link
+                    href={`/enquiry?service=holiday-package&destination=${encodeURIComponent(String(destination.name || ''))}`}
+                    passHref
+                  >
                     <Button className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 py-6 rounded-2xl font-bold shadow-lg shadow-amber-500/20">Enquire Now</Button>
                   </Link>
+                  <SaveItemButton
+                    itemType="destination"
+                    itemKey={`dest-${destination.id}`}
+                    title={String(destination.name || 'Destination Package')}
+                    subtitle={destination.duration ? String(destination.duration) : undefined}
+                    image={optImage}
+                    href={`/destinations/${destination.id}`}
+                  />
                   <Link href="/destinations" passHref>
                     <Button variant="outline" className="w-full border-slate-200 text-slate-600 py-6 rounded-2xl font-bold">Explore More</Button>
                   </Link>

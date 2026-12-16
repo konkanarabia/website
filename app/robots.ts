@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/admin/', '/thank-you'],
+      disallow: ['/api/', '/admin/', '/portal/', '/employee/', '/partner/', '/thank-you'],
     },
     sitemap: 'https://konkanarabiahospitalitygroup.com/sitemap.xml',
     host: 'https://konkanarabiahospitalitygroup.com',

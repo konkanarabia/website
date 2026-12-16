@@ -26,8 +26,8 @@ export async function deleteVisa(id: number) {
 export async function getVisas() {
   // No database at build time (CI, local builds): prerender an empty list.
   if (!isMongoConfigured()) return [];
-  await dbConnect();
   try {
+    await dbConnect();
     const visas = await Visa.find().sort({ id: 1 }).lean();
     return JSON.parse(JSON.stringify(visas));
   } catch (error) {
@@ -36,9 +36,10 @@ export async function getVisas() {
 }
 
 export async function getPaginatedVisas(rawPage: number = 1, rawLimit: number = 9) {
+  if (!isMongoConfigured()) return { data: [], totalPages: 0, currentPage: 1, totalCount: 0 };
   const { page, limit } = clampPagination(rawPage, rawLimit);
-  await dbConnect();
   try {
+    await dbConnect();
     const skip = (page - 1) * limit;
     const visas = await Visa.find().sort({ id: 1 }).skip(skip).limit(limit).lean();
     const total = await Visa.countDocuments();
