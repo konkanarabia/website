@@ -6,6 +6,37 @@
  * Items requiring company confirmation or legal counsel review are explicitly flagged.
  */
 
+export const FINANCE_GOVERNANCE = {
+  auditors: {
+    firmName: 'CA Jayanti R. Kulkarni & Company',
+    location: 'Kudal, Sindhudurg, Maharashtra, India',
+    roles: 'Statutory & Financial Auditors, Corporate Affairs & Company Secretary',
+    summary:
+      'CA Jayanti R. Kulkarni & Company (Kudal, Sindhudurg, Maharashtra, India) — Statutory & Financial Auditors, Corporate Affairs, Company Secretary compliance, GST governance, and ROC filings.',
+  },
+  bankers: {
+    name: 'State Bank of India',
+    regions: 'Maharashtra & Goa',
+    summary:
+      'Our Bankers: State Bank of India (Maharashtra & Goa) — Official corporate banking partner supporting NEFT/RTGS settlements, B2B travel accounts, and domestic/international remittances.',
+  },
+} as const;
+
+export const KONKAN_SWAD_RESTAURANT = {
+  id: 1,
+  name: 'Konkan Swad — The Taste Of Konkan',
+  description: 'Authentic Malvani & Goan Sea Food Speciality Restaurant',
+  image: '/hero/hero-coastal-dining.webp',
+  mapUrl: 'https://share.google/GuWIMvtAp2beGkQ2M',
+  badge: 'Signature Dining',
+  features: [
+    'Authentic Malvani & Goan Seafood',
+    'Surmai, Pomfret & Prawns Thalis',
+    'Fresh Solkadhi & Traditional Spices',
+    'Family & Group Coastal Dining',
+  ],
+} as const;
+
 export const SITE_BASE_URL = 'https://konkanarabiahospitalitygroup.com';
 
 export const COMPANY_INFO = {

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, CreditCard, Landmark, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PartnerLogoImage } from '@/components/shared/PartnerLogoImage';
+import { FINANCE_GOVERNANCE } from '@/lib/corporate-data';
 import { PAYMENT_OPTIONS } from '@/lib/payment-methods';
 
 /**
@@ -26,7 +27,9 @@ export default function FinanceSection({ compact = false }: { compact?: boolean 
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Encrypted Razorpay links supporting Mastercard, Visa, Diners Club, American Express,
-                Credit Card EMI options, and statutory GST invoicing.
+                Credit Card EMI options, and GST billing. Our Bankers:{' '}
+                <strong className="text-slate-800">{FINANCE_GOVERNANCE.bankers.name}</strong> (
+                {FINANCE_GOVERNANCE.bankers.regions}).
               </p>
             </div>
 
@@ -150,28 +153,40 @@ export default function FinanceSection({ compact = false }: { compact?: boolean 
                 </div>
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#0066a1]">
-                    Governance &amp; Advisory
+                    Governance, Audit &amp; Banking
                   </p>
                   <h3 className="text-2xl font-serif font-bold text-slate-900">
-                    Bank &amp; Finance Advisors
+                    Auditors, Corporate Affairs &amp; Bankers
                   </h3>
                 </div>
               </div>
 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Corporate settlements, statutory tax compliance (CIN: U55101PN2023PTC225460 ·
-                GSTIN: 27AAKCK6182G1Z7 · PAN: AAKCK6182G), and financial advisory &amp; statutory
-                audit led by <strong>CA Jayanti Kulkarni &amp; Company, Kudal, Maharashtra</strong>.
+                Statutory tax compliance (CIN: U55101PN2023PTC225460 · GSTIN: 27AAKCK6182G1Z7 ·
+                PAN: AAKCK6182G), audited financial governance, and official banking across{' '}
+                {FINANCE_GOVERNANCE.bankers.regions}.
               </p>
 
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-1 text-sm">
-                <div className="flex items-center gap-2 font-bold text-[#004e7c]">
-                  <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-                  <span>CA Jayanti Kulkarni &amp; Company</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-[#004e7c]">
+                    <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+                    <span>{FINANCE_GOVERNANCE.auditors.firmName}</span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {FINANCE_GOVERNANCE.auditors.roles} · {FINANCE_GOVERNANCE.auditors.location}
+                  </p>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Appointed Financial Advisors &amp; Statutory Auditors · Kudal, Maharashtra, India
-                </p>
+
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-1">
+                  <div className="flex items-center gap-2 font-bold text-[#004e7c]">
+                    <Landmark className="h-4 w-4 text-amber-600 shrink-0" />
+                    <span>Our Bankers — {FINANCE_GOVERNANCE.bankers.name}</span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Official Corporate Banking ({FINANCE_GOVERNANCE.bankers.regions})
+                  </p>
+                </div>
               </div>
             </div>
 

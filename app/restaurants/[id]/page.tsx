@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import dbConnect from "@/lib/mongodb";
+import dbConnect, { isMongoConfigured } from "@/lib/mongodb";
 import Restaurant from "@/lib/models/Restaurant";
 import { notFound } from "next/navigation";
 import { parseItemId } from "@/lib/route-id";
@@ -7,12 +7,45 @@ import DetailClient from "@/app/components/detail-client";
 import { getItemDetailSchema, getBreadcrumbSchema } from "@/lib/structured-data";
 import { jsonLd } from '@/lib/json-ld';
 import { withSanitizedDetails } from '@/lib/sanitize';
+import { KONKAN_SWAD_RESTAURANT } from '@/lib/corporate-data';
+
+function normalizeRestaurant(raw: any) {
+  if (!raw) return null;
+  const isKonkanSwad =
+    Number(raw.id) === 1 || String(raw.name || '').toLowerCase().includes('konkan swad');
+  const rawImg = String(raw.image || '');
+  return {
+    ...raw,
+    name: isKonkanSwad ? KONKAN_SWAD_RESTAURANT.name : raw.name,
+    image:
+      isKonkanSwad && (!rawImg || rawImg.includes('siddhivinayak-resort'))
+        ? KONKAN_SWAD_RESTAURANT.image
+        : rawImg,
+    mapUrl: raw.mapUrl || (isKonkanSwad ? KONKAN_SWAD_RESTAURANT.mapUrl : undefined),
+    features:
+      Array.isArray(raw.features) && raw.features.length > 0
+        ? raw.features
+        : isKonkanSwad
+          ? [...KONKAN_SWAD_RESTAURANT.features]
+          : [],
+  };
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const id = parseItemId((await params).id);
   if (id === null) notFound();
-  await dbConnect();
-  const res = await Restaurant.findOne({ id }).lean();
+  let dbRes: any = null;
+  if (isMongoConfigured()) {
+    try {
+      await dbConnect();
+      dbRes = await Restaurant.findOne({ id }).lean();
+    } catch {
+      dbRes = null;
+    }
+  }
+  const res = normalizeRestaurant(
+    dbRes || (id === 1 ? { ...KONKAN_SWAD_RESTAURANT, details: `<p>${KONKAN_SWAD_RESTAURANT.description}</p>` } : null),
+  );
   if (!res) return { title: 'Restaurant Not Found' };
 
   const title = `${res.name} | Authentic Malvani & Coastal Dining | KonkanArabia`;
@@ -44,9 +77,21 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function RestaurantDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const id = parseItemId((await params).id);
   if (id === null) notFound();
-  await dbConnect();
-  const res = await Restaurant.findOne({ id }).lean();
-  const allRes = await Restaurant.find().select('id name').lean();
+  let dbRes: any = null;
+  let allRes: any[] = [];
+  if (isMongoConfigured()) {
+    try {
+      await dbConnect();
+      dbRes = await Restaurant.findOne({ id }).lean();
+      allRes = await Restaurant.find().select('id name').lean();
+    } catch {
+      dbRes = null;
+      allRes = [];
+    }
+  }
+  const res = normalizeRestaurant(
+    dbRes || (id === 1 ? { ...KONKAN_SWAD_RESTAURANT, details: `<p>${KONKAN_SWAD_RESTAURANT.description}</p>` } : null),
+  );
   if (!res) notFound();
 
   const breadcrumbs = [
@@ -66,6 +111,10 @@ export default async function RestaurantDetailPage({ params }: { params: Promise
             name: res.name,
             description: res.description,
             image: res.image,
+            images: res.images,
+            address: res.address,
+            phone: res.phone,
+            mapUrl: res.mapUrl,
             category: 'restaurants',
           })),
         }}

@@ -12,13 +12,13 @@ import {
 import PageBanner from '@/components/site/PageBanner';
 import { PartnerLogoImage } from '@/components/shared/PartnerLogoImage';
 import { Button } from '@/components/ui/button';
-import { STATUTORY_REGISTRATIONS } from '@/lib/corporate-data';
+import { FINANCE_GOVERNANCE, STATUTORY_REGISTRATIONS } from '@/lib/corporate-data';
 import { PAYMENT_OPTIONS } from '@/lib/payment-methods';
 
 export const metadata: Metadata = {
-  title: 'Finance, Payment Options & Bank & Finance Advisors',
+  title: 'Finance, Payment Options, Auditors & Bankers',
   description:
-    'Accepted payment methods, Razorpay card links, credit card EMI availability, GST billing details, and Bank & Finance Advisor directory for KonkanArabia Hospitality Group.',
+    'Accepted payment methods, Razorpay card links, credit card EMI options, State Bank of India corporate banking (Maharashtra & Goa), and statutory auditors CA Jayanti R. Kulkarni & Company.',
   alternates: { canonical: '/finance' },
 };
 
@@ -30,14 +30,14 @@ const FINANCE_STATUTORY = STATUTORY_REGISTRATIONS.filter((item) =>
 
 const FINANCE_DESKS = [
   {
-    role: 'Chartered Accountants & Statutory Audit',
-    scope: 'CA Jayanti Kulkarni & Company — Statutory financial advisory, GST compliance, and ROC corporate audit.',
-    status: 'Kudal, Maharashtra, India · Appointed Financial Advisors',
+    role: FINANCE_GOVERNANCE.auditors.roles,
+    scope: FINANCE_GOVERNANCE.auditors.summary,
+    status: FINANCE_GOVERNANCE.auditors.location,
   },
   {
-    role: 'Corporate Banking & NEFT/RTGS Settlements',
-    scope: 'Escrow readiness, merchant settlements, B2B NEFT/RTGS, and international inward remittances.',
-    status: 'Verified beneficiary details issued directly on official proforma invoices.',
+    role: `Our Bankers — ${FINANCE_GOVERNANCE.bankers.name}`,
+    scope: FINANCE_GOVERNANCE.bankers.summary,
+    status: `${FINANCE_GOVERNANCE.bankers.regions} · Verified beneficiary details issued directly on official proforma invoices.`,
   },
   {
     role: 'Franchise & Expansion Finance Desk',
@@ -138,10 +138,10 @@ export default function FinancePage() {
         <section id="advisors" className="space-y-6 scroll-mt-24">
           <div className="space-y-1">
             <span className="text-xs font-bold uppercase tracking-widest text-[#0066a1]">
-              Governance &amp; Advisory
+              Governance, Audit &amp; Banking
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-              Statutory Billing &amp; Finance Advisors
+              Statutory Auditors, Corporate Affairs &amp; Bankers
             </h2>
           </div>
 

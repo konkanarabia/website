@@ -16,10 +16,10 @@ const PUBLIC_LEADERSHIP_ROLES: Record<
   Pick<PublicTeamProfile, 'designation' | 'department'>
 > = {
   'sudesh-pednekar': {
-    designation: 'Founder & MD',
+    designation: 'Founder & Managing Director',
     department: 'Founder & Executive Leadership',
   },
-  'meerabai-mahadev-ankolekar': {
+  'meera-pednekar': {
     designation: 'CEO & COO',
     department: 'Executive Leadership',
   },
@@ -27,11 +27,19 @@ const PUBLIC_LEADERSHIP_ROLES: Record<
     designation: 'Director',
     department: 'Board of Directors',
   },
+  'raghob-m-ankolekar': {
+    designation: 'Non-Executive Director — Strategic & Management Partner',
+    department: 'Board of Directors',
+  },
   'manthan-ankolekar': {
     designation: 'Technical & Creative Director',
     department: 'Technology & Creative Direction',
   },
 };
+
+const STATIC_PROFILE_BY_SLUG = new Map(
+  VERIFIED_AND_PLACEHOLDER_TEAM.map((m) => [m.slug, m]),
+);
 
 /**
  * Public action: loads active TeamMember profiles from MongoDB,
@@ -59,18 +67,23 @@ export async function getPublicTeamMembers(): Promise<{
     const mapped: PublicTeamProfile[] = docs.map((d: any) => {
       const slug = String(d.slug);
       const publicRole = PUBLIC_LEADERSHIP_ROLES[slug];
+      const staticMatch = STATIC_PROFILE_BY_SLUG.get(slug);
       return {
         slug,
         name: String(d.name),
         designation: publicRole?.designation ?? String(d.designation),
         department: publicRole?.department ?? String(d.department),
         category: d.category || 'team',
-        bio: String(d.bio || ''),
-        qualifications: d.qualifications ? String(d.qualifications) : undefined,
-        location: String(d.location || 'Navi Mumbai HQ'),
-        photoUrl: String(d.photoUrl || '/logo/KonkanArabia-New-Logo.webp'),
-        email: d.email ? String(d.email) : undefined,
-        linkedinUrl: d.linkedinUrl ? String(d.linkedinUrl) : undefined,
+        bio: String(d.bio || staticMatch?.bio || ''),
+        extendedBio: staticMatch?.extendedBio,
+        motto: staticMatch?.motto,
+        qualifications: d.qualifications
+          ? String(d.qualifications)
+          : staticMatch?.qualifications,
+        location: String(d.location || staticMatch?.location || 'Navi Mumbai HQ'),
+        photoUrl: String(d.photoUrl || staticMatch?.photoUrl || '/logo/KonkanArabia-New-Logo.webp'),
+        email: d.email ? String(d.email) : staticMatch?.email,
+        linkedinUrl: d.linkedinUrl ? String(d.linkedinUrl) : staticMatch?.linkedinUrl,
         isPlaceholder: Boolean(d.isPlaceholder),
         showInPublicDirectory: Boolean(d.showInPublicDirectory),
         sortOrder: Number(d.sortOrder ?? 100),
@@ -86,9 +99,10 @@ export async function getPublicTeamMembers(): Promise<{
 export async function getTeamMemberBySlug(slug: string): Promise<PublicTeamProfile | null> {
   const cleanSlug = String(slug || '').trim().toLowerCase();
   if (!cleanSlug) return null;
+  const resolvedSlug = cleanSlug === 'meerabai-mahadev-ankolekar' ? 'meera-pednekar' : cleanSlug;
 
   const { members } = await getPublicTeamMembers();
-  return members.find((m) => m.slug === cleanSlug) || null;
+  return members.find((m) => m.slug === resolvedSlug) || null;
 }
 
 // ---------- ADMIN ACTIONS ----------

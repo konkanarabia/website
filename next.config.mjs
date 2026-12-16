@@ -135,6 +135,7 @@ const nextConfig = {
       { source: '/franchise-terms', destination: '/terms-and-conditions', permanent: true },
       { source: '/disclaimer', destination: '/terms-and-conditions', permanent: true },
       { source: '/cancellation-policy', destination: '/refund-policy', permanent: true },
+      { source: '/team/meerabai-mahadev-ankolekar', destination: '/team/meera-pednekar', permanent: true },
     ];
   },
 };

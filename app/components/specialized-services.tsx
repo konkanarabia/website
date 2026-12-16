@@ -3,6 +3,7 @@ import { unstable_noStore as noStore } from "next/cache";
 import Hospitality from "@/lib/models/Hospitality";
 import Restaurant from "@/lib/models/Restaurant";
 import Event from "@/lib/models/Event";
+import { KONKAN_SWAD_RESTAURANT } from "@/lib/corporate-data";
 import SpecializedServicesClient from "./specialized-services-client";
 
 export default async function SpecializedServices() {
@@ -36,23 +37,31 @@ export default async function SpecializedServices() {
       link: `/hospitality/${stay.id || stay._id}`,
     });
   }
-  if (food) {
-    const rawFoodImage = food.image ? String(food.image) : '';
-    const foodImage =
-      !rawFoodImage || rawFoodImage.includes('siddhivinayak-resort')
-        ? '/hero/hero-coastal-dining.webp'
-        : rawFoodImage;
-    services.push({
-      id: String(food.id || food._id),
-      name: String(food.name || ''),
-      type: 'restaurants',
-      title: 'Food, Theme Restaurants & Bar',
-      description: String(food.description || ''),
-      image: foodImage,
-      features: Array.isArray(food.features) ? food.features.map(String) : [],
-      link: `/restaurants/${food.id || food._id}`,
-    });
-  }
+  const rawFoodImage = food?.image ? String(food.image) : '';
+  const foodImage =
+    !rawFoodImage || rawFoodImage.includes('siddhivinayak-resort')
+      ? KONKAN_SWAD_RESTAURANT.image
+      : rawFoodImage;
+  const foodName = food?.name
+    ? String(food.name).replace('The Test Of Konkan', 'The Taste Of Konkan')
+    : KONKAN_SWAD_RESTAURANT.name;
+  services.push({
+    id: food ? String(food.id || food._id) : String(KONKAN_SWAD_RESTAURANT.id),
+    name: foodName,
+    type: 'restaurants',
+    title: 'Food, Theme Restaurants & Bar',
+    description: food?.description
+      ? String(food.description)
+      : KONKAN_SWAD_RESTAURANT.description,
+    image: foodImage,
+    features:
+      food && Array.isArray(food.features) && food.features.length > 0
+        ? food.features.map(String)
+        : [...KONKAN_SWAD_RESTAURANT.features],
+    link: food ? `/restaurants/${food.id || food._id}` : '/restaurants',
+    externalUrl: food?.mapUrl ? String(food.mapUrl) : KONKAN_SWAD_RESTAURANT.mapUrl,
+    externalLabel: 'View on Google',
+  });
 
   services.push({
     id: eventDoc ? String(eventDoc.id || eventDoc._id) : 'event-management-bar',

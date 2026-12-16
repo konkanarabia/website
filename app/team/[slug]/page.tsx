@@ -79,9 +79,23 @@ export default async function TeamMemberProfilePage({
               </p>
             </div>
 
-            <p className="text-slate-600 leading-relaxed text-base">
-              {member.bio}
-            </p>
+            {member.extendedBio && member.extendedBio.length > 0 ? (
+              <div className="space-y-4">
+                {member.extendedBio.map((paragraph, idx) => (
+                  <p key={idx} className="text-slate-600 leading-relaxed text-base">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            ) : (
+              <p className="text-slate-600 leading-relaxed text-base">{member.bio}</p>
+            )}
+
+            {member.motto && (
+              <blockquote className="rounded-2xl bg-gradient-to-r from-[#004e7c]/5 to-amber-50 border-l-4 border-amber-500 px-5 py-4 font-serif italic text-slate-800 text-sm sm:text-base">
+                {member.motto}
+              </blockquote>
+            )}
 
             {member.qualifications && (
               <div className="rounded-2xl bg-slate-50 border border-slate-200/70 p-4 flex items-start gap-3">

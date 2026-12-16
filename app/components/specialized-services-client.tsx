@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles, Utensils, Hotel } from "lucide-react";
+import { ArrowRight, ExternalLink, Sparkles, Utensils, Hotel } from "lucide-react";
 import TranslatedText from "@/components/TranslatedText";
 import { imageOrFallback } from '@/lib/images';
 import { fadeUp, inView, spring, stagger } from "@/lib/motion";
@@ -19,6 +19,8 @@ interface ServiceItem {
   image?: string;
   features?: string[];
   link: string;
+  externalUrl?: string;
+  externalLabel?: string;
 }
 
 export default function SpecializedServicesClient({
@@ -131,7 +133,7 @@ export default function SpecializedServicesClient({
                   </CardContent>
                 </div>
 
-                <div className="p-8 pt-0 mt-auto">
+                <div className="p-8 pt-0 mt-auto space-y-3">
                   <Link href={service.link} className="inline-block w-full">
                     <motion.div
                       whileHover={{ scale: 1.02 }}
@@ -144,6 +146,17 @@ export default function SpecializedServicesClient({
                       </Button>
                     </motion.div>
                   </Link>
+                  {service.externalUrl && (
+                    <a
+                      href={service.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-xs font-bold text-[#004e7c] hover:bg-slate-50 hover:text-[#D9411A] transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>{service.externalLabel || 'Open External Link'}</span>
+                    </a>
+                  )}
                 </div>
               </Card>
             </motion.div>

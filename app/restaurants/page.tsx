@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import ItemList from "../components/item-list";
 import { getRestaurants } from "../actions/restaurants";
+import { KONKAN_SWAD_RESTAURANT } from "@/lib/corporate-data";
 
 // Rendered at build time and re-rendered at most every 5 minutes. Without
-// MONGO_URI (CI, local builds) the getter returns [] and the page builds empty.
+// MONGO_URI (CI, local builds) the getter returns [] and the page falls back cleanly.
 export const revalidate = 300;
 
 export const metadata: Metadata = {
@@ -13,7 +14,24 @@ export const metadata: Metadata = {
 };
 
 export default async function RestaurantsPage() {
-  const restaurants = await getRestaurants();
+  const rawRestaurants = await getRestaurants();
+  const list = rawRestaurants.length > 0 ? rawRestaurants : [KONKAN_SWAD_RESTAURANT];
+  const restaurants = list.map((item: any) => {
+    const isKonkanSwad =
+      Number(item.id) === 1 || String(item.name || '').toLowerCase().includes('konkan swad');
+    const rawImg = String(item.image || '');
+    return {
+      ...item,
+      name: isKonkanSwad
+        ? KONKAN_SWAD_RESTAURANT.name
+        : item.name,
+      image:
+        isKonkanSwad && (!rawImg || rawImg.includes('siddhivinayak-resort'))
+          ? KONKAN_SWAD_RESTAURANT.image
+          : rawImg,
+      mapUrl: item.mapUrl || (isKonkanSwad ? KONKAN_SWAD_RESTAURANT.mapUrl : undefined),
+    };
+  });
   
   return (
     <div className="bg-slate-50 min-h-screen pt-24 pb-20">
