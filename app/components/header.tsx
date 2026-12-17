@@ -163,32 +163,32 @@ export default function Header() {
           <div className="flex items-center gap-2 2xl:gap-2.5 min-w-0 font-medium text-white/90 shrink-0">
             <a
               href="tel:+919370528517"
-              className="inline-flex items-center gap-1 hover:text-amber-300 transition-colors shrink-0"
+              className="inline-flex items-center gap-1 hover:text-sky-200 transition-colors shrink-0"
             >
-              <Phone className="h-3 w-3 text-amber-400 shrink-0" />
+              <Phone className="h-3 w-3 text-sky-300 shrink-0" />
               <span>+91 93705 28517</span>
             </a>
             <span className="h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
             <a
               href="tel:+918625807465"
-              className="hover:text-amber-300 transition-colors shrink-0"
+              className="hover:text-sky-200 transition-colors shrink-0"
             >
               PedneCar: +91 86258 07465
             </a>
             <span className="hidden 2xl:inline-block h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
             <a
               href="tel:+971555995260"
-              className="hidden 2xl:inline hover:text-amber-300 transition-colors shrink-0"
+              className="hidden 2xl:inline hover:text-sky-200 transition-colors shrink-0"
             >
               +971 55 599 5260
             </a>
             <span className="h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
             <a
               href="mailto:bookings@konkanarabiahospitalitygroup.com"
-              className="inline-flex items-center gap-1 hover:text-amber-300 transition-colors shrink-0"
+              className="inline-flex items-center gap-1 hover:text-sky-200 transition-colors shrink-0"
               title="bookings@konkanarabiahospitalitygroup.com"
             >
-              <Mail className="h-3 w-3 text-amber-400 shrink-0" />
+              <Mail className="h-3 w-3 text-sky-300 shrink-0" />
               <span>bookings@konkanarabiahospitalitygroup.com</span>
             </a>
           </div>
@@ -212,7 +212,7 @@ export default function Header() {
               <span className="h-3 w-px bg-white/15" aria-hidden="true" />
               <Link
                 href="/franchise"
-                className="text-amber-300 hover:text-amber-200 font-semibold transition-colors"
+                className="text-sky-200 hover:text-white font-semibold transition-colors"
               >
                 Franchise
               </Link>
@@ -233,7 +233,7 @@ export default function Header() {
                 href="https://www.facebook.com/konkanarabiahospitalitygroup"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-amber-300 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
+                className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-white/80 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
                 aria-label="Facebook"
                 title="Follow us on Facebook"
               >
@@ -243,7 +243,7 @@ export default function Header() {
                 href="https://www.instagram.com/konkanarabiaholidays"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-amber-300 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
+                className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-white/80 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
                 aria-label="Instagram"
                 title="Follow us on Instagram"
               >
@@ -253,7 +253,7 @@ export default function Header() {
                 href="https://www.youtube.com/@KonkanArabiaholiday"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-amber-300 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
+                className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-white/80 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
                 aria-label="YouTube"
                 title="Subscribe on YouTube"
               >
@@ -300,22 +300,22 @@ export default function Header() {
             <div className="flex flex-col justify-center flex-shrink-0">
               <div className="flex flex-col items-center sm:items-start">
                 <div className="flex items-center w-full min-w-0">
-                  <div className="h-[1px] hidden xs:block xs:flex-none xs:w-2.5 sm:w-5 bg-[#00558a]/30" />
-                  <span className="px-1 text-[7.5px] xs:text-[8.5px] sm:text-[9.5px] text-[#00558a] font-serif italic font-bold tracking-wider whitespace-nowrap leading-none uppercase">
+                  <div className="h-[1px] hidden xs:block xs:flex-none xs:w-2.5 sm:w-5 bg-[#0F274A]/30" />
+                  <span className="px-1 text-[7.5px] xs:text-[8.5px] sm:text-[9.5px] text-[#0F274A] font-serif italic font-bold tracking-wider whitespace-nowrap leading-none uppercase">
                     {t("slogan1")}
                   </span>
-                  <div className="h-[1px] hidden xs:block xs:flex-none xs:w-2.5 sm:w-5 bg-[#00558a]/30" />
+                  <div className="h-[1px] hidden xs:block xs:flex-none xs:w-2.5 sm:w-5 bg-[#0F274A]/30" />
                 </div>
                 <div className="flex items-center gap-0.5 leading-none mt-1 sm:mt-0.5">
                   <BrandName className="text-[17px] xs:text-xl sm:text-[22px] xl:text-[26px] font-serif font-black tracking-tight" />
-                  <span className="text-[8px] sm:text-[9px] font-sans font-semibold text-brand-arabia self-start mt-0.5">®</span>
+                  <span className="text-[8px] sm:text-[9px] font-sans font-semibold text-[#856122] self-start mt-0.5">®</span>
                 </div>
               </div>
               <div className="flex flex-col mt-0.5 min-w-0">
-                <div className="h-[1.5px] w-full bg-gradient-to-r from-brand-konkan/60 via-brand-arabia/60 to-[#00558a]/60 rounded-full overflow-hidden" />
+                <div className="h-[1.5px] w-full bg-gradient-to-r from-brand-konkan/60 via-brand-arabia/60 to-[#0F274A]/60 rounded-full overflow-hidden" />
                 <span
                   suppressHydrationWarning
-                  className="text-[7px] sm:text-[8px] md:text-[9px] font-sans font-bold text-[#004e7c] tracking-[0.03em] sm:tracking-[0.05em] uppercase mt-0.5 leading-none whitespace-nowrap"
+                  className="text-[7px] sm:text-[8px] md:text-[9px] font-sans font-bold text-[#0F274A] tracking-[0.03em] sm:tracking-[0.05em] uppercase mt-0.5 leading-none whitespace-nowrap"
                 >
                   &#123; {t("slogan2")} &#125;
                 </span>
@@ -359,7 +359,7 @@ export default function Header() {
                             stiffness: 420,
                             damping: 34,
                           }}
-                          className="absolute inset-0 -z-10 rounded-lg bg-amber-500/10"
+                          className="absolute inset-0 -z-10 rounded-lg bg-[#004e7c]/8"
                         />
                       )}
 
@@ -372,8 +372,8 @@ export default function Header() {
                             onClick={() => setOpenDropdown(null)}
                             className={`flex items-center text-[11px] xl:text-[12.5px] 2xl:text-[13.5px] font-medium px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                               isActive
-                                ? "text-[#D9411A] bg-amber-50/90 font-bold border border-amber-300/70"
-                                : "text-[#004e7c] hover:text-[#D9411A]"
+                                ? "text-[#0F274A] bg-slate-100/95 font-bold border border-[#004e7c]/25"
+                                : "text-[#004e7c] hover:text-[#0F274A]"
                             }`}
                           >
                             <span>{group.name}</span>
@@ -430,7 +430,7 @@ export default function Header() {
                                             key={subItem.href + subItem.name}
                                             href={subItem.href}
                                             role="menuitem"
-                                            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-[#D9411A] transition-colors"
+                                            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-[#004e7c] hover:text-white transition-colors"
                                             onClick={() => setOpenDropdown(null)}
                                           >
                                             {subItem.name}
@@ -462,8 +462,8 @@ export default function Header() {
                           href={group.href}
                           className={`text-[11px] xl:text-[12.5px] 2xl:text-[13.5px] font-medium px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-lg transition-colors block whitespace-nowrap ${
                             isActive
-                              ? "text-[#D9411A] bg-amber-50/90 font-bold border border-amber-300/70"
-                              : "text-[#004e7c] hover:text-[#D9411A]"
+                              ? "text-[#0F274A] bg-slate-100/95 font-bold border border-[#004e7c]/25"
+                              : "text-[#004e7c] hover:text-[#0F274A]"
                           }`}
                         >
                           {group.name}
@@ -477,7 +477,7 @@ export default function Header() {
 
             <Link href="/enquiry" className="hidden sm:block flex-shrink-0 ml-1">
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} transition={spring}>
-                <Button className="bg-gradient-to-r from-[#D9411A] to-[#BF840E] hover:from-[#b93514] hover:to-[#9c6a0b] text-white font-bold px-3 xl:px-4 py-2 rounded-xl shadow-md transition-all text-xs 2xl:text-sm whitespace-nowrap cursor-pointer">
+                <Button className="bg-gradient-to-r from-[#0F274A] to-[#00558a] hover:from-[#091b36] hover:to-[#003b5e] text-white font-bold px-3 xl:px-4 py-2 rounded-xl shadow-md transition-all text-xs 2xl:text-sm whitespace-nowrap cursor-pointer">
                   Book Now
                 </Button>
               </motion.div>
@@ -529,7 +529,7 @@ export default function Header() {
                                 setMobileOpenGroup((prev) => (prev === group.key ? null : group.key))
                               }
                               className={`flex items-center justify-between w-full py-2.5 text-left font-semibold transition-colors ${
-                                active ? "text-[#D9411A]" : "text-[#004e7c]"
+                                active ? "text-[#0F274A] font-bold" : "text-[#004e7c]"
                               }`}
                             >
                               <span>{group.name}</span>
@@ -546,13 +546,13 @@ export default function Header() {
                                   animate={{ opacity: 1, height: "auto" }}
                                   exit={{ opacity: 0, height: 0 }}
                                   transition={{ duration: 0.2, ease }}
-                                  className="pl-4 mt-1 space-y-1 border-l-2 border-amber-400/50 my-1 overflow-hidden"
+                                  className="pl-4 mt-1 space-y-1 border-l-2 border-[#004e7c]/25 my-1 overflow-hidden"
                                 >
                                   {group.subItems.map((subItem) => (
                                     <Link
                                       key={subItem.href + subItem.name}
                                       href={subItem.href}
-                                      className="block py-2 text-sm text-[#004e7c] hover:text-[#D9411A] font-medium"
+                                      className="block py-2 text-sm text-[#004e7c] hover:text-[#0F274A] font-medium"
                                       onClick={() => setIsMobileMenuOpen(false)}
                                     >
                                       {subItem.name}
@@ -566,7 +566,7 @@ export default function Header() {
                           <Link
                             href={group.href}
                             className={`block py-2.5 font-semibold transition-colors ${
-                              active ? "text-[#D9411A]" : "text-[#004e7c]"
+                              active ? "text-[#0F274A] font-bold" : "text-[#004e7c]"
                             }`}
                             onClick={() => setIsMobileMenuOpen(false)}
                           >
@@ -580,7 +580,7 @@ export default function Header() {
                   {/* 5 Prominent Action Buttons in Mobile Drawer */}
                   <li className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <Link href="/enquiry" onClick={() => setIsMobileMenuOpen(false)}>
-                      <Button className="w-full bg-gradient-to-r from-[#D9411A] to-[#BF840E] text-white font-bold rounded-xl">
+                      <Button className="w-full bg-gradient-to-r from-[#0F274A] to-[#00558a] hover:from-[#091b36] hover:to-[#003b5e] text-white font-bold rounded-xl">
                         Book Now
                       </Button>
                     </Link>
@@ -595,7 +595,7 @@ export default function Header() {
                       </Button>
                     </Link>
                     <Link href="/franchise" onClick={() => setIsMobileMenuOpen(false)}>
-                      <Button variant="outline" className="w-full border-amber-400 text-amber-800 bg-amber-50 font-semibold rounded-xl">
+                      <Button variant="outline" className="w-full border-[#004e7c]/30 text-[#0F274A] bg-slate-50 hover:bg-slate-100 font-semibold rounded-xl">
                         Franchise Enquiry
                       </Button>
                     </Link>
@@ -615,7 +615,7 @@ export default function Header() {
                     <div className="flex flex-wrap items-center justify-center gap-3 w-full">
                       <LocaleSwitcher
                         label="Language & Currency"
-                        className="h-9 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-[#004e7c] hover:bg-amber-50 hover:text-[#D9411A] font-semibold text-xs gap-2"
+                        className="h-9 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-[#004e7c] hover:bg-slate-100 hover:text-[#0F274A] font-semibold text-xs gap-2"
                       />
                       <div className="flex items-center gap-3">
                         <Link

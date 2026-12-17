@@ -82,7 +82,7 @@ export default function CustomerPortalShell({
             <Image src="/logo/KonkanArabia-New-Logo.webp" alt="Logo" width={40} height={40} />
             <div>
               <BrandName className="text-base font-serif font-black" />
-              <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#0F274A]/80">
                 Customer Portal
               </p>
             </div>

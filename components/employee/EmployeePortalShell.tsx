@@ -83,7 +83,7 @@ export default function EmployeePortalShell({
             <Image src="/logo/KonkanArabia-New-Logo.webp" alt="Logo" width={38} height={38} />
             <div>
               <BrandName className="text-base font-serif font-black" />
-              <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#0F274A]/80">
                 Employee Portal
               </p>
             </div>

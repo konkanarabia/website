@@ -36,7 +36,7 @@ export default function PortalAuthFrame({
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#004e7c] hover:text-[#D9411A]"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#004e7c] hover:text-[#0F274A]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Public Website</span>
