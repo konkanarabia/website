@@ -59,7 +59,7 @@ export function TranslatedText({
   className,
   fallback,
 }: TranslatedTextProps) {
-  const { locale, lang } = useI18n();
+  const { locale, lang, packReady, packVersion } = useI18n();
   const staticHit = lang === "en" || !text ? text : lookupStaticTranslation(text, lang);
   const [asyncTranslated, setAsyncTranslated] = useState<{ key: string; value: string } | null>(null);
   const [loading, setLoading] = useState(false);
@@ -67,7 +67,7 @@ export function TranslatedText({
   const cacheKey = `${lang}:${isHtml ? "1" : "0"}:${text}`;
 
   useEffect(() => {
-    if (lang === "en" || !text || staticHit !== null) {
+    if (lang === "en" || !text || staticHit !== null || !packReady) {
       setLoading(false);
       return;
     }
@@ -86,7 +86,7 @@ export function TranslatedText({
     return () => {
       isMounted = false;
     };
-  }, [text, locale, lang, isHtml, staticHit, cacheKey]);
+  }, [text, locale, lang, isHtml, staticHit, packReady, packVersion, cacheKey]);
 
   const resolvedText =
     staticHit !== null

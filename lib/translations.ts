@@ -1,4 +1,5 @@
 import { UI_KEYS } from './i18n/ui-keys';
+import { lookupPackTranslation } from './i18n/pack-loader';
 
 const BASE_TRANSLATIONS: Record<string, Record<string, string>> = {
   en: {
@@ -678,12 +679,15 @@ const REVERSE_LOOKUP: Record<string, Map<string, string>> = (() => {
 
 /**
  * O(1) client- and server-safe static dictionary lookup by English phrase.
- * Returns null if the phrase is not present in the static dictionary.
+ * Checks core TRANSLATIONS (BASE + UI_KEYS) first, then any loaded lazy locale pack.
  */
 export function lookupStaticTranslation(text: string, lang: string): string | null {
   const code = (lang || 'en').split('-')[0].toLowerCase();
   if (code === 'en' || !text) return text;
   const map = REVERSE_LOOKUP[code];
-  if (!map) return null;
-  return map.get(text.toLowerCase().trim()) ?? null;
+  if (map) {
+    const hit = map.get(text.toLowerCase().trim());
+    if (hit !== undefined) return hit;
+  }
+  return lookupPackTranslation(text, code);
 }

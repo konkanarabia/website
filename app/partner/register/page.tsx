@@ -5,6 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, CheckCircle2, FileUp, Loader2 } from 'lucide-react';
 import { BrandName } from '@/components/BrandName';
+import { LocaleSwitcher } from '@/components/locale-switcher';
+import TranslatedText from '@/components/TranslatedText';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -82,17 +84,18 @@ export default function PartnerRegisterPage() {
             <Image src="/logo/KonkanArabia-New-Logo.webp" alt="Logo" width={42} height={42} />
             <div>
               <BrandName className="text-lg font-serif font-black" />
-              <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
-                Partner &amp; Vendor Onboarding
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#0F274A]/80">
+                <TranslatedText text="Partner & Vendor Onboarding" />
               </p>
             </div>
           </Link>
-          <div className="flex items-center gap-4 text-xs sm:text-sm font-semibold">
+          <div className="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <LocaleSwitcher className="h-8 w-8 rounded-lg border border-slate-200 text-[#004e7c]" />
             <Link href="/partner/login" className="text-[#0066a1] hover:underline">
-              Already Registered? Sign In
+              <TranslatedText text="Already Registered? Sign In" />
             </Link>
             <Link href="/" className="inline-flex items-center gap-1 text-slate-600 hover:text-[#004e7c]">
-              <ArrowLeft className="h-4 w-4" /> Website
+              <ArrowLeft className="h-4 w-4" /> <TranslatedText text="Back to Public Website" />
             </Link>
           </div>
         </div>
@@ -103,7 +106,7 @@ export default function PartnerRegisterPage() {
           <div className="bg-emerald-50 border border-emerald-200 rounded-3xl p-8 sm:p-10 text-center space-y-4">
             <CheckCircle2 className="h-12 w-12 text-emerald-600 mx-auto" />
             <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-              Partner Onboarding Request Logged
+              <TranslatedText text="Partner Onboarding Request Logged" />
             </h1>
             <p className="text-slate-700 max-w-lg mx-auto text-sm sm:text-base">
               Your registration under <strong>{formData.partnerType}</strong> ({formData.companyName}) is queued for compliance &amp; KYC review by KonkanArabia Admin.

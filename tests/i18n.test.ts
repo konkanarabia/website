@@ -1,6 +1,27 @@
 import { describe, it, expect } from 'vitest';
 import { TRANSLATIONS, lookupStaticTranslation } from '@/lib/translations';
 import { SUPPORTED_LOCALES, isRtlLocale, getLanguageCode, getLanguageName } from '@/lib/i18n-config';
+import { SOURCE_STRINGS } from '@/lib/i18n/packs/source-strings';
+import { loadLanguagePack } from '@/lib/i18n/pack-loader';
+import esPack from '@/lib/i18n/packs/es';
+import frPack from '@/lib/i18n/packs/fr';
+import dePack from '@/lib/i18n/packs/de';
+import ptPack from '@/lib/i18n/packs/pt';
+import hiPack from '@/lib/i18n/packs/hi';
+import arPack from '@/lib/i18n/packs/ar';
+import ruPack from '@/lib/i18n/packs/ru';
+import hePack from '@/lib/i18n/packs/he';
+
+const PACK_MAP: Record<string, readonly string[]> = {
+  es: esPack,
+  fr: frPack,
+  de: dePack,
+  pt: ptPack,
+  hi: hiPack,
+  ar: arPack,
+  ru: ruPack,
+  he: hePack,
+};
 
 describe('i18n configuration & dictionary integrity', () => {
   const enKeys = Object.keys(TRANSLATIONS.en || {});
@@ -43,5 +64,43 @@ describe('i18n configuration & dictionary integrity', () => {
     expect(lookupStaticTranslation('Home', 'he')).toBe('דף הבית');
     expect(lookupStaticTranslation('Something Not In Static Dict', 'es')).toBeNull();
     expect(lookupStaticTranslation('Book Now', 'en')).toBe('Book Now');
+  });
+
+  it('loads all 8 lazy language packs with exact SOURCE_STRINGS length and zero empty entries', async () => {
+    const nonEnLocales = SUPPORTED_LOCALES.filter((l) => l.lang !== 'en');
+    for (const loc of nonEnLocales) {
+      const pack = PACK_MAP[loc.lang];
+      expect(pack, `missing static import for ${loc.lang}`).toBeDefined();
+      expect(pack.length, `${loc.lang} pack length mismatch`).toBe(SOURCE_STRINGS.length);
+      const emptyIdx = pack.findIndex((s) => typeof s !== 'string' || !s.trim());
+      expect(emptyIdx, `${loc.lang} has empty entry at index ${emptyIdx}`).toBe(-1);
+
+      // Guard against index shifts by verifying structural tokens align with SOURCE_STRINGS.
+      for (let i = 0; i < SOURCE_STRINGS.length; i++) {
+        const src = SOURCE_STRINGS[i];
+        const dst = pack[i];
+        if (src.includes('<span')) {
+          expect(dst, `${loc.lang}[${i}] missing <span tag`).toContain('<span');
+          expect(dst, `${loc.lang}[${i}] missing </span> tag`).toContain('</span>');
+        }
+        if (src.includes('@example.com') || src.includes('@gmail.com')) {
+          expect(dst, `${loc.lang}[${i}] email literal mismatch`).toBe(src);
+        }
+      }
+
+      const loaded = await loadLanguagePack(loc.lang);
+      expect(loaded).toBe(true);
+    }
+
+    expect(lookupStaticTranslation('Thank You for Your Enquiry!', 'es')).toBe('¡Gracias por su consulta!');
+    expect(lookupStaticTranslation('Admin Login', 'hi')).toBe('एडमिन लॉगिन');
+    expect(lookupStaticTranslation('Indicative Estimate Range', 'ar')).toBe('نطاق تقديري استرشادي');
+    expect(lookupStaticTranslation('Executive Overview', 'ru')).toBe('Сводка управления');
+    expect(lookupStaticTranslation('Partner & Vendor Onboarding', 'he')).toBe('הצטרפות שותפים וספקים');
+    expect(lookupStaticTranslation('Talent, CMS & Governance', 'es')).toBe('Talento, CMS y gobernanza');
+    expect(lookupStaticTranslation('Team & Leadership', 'fr')).toBe('Équipe et direction');
+    expect(lookupStaticTranslation('Users & Roles', 'de')).toBe('Benutzer & Rollen');
+    expect(lookupStaticTranslation('Vehicle Rentals', 'pt')).toBe('Aluguel de veículos');
+    expect(lookupStaticTranslation('Visa Processing', 'ar')).toBe('معالجة التأشيرات');
   });
 });

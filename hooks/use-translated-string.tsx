@@ -6,13 +6,13 @@ import { lookupStaticTranslation } from "@/lib/translations";
 import { fetchCachedTranslation } from "@/components/TranslatedText";
 
 export function useTranslatedString(text: string): string {
-  const { locale, lang } = useI18n();
+  const { locale, lang, packReady, packVersion } = useI18n();
   const staticHit = lang === "en" || !text ? text : lookupStaticTranslation(text, lang);
   const cacheKey = `${lang}:0:${text}`;
   const [asyncTranslated, setAsyncTranslated] = useState<{ key: string; value: string } | null>(null);
 
   useEffect(() => {
-    if (lang === "en" || !text || staticHit !== null) return;
+    if (lang === "en" || !text || staticHit !== null || !packReady) return;
 
     let isMounted = true;
     void fetchCachedTranslation(text, locale, false).then((resolved) => {
@@ -24,7 +24,7 @@ export function useTranslatedString(text: string): string {
     return () => {
       isMounted = false;
     };
-  }, [text, locale, lang, staticHit, cacheKey]);
+  }, [text, locale, lang, staticHit, packReady, packVersion, cacheKey]);
 
   if (staticHit !== null) return staticHit;
   return asyncTranslated?.key === cacheKey ? asyncTranslated.value : text;

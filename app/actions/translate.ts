@@ -2,6 +2,7 @@
 
 import crypto from 'crypto';
 import { lookupStaticTranslation } from '@/lib/translations';
+import { loadLanguagePack } from '@/lib/i18n/pack-loader';
 import { getLanguageCode, getLanguageName } from '@/lib/i18n-config';
 import { geminiGenerateText } from '@/lib/gemini-generate';
 import dbConnect from '@/lib/mongodb';
@@ -54,7 +55,8 @@ async function translateTextInner(
       return { success: true, text };
     }
 
-    // 1. Static Dictionary Lookup
+    // 1. Static Dictionary & Lazy Pack Lookup
+    await loadLanguagePack(lang);
     const staticText = lookupStaticTranslation(text, lang);
     if (staticText) {
       return { success: true, text: staticText };
@@ -149,6 +151,7 @@ export async function seedCatalogTranslations(
       }
     }
 
+    await loadLanguagePack(lang);
     const candidates = [...pool].filter((text) => lookupStaticTranslation(text, lang) === null);
     if (candidates.length === 0) {
       return { success: true, translated: 0, remaining: 0 };

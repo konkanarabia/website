@@ -62,86 +62,86 @@ export default function AdminSidebarNav({ setMobileMenuOpen }: AdminSidebarNavPr
       <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
         <Link href="/admin/overview" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/overview') || false)}>
           <LayoutDashboard className="w-5 h-5 mr-3 shrink-0" />
-          Executive Overview
+          <TranslatedText text="Executive Overview" />
         </Link>
         <Link href="/admin/users" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/users') || false)}>
           <ShieldCheck className="w-5 h-5 mr-3 shrink-0" />
-          Users &amp; Roles
+          <TranslatedText text="Users & Roles" />
         </Link>
         <Link href="/admin/bookings" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/bookings') || false)}>
           <CreditCard className="w-5 h-5 mr-3 shrink-0" />
-          Bookings &amp; Finance
+          <TranslatedText text="Bookings & Finance" />
         </Link>
         <Link href="/admin/partners" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/partners') || false)}>
           <Handshake className="w-5 h-5 mr-3 shrink-0" />
-          Partners &amp; CRM
+          <TranslatedText text="Partners & CRM" />
         </Link>
 
         <div className="pt-3 mt-3 border-t border-gray-100">
           <p className="px-4 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">
-            Divisions &amp; Catalog
+            <TranslatedText text="Divisions & Catalog" />
           </p>
           <Link href="/admin" onClick={closeMobile} className={navClass(destinationsActive)}>
             <Map className="w-5 h-5 mr-3 shrink-0" />
-            Destinations
+            <TranslatedText text="Destinations" />
           </Link>
           <Link href="/admin?tab=vehicles" onClick={closeMobile} className={navClass(pathname === '/admin' && searchParams.get('tab') === 'vehicles')}>
             <Car className="w-5 h-5 mr-3 shrink-0" />
-            Vehicle Rentals
+            <TranslatedText text="Vehicle Rentals" />
           </Link>
           <Link href="/admin?tab=visas" onClick={closeMobile} className={navClass(pathname === '/admin' && searchParams.get('tab') === 'visas')}>
             <Plane className="w-5 h-5 mr-3 shrink-0" />
-            Visa Processing
+            <TranslatedText text="Visa Processing" />
           </Link>
           <Link href="/admin?tab=events" onClick={closeMobile} className={navClass(pathname === '/admin' && searchParams.get('tab') === 'events')}>
             <HeartHandshake className="w-5 h-5 mr-3 shrink-0" />
-            Event Management
+            <TranslatedText text="Event Management" />
           </Link>
           <Link href="/admin?tab=hospitality" onClick={closeMobile} className={navClass(pathname === '/admin' && searchParams.get('tab') === 'hospitality')}>
             <Hotel className="w-5 h-5 mr-3 shrink-0" />
-            Hospitality &amp; Stays
+            <TranslatedText text="Hospitality & Stays" />
           </Link>
           <Link href="/admin?tab=restaurants" onClick={closeMobile} className={navClass(pathname === '/admin' && searchParams.get('tab') === 'restaurants')}>
             <Utensils className="w-5 h-5 mr-3 shrink-0" />
-            Dining &amp; Restaurants
+            <TranslatedText text="Dining & Restaurants" />
           </Link>
           <Link href="/admin?tab=enquiries" onClick={closeMobile} className={navClass(enquiriesActive)}>
             <Inbox className="w-5 h-5 mr-3 shrink-0" />
-            Enquiries
+            <TranslatedText text="Enquiries" />
           </Link>
           <Link href="/admin?tab=reviews" onClick={closeMobile} className={navClass(reviewsActive)}>
             <MessageSquare className="w-5 h-5 mr-3 shrink-0" />
-            Reviews
+            <TranslatedText text="Reviews" />
           </Link>
         </div>
 
         <div className="pt-3 mt-3 border-t border-gray-100">
           <p className="px-4 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">
-            Talent, CMS &amp; Governance
+            <TranslatedText text="Talent, CMS & Governance" />
           </p>
           <Link href="/admin/careers" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/careers') || false)}>
             <Briefcase className="w-5 h-5 mr-3 shrink-0" />
-            Careers &amp; Applicants
+            <TranslatedText text="Careers & Applicants" />
           </Link>
           <Link href="/admin/team" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/team') || false)}>
             <Users className="w-5 h-5 mr-3 shrink-0" />
-            Team &amp; Leadership
+            <TranslatedText text="Team & Leadership" />
           </Link>
           <Link href="/admin/cms" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/cms') || false)}>
             <FileText className="w-5 h-5 mr-3 shrink-0" />
-            Content, Gallery &amp; Alerts
+            <TranslatedText text="Content, Gallery & Alerts" />
           </Link>
           <Link href="/admin/translations" onClick={closeMobile} className={navClass(pathname === '/admin/translations')}>
             <Globe className="w-5 h-5 mr-3 shrink-0" />
-            Translation Cache
+            <TranslatedText text="Translation Cache" />
           </Link>
           <Link href="/admin/audit-logs" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/audit-logs') || false)}>
             <Activity className="w-5 h-5 mr-3 shrink-0" />
-            Audit Logs
+            <TranslatedText text="Audit Logs" />
           </Link>
           <Link href="/admin/settings" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/settings') || false)}>
             <Settings className="w-5 h-5 mr-3 shrink-0" />
-            Website Settings
+            <TranslatedText text="Website Settings" />
           </Link>
         </div>
         <div className="pt-4 mt-4 border-t border-gray-100">
