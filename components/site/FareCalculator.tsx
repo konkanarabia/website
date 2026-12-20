@@ -6,6 +6,7 @@ import { Calculator, Car, PhoneCall, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Price } from '@/components/ui/price';
+import TranslatedText from '@/components/TranslatedText';
 
 const VEHICLES = [
   { id: 'sedan', label: 'A/C Compact Sedan (4 Guests)', baseAirport: 1200, perKm: 18, perHour: 350 },
@@ -62,7 +63,7 @@ export default function FareCalculator() {
         <div className="lg:col-span-7 space-y-5">
           <div className="space-y-2">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              1. Trip Category
+              1. <TranslatedText text="Trip Category" />
             </p>
             <div role="group" aria-label="Trip Category" className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {[
@@ -82,7 +83,7 @@ export default function FareCalculator() {
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
-                  {opt.label}
+                  <TranslatedText text={opt.label} />
                 </button>
               ))}
             </div>
@@ -90,7 +91,7 @@ export default function FareCalculator() {
 
           <div className="space-y-2">
             <label htmlFor="fare-vehicle" className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              2. Select Vehicle Tier
+              2. <TranslatedText text="Select Vehicle Tier" />
             </label>
             <select
               id="fare-vehicle"
@@ -110,7 +111,7 @@ export default function FareCalculator() {
           {tripMode === 'hourly' ? (
             <div className="space-y-2">
               <label htmlFor="fare-hours" className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                3. Rental Duration (Hours)
+                3. <TranslatedText text="Rental Duration (Hours)" />
               </label>
               <Input
                 id="fare-hours"
@@ -127,7 +128,7 @@ export default function FareCalculator() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <label htmlFor="fare-km" className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  3. Estimated Distance (km)
+                  3. <TranslatedText text="Estimated Distance (km)" />
                 </label>
                 <Input
                   id="fare-km"
@@ -143,7 +144,7 @@ export default function FareCalculator() {
               {tripMode === 'outstation' && (
                 <div className="space-y-2">
                   <label htmlFor="fare-days" className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Trip Duration (Days)
+                    <TranslatedText text="Trip Duration (Days)" />
                   </label>
                   <Input
                     id="fare-days"
@@ -165,7 +166,7 @@ export default function FareCalculator() {
         <div className="lg:col-span-5 bg-[#004e7c] text-white rounded-3xl p-6 sm:p-8 space-y-5">
           <div className="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-widest">
             <Calculator className="h-4 w-4" />
-            <span>Indicative Estimate Range</span>
+            <TranslatedText text="Indicative Estimate Range" />
           </div>
 
           <div className="space-y-1">
@@ -189,7 +190,7 @@ export default function FareCalculator() {
             >
               <Button className="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold h-12 rounded-xl">
                 <Car className="h-4 w-4 mr-2" />
-                Request Confirmed Quote
+                <TranslatedText text="Request Confirmed Quote" />
                 <ArrowRight className="h-4 w-4 ml-1.5" />
               </Button>
             </Link>

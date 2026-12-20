@@ -2,39 +2,32 @@
 
 import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n-provider";
-import { translateTextAction } from "@/app/actions/translate";
+import { lookupStaticTranslation } from "@/lib/translations";
+import { fetchCachedTranslation } from "@/components/TranslatedText";
 
 export function useTranslatedString(text: string): string {
-  const { locale } = useI18n();
-  const [translated, setTranslated] = useState(text);
+  const { locale, lang } = useI18n();
+  const staticHit = lang === "en" || !text ? text : lookupStaticTranslation(text, lang);
+  const cacheKey = `${lang}:0:${text}`;
+  const [asyncTranslated, setAsyncTranslated] = useState<{ key: string; value: string } | null>(null);
 
   useEffect(() => {
-    const lang = locale.split("-")[0];
-    if (lang === "en" || !text) {
-      setTranslated(text);
-      return;
-    }
+    if (lang === "en" || !text || staticHit !== null) return;
 
     let isMounted = true;
-    async function performTranslation() {
-      try {
-        const result = await translateTextAction(text, locale);
-        if (result.success && result.text && isMounted) {
-          setTranslated(result.text);
-        }
-      } catch (error) {
-        console.error("Failed to translate string:", error);
+    void fetchCachedTranslation(text, locale, false).then((resolved) => {
+      if (isMounted && resolved !== null) {
+        setAsyncTranslated({ key: cacheKey, value: resolved });
       }
-    }
-
-    performTranslation();
+    });
 
     return () => {
       isMounted = false;
     };
-  }, [text, locale]);
+  }, [text, locale, lang, staticHit, cacheKey]);
 
-  return translated;
+  if (staticHit !== null) return staticHit;
+  return asyncTranslated?.key === cacheKey ? asyncTranslated.value : text;
 }
 
 export default useTranslatedString;

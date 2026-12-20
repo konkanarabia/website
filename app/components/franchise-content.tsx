@@ -291,7 +291,7 @@ export default function FranchiseContent() {
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-100/90 border border-amber-300/80 text-amber-900 text-xs sm:text-sm font-bold tracking-wider uppercase shadow-sm animate-fade-in">
               <Sparkles className="w-4 h-4 text-amber-700" />
-              <span>A KonkanArabia Hospitality Group Concept</span>
+              <TranslatedText text="A KonkanArabia Hospitality Group Concept" />
             </div>
 
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-black tracking-tight text-slate-900 leading-tight break-words">
@@ -302,7 +302,7 @@ export default function FranchiseContent() {
             </h1>
 
             <p className="text-lg sm:text-2xl text-slate-600 font-medium max-w-3xl mx-auto leading-relaxed">
-              Franchise &amp; Business Partnership Opportunities across India, UAE &amp; South East Asia. An authentic coastal culinary journey across 5 iconic regions.
+              <TranslatedText text="Franchise & Business Partnership Opportunities across India, UAE & South East Asia. An authentic coastal culinary journey across 5 iconic regions." />
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
@@ -310,7 +310,7 @@ export default function FranchiseContent() {
                 href="#enquiry-section"
                 className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 rounded-2xl font-bold text-lg shadow-xl shadow-amber-500/20 hover:shadow-amber-500/30 transition-all duration-300 flex items-center justify-center gap-2 group active:scale-[0.98]"
               >
-                <span>Partner With Us / Apply</span>
+                <TranslatedText text="Partner With Us / Apply" />
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
 
@@ -318,7 +318,7 @@ export default function FranchiseContent() {
                 href="#formats-section"
                 className="w-full sm:w-auto px-8 py-4 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 rounded-2xl font-bold text-lg shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2"
               >
-                <span>Explore Formats</span>
+                <TranslatedText text="Explore Formats" />
                 <ChevronRight className="w-5 h-5 text-amber-600" />
               </a>
             </div>

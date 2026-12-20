@@ -2,7 +2,49 @@
 
 import React, { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n-provider";
+import { lookupStaticTranslation } from "@/lib/translations";
 import { translateTextAction } from "@/app/actions/translate";
+
+const clientResultCache = new Map<string, string>();
+const inFlightRequests = new Map<string, Promise<string | null>>();
+
+export function fetchCachedTranslation(
+  text: string,
+  locale: string,
+  isHtml = false,
+): Promise<string | null> {
+  const lang = locale.split("-")[0].toLowerCase();
+  if (lang === "en" || !text.trim()) return Promise.resolve(text);
+
+  const staticHit = lookupStaticTranslation(text, lang);
+  if (staticHit !== null) return Promise.resolve(staticHit);
+
+  const cacheKey = `${lang}:${isHtml ? "1" : "0"}:${text}`;
+  const cached = clientResultCache.get(cacheKey);
+  if (cached !== undefined) return Promise.resolve(cached);
+
+  const existing = inFlightRequests.get(cacheKey);
+  if (existing) return existing;
+
+  const promise = translateTextAction(text, locale, { html: isHtml })
+    .then((result) => {
+      if (result.success && typeof result.text === "string") {
+        clientResultCache.set(cacheKey, result.text);
+        return result.text;
+      }
+      return null;
+    })
+    .catch((error) => {
+      console.error("Failed to translate:", error);
+      return null;
+    })
+    .finally(() => {
+      inFlightRequests.delete(cacheKey);
+    });
+
+  inFlightRequests.set(cacheKey, promise);
+  return promise;
+}
 
 interface TranslatedTextProps {
   text: string;
@@ -17,40 +59,43 @@ export function TranslatedText({
   className,
   fallback,
 }: TranslatedTextProps) {
-  const { locale } = useI18n();
-  const [translated, setTranslated] = useState(text);
+  const { locale, lang } = useI18n();
+  const staticHit = lang === "en" || !text ? text : lookupStaticTranslation(text, lang);
+  const [asyncTranslated, setAsyncTranslated] = useState<{ key: string; value: string } | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const cacheKey = `${lang}:${isHtml ? "1" : "0"}:${text}`;
+
   useEffect(() => {
-    const lang = locale.split("-")[0];
-    if (lang === "en" || !text) {
-      setTranslated(text);
+    if (lang === "en" || !text || staticHit !== null) {
+      setLoading(false);
       return;
     }
 
     let isMounted = true;
-    async function performTranslation() {
-      setLoading(true);
-      try {
-        const result = await translateTextAction(text, locale, { html: isHtml });
-        if (result.success && result.text && isMounted) {
-          setTranslated(result.text);
+    setLoading(true);
+    void fetchCachedTranslation(text, locale, isHtml).then((resolved) => {
+      if (isMounted) {
+        if (resolved !== null) {
+          setAsyncTranslated({ key: cacheKey, value: resolved });
         }
-      } catch (error) {
-        console.error("Failed to translate:", error);
-      } finally {
-        if (isMounted) setLoading(false);
+        setLoading(false);
       }
-    }
-
-    performTranslation();
+    });
 
     return () => {
       isMounted = false;
     };
-  }, [text, locale, isHtml]);
+  }, [text, locale, lang, isHtml, staticHit, cacheKey]);
 
-  if (loading && fallback) {
+  const resolvedText =
+    staticHit !== null
+      ? staticHit
+      : asyncTranslated?.key === cacheKey
+        ? asyncTranslated.value
+        : text;
+
+  if (loading && staticHit === null && fallback) {
     return <span className={className}>{fallback}</span>;
   }
 
@@ -58,11 +103,12 @@ export function TranslatedText({
     return (
       <span
         className={className}
-        dangerouslySetInnerHTML={{ __html: translated }}
+        dangerouslySetInnerHTML={{ __html: resolvedText }}
       />
     );
   }
 
-  return <span className={className}>{translated}</span>;
+  return <span className={className}>{resolvedText}</span>;
 }
+
 export default TranslatedText;

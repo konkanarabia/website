@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,36 +11,16 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Globe } from "lucide-react";
 import { useI18n } from "@/lib/i18n-provider";
-import { CURRENCY_SYMBOLS } from "@/lib/currency";
+import { SUPPORTED_LOCALES, SUPPORTED_CURRENCIES, getLocaleMeta } from "@/lib/i18n-config";
 
 interface LocaleSwitcherProps {
   className?: string;
   label?: string;
 }
 
-// List of supported locales with their display names
-const SUPPORTED_LOCALES = [
-  { code: "en-GB", name: "English (UK)" },
-  { code: "es-ES", name: "Spanish (Español)" },
-  { code: "fr-FR", name: "French (Français)" },
-  { code: "de-DE", name: "German (Deutsch)" },
-  { code: "pt-PT", name: "Portuguese (Português)" },
-  { code: "ar-AE", name: "Arabic (UAE)" },
-  { code: "hi-IN", name: "Hindi (हिन्दी)" },
-  { code: "ru-RU", name: "Russian (Русский)" },
-  { code: "he-IL", name: "Hebrew (עברית)" },
-];
-
-// List of supported currencies
-const SUPPORTED_CURRENCIES = [
-  { code: "GBP", name: "British Pound (£)" },
-  { code: "EUR", name: "Euro (€)" },
-  { code: "AED", name: "UAE Dirham (د.إ)" },
-  { code: "INR", name: "Indian Rupee (₹)" },
-];
-
 export function LocaleSwitcher({ className, label }: LocaleSwitcherProps) {
   const { locale, currency, setLocale, setCurrency } = useI18n();
+  const activeLocale = getLocaleMeta(locale);
 
   return (
     <DropdownMenu>
@@ -50,21 +29,27 @@ export function LocaleSwitcher({ className, label }: LocaleSwitcherProps) {
           variant="ghost"
           size={label ? "sm" : "icon"}
           className={className}
-          aria-label="Change language and currency"
+          aria-label={`Change language and currency (${activeLocale.shortLabel} / ${currency})`}
+          title={`${activeLocale.name} · ${currency}`}
         >
           <Globe className="h-4 w-4 shrink-0" />
           {label ? <span>{label}</span> : null}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="min-w-[13rem]">
         <DropdownMenuLabel>Language</DropdownMenuLabel>
         {SUPPORTED_LOCALES.map((supportedLocale) => (
           <DropdownMenuItem
             key={supportedLocale.code}
             onClick={() => setLocale(supportedLocale.code)}
-            className={locale === supportedLocale.code ? "font-bold" : ""}
+            className={`flex items-center justify-between gap-2 ${
+              locale === supportedLocale.code ? "font-bold text-[#004e7c]" : ""
+            }`}
           >
-            {supportedLocale.name}
+            <span>{supportedLocale.name}</span>
+            <span className="text-[10px] font-mono uppercase text-slate-500">
+              {supportedLocale.dir === "rtl" ? `${supportedLocale.shortLabel} · RTL` : supportedLocale.shortLabel}
+            </span>
           </DropdownMenuItem>
         ))}
 
@@ -75,7 +60,7 @@ export function LocaleSwitcher({ className, label }: LocaleSwitcherProps) {
           <DropdownMenuItem
             key={supportedCurrency.code}
             onClick={() => setCurrency(supportedCurrency.code)}
-            className={currency === supportedCurrency.code ? "font-bold" : ""}
+            className={currency === supportedCurrency.code ? "font-bold text-[#004e7c]" : ""}
           >
             {supportedCurrency.name}
           </DropdownMenuItem>

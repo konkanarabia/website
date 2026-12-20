@@ -20,18 +20,20 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { BrandName } from '@/components/BrandName';
+import { LocaleSwitcher } from '@/components/locale-switcher';
+import { useI18n } from '@/lib/i18n-provider';
 import { Button } from '@/components/ui/button';
 
 const PORTAL_LINKS = [
-  { href: '/portal', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/portal/profile', label: 'My Profile', icon: UserCircle },
-  { href: '/portal/bookings', label: 'My Bookings', icon: CalendarCheck },
-  { href: '/portal/saved', label: 'Saved Packages', icon: Bookmark },
-  { href: '/portal/documents', label: 'Travel Documents', icon: FolderOpen },
-  { href: '/portal/invoices', label: 'Invoices & Payments', icon: FileText },
-  { href: '/portal/notifications', label: 'Notifications', icon: Bell },
-  { href: '/portal/tickets', label: 'Support Tickets', icon: LifeBuoy },
-  { href: '/portal/feedback', label: 'Customer Feedback', icon: MessageSquareHeart },
+  { href: '/portal', labelKey: 'common_dashboard', icon: LayoutDashboard },
+  { href: '/portal/profile', labelKey: 'common_profile', icon: UserCircle },
+  { href: '/portal/bookings', labelKey: 'portal_bookings', icon: CalendarCheck },
+  { href: '/portal/saved', labelKey: 'portal_saved', icon: Bookmark },
+  { href: '/portal/documents', labelKey: 'common_documents', icon: FolderOpen },
+  { href: '/portal/invoices', labelKey: 'portal_invoices', icon: FileText },
+  { href: '/portal/notifications', labelKey: 'common_notifications', icon: Bell },
+  { href: '/portal/tickets', labelKey: 'portal_tickets', icon: LifeBuoy },
+  { href: '/portal/feedback', labelKey: 'portal_feedback', icon: MessageSquareHeart },
 ];
 
 export default function CustomerPortalShell({
@@ -45,6 +47,7 @@ export default function CustomerPortalShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const { t } = useI18n();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const handleLogout = async () => {
@@ -59,7 +62,7 @@ export default function CustomerPortalShell({
       <div className="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
         <Link href="/portal" className="flex items-center gap-2">
           <Image src="/logo/KonkanArabia-New-Logo.webp" alt="Logo" width={36} height={36} />
-          <span className="font-serif font-bold text-[#004e7c]">Customer Portal</span>
+          <span className="font-serif font-bold text-[#004e7c]">{t('portal_customer_title')}</span>
         </Link>
         <button
           type="button"
@@ -83,7 +86,7 @@ export default function CustomerPortalShell({
             <div>
               <BrandName className="text-base font-serif font-black" />
               <p className="text-[10px] font-bold uppercase tracking-wider text-[#0F274A]/80">
-                Customer Portal
+                {t('portal_customer_title')}
               </p>
             </div>
           </Link>
@@ -111,7 +114,7 @@ export default function CustomerPortalShell({
                   }`}
                 >
                   <item.icon className="h-4 w-4 shrink-0" />
-                  <span>{item.label}</span>
+                  <span>{t(item.labelKey)}</span>
                 </Link>
               );
             })}
@@ -119,10 +122,14 @@ export default function CustomerPortalShell({
         </div>
 
         <div className="p-4 border-t border-slate-100 space-y-2">
+          <LocaleSwitcher
+            label={t('action_lang_currency')}
+            className="w-full justify-start rounded-xl border border-slate-200 text-xs font-semibold text-[#004e7c] gap-2"
+          />
           <Link href="/" onClick={() => setDrawerOpen(false)}>
             <Button variant="outline" size="sm" className="w-full justify-start rounded-xl text-slate-700">
               <ExternalLink className="h-4 w-4 mr-2" />
-              Browse Website
+              {t('common_back_website')}
             </Button>
           </Link>
           <Button
@@ -133,7 +140,7 @@ export default function CustomerPortalShell({
             className="w-full justify-start rounded-xl text-red-600 hover:text-red-700 hover:bg-red-50"
           >
             <LogOut className="h-4 w-4 mr-2" />
-            Sign Out
+            {t('common_sign_out')}
           </Button>
         </div>
       </aside>

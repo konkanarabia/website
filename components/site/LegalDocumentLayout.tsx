@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Scale, ShieldCheck, Building2, Mail, Phone } from 'lucide-react';
 import PageBanner from './PageBanner';
+import TranslatedText from '@/components/TranslatedText';
 import { COMPANY_INFO, LEGAL_POLICIES, OFFICE_LOCATIONS } from '@/lib/corporate-data';
 
 export interface LegalSection {
@@ -50,18 +51,18 @@ export default function LegalDocumentLayout({
             {sections.map((section, index) => (
               <section key={section.id} id={section.id} className="space-y-3 scroll-mt-24">
                 <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
-                  {index + 1}. {section.heading}
+                  {index + 1}. <TranslatedText text={section.heading} />
                 </h2>
                 {section.paragraphs.map((p, idx) => (
                   <p key={idx} className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                    {p}
+                    <TranslatedText text={p} />
                   </p>
                 ))}
                 {section.bullets && section.bullets.length > 0 && (
                   <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-600">
                     {section.bullets.map((bullet, bIdx) => (
                       <li key={bIdx} className="leading-relaxed">
-                        {bullet}
+                        <TranslatedText text={bullet} />
                       </li>
                     ))}
                   </ul>
@@ -70,10 +71,10 @@ export default function LegalDocumentLayout({
             ))}
 
             <div className="pt-6 border-t border-slate-100 rounded-2xl bg-slate-50 p-5 sm:p-6 space-y-2">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Building2 className="h-4 w-4 text-[#0066a1]" />
-                Grievance & Compliance Desk
-              </h3>
+                <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <Building2 className="h-4 w-4 text-[#0066a1]" />
+                  <TranslatedText text="Grievance & Compliance Desk" />
+                </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
                 {COMPANY_INFO.legalName} — {corporateHq.address}
               </p>
@@ -102,7 +103,7 @@ export default function LegalDocumentLayout({
               <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
                 <ShieldCheck className="h-5 w-5 text-[#0066a1]" />
                 <h2 className="text-lg font-serif font-bold text-slate-900">
-                  Policies & Legal Center
+                  <TranslatedText text="Policies & Legal Center" />
                 </h2>
               </div>
               <nav aria-label="Legal policies menu">

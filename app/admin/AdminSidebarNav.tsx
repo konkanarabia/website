@@ -25,6 +25,9 @@ import {
   Utensils,
 } from 'lucide-react';
 import { logout } from '@/app/actions/auth';
+import { LocaleSwitcher } from '@/components/locale-switcher';
+import { useI18n } from '@/lib/i18n-provider';
+import TranslatedText from '@/components/TranslatedText';
 
 type AdminSidebarNavProps = {
   setMobileMenuOpen: (open: boolean) => void;
@@ -32,6 +35,7 @@ type AdminSidebarNavProps = {
 
 export default function AdminSidebarNav({ setMobileMenuOpen }: AdminSidebarNavProps) {
   const pathname = usePathname();
+  const { t } = useI18n();
   const searchParams = useSearchParams();
   const tab = searchParams.get('tab');
   const onAdminHome = pathname === '/admin';
@@ -149,11 +153,15 @@ export default function AdminSidebarNav({ setMobileMenuOpen }: AdminSidebarNavPr
             className="flex items-center px-4 py-3 rounded-lg font-medium text-gray-600 hover:bg-gray-50 transition-colors"
           >
             <ExternalLink className="w-5 h-5 mr-3 shrink-0" />
-            View main site
+            {t('common_back_website')}
           </Link>
         </div>
       </nav>
-      <div className="p-4 border-t border-gray-200">
+      <div className="p-4 border-t border-gray-200 space-y-2">
+        <LocaleSwitcher
+          label={t('action_lang_currency')}
+          className="w-full justify-start rounded-lg border border-gray-200 text-xs font-semibold text-[#004e7c] gap-2"
+        />
         <button
           type="button"
           onClick={async () => {
@@ -162,7 +170,7 @@ export default function AdminSidebarNav({ setMobileMenuOpen }: AdminSidebarNavPr
           className="flex items-center w-full px-4 py-3 text-red-600 font-medium rounded-lg hover:bg-red-50 transition-colors"
         >
           <LogOut className="w-5 h-5 mr-3 shrink-0" />
-          Logout
+          <TranslatedText text="Sign Out" />
         </button>
       </div>
     </>

@@ -23,21 +23,23 @@ import {
   X,
 } from 'lucide-react';
 import { BrandName } from '@/components/BrandName';
+import { LocaleSwitcher } from '@/components/locale-switcher';
+import { useI18n } from '@/lib/i18n-provider';
 import { Button } from '@/components/ui/button';
 
 const EMPLOYEE_LINKS = [
-  { href: '/employee', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/employee/profile', label: 'My Profile', icon: UserCircle },
-  { href: '/employee/directory', label: 'Employee Directory', icon: Users },
-  { href: '/employee/departments', label: 'Departments', icon: Building2 },
-  { href: '/employee/attendance', label: 'Attendance', icon: CalendarClock },
-  { href: '/employee/leaves', label: 'Leaves & Approvals', icon: PlaneTakeoff },
-  { href: '/employee/payroll', label: 'Payroll & Payslips', icon: Receipt },
-  { href: '/employee/tasks', label: 'Tasks', icon: CheckSquare },
-  { href: '/employee/documents', label: 'HR Documents', icon: FolderClosed },
-  { href: '/employee/performance', label: 'Performance', icon: Award },
-  { href: '/employee/announcements', label: 'Announcements', icon: Megaphone },
-  { href: '/employee/notifications', label: 'Notifications', icon: Bell },
+  { href: '/employee', labelKey: 'common_dashboard', icon: LayoutDashboard },
+  { href: '/employee/profile', labelKey: 'common_profile', icon: UserCircle },
+  { href: '/employee/directory', labelKey: 'portal_directory', icon: Users },
+  { href: '/employee/departments', labelKey: 'portal_departments', icon: Building2 },
+  { href: '/employee/attendance', labelKey: 'portal_attendance', icon: CalendarClock },
+  { href: '/employee/leaves', labelKey: 'portal_leaves', icon: PlaneTakeoff },
+  { href: '/employee/payroll', labelKey: 'portal_payroll', icon: Receipt },
+  { href: '/employee/tasks', labelKey: 'portal_tasks', icon: CheckSquare },
+  { href: '/employee/documents', labelKey: 'common_documents', icon: FolderClosed },
+  { href: '/employee/performance', labelKey: 'portal_performance', icon: Award },
+  { href: '/employee/announcements', labelKey: 'portal_announcements', icon: Megaphone },
+  { href: '/employee/notifications', labelKey: 'common_notifications', icon: Bell },
 ];
 
 export default function EmployeePortalShell({
@@ -53,6 +55,7 @@ export default function EmployeePortalShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   const handleLogout = async () => {
@@ -66,7 +69,7 @@ export default function EmployeePortalShell({
       <div className="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
         <Link href="/employee" className="flex items-center gap-2">
           <Image src="/logo/KonkanArabia-New-Logo.webp" alt="Logo" width={36} height={36} />
-          <span className="font-serif font-bold text-[#004e7c]">Employee Workspace</span>
+          <span className="font-serif font-bold text-[#004e7c]">{t('portal_employee_title')}</span>
         </Link>
         <button type="button" onClick={() => setOpen((p) => !p)} className="p-2 text-[#004e7c]">
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -84,7 +87,7 @@ export default function EmployeePortalShell({
             <div>
               <BrandName className="text-base font-serif font-black" />
               <p className="text-[10px] font-bold uppercase tracking-wider text-[#0F274A]/80">
-                Employee Portal
+                {t('portal_employee_title')}
               </p>
             </div>
           </Link>
@@ -119,7 +122,7 @@ export default function EmployeePortalShell({
                   }`}
                 >
                   <item.icon className="h-4 w-4 shrink-0" />
-                  <span>{item.label}</span>
+                  <span>{t(item.labelKey)}</span>
                 </Link>
               );
             })}
@@ -127,10 +130,14 @@ export default function EmployeePortalShell({
         </div>
 
         <div className="p-4 border-t border-slate-100 space-y-2">
+          <LocaleSwitcher
+            label={t('action_lang_currency')}
+            className="w-full justify-start rounded-xl border border-slate-200 text-xs font-semibold text-[#004e7c] gap-2"
+          />
           <Link href="/" onClick={() => setOpen(false)}>
             <Button variant="outline" size="sm" className="w-full justify-start rounded-xl">
               <ExternalLink className="h-4 w-4 mr-2" />
-              Public Site
+              {t('common_back_website')}
             </Button>
           </Link>
           <Button
@@ -141,7 +148,7 @@ export default function EmployeePortalShell({
             className="w-full justify-start rounded-xl text-red-600 hover:bg-red-50"
           >
             <LogOut className="h-4 w-4 mr-2" />
-            Sign Out
+            {t('common_sign_out')}
           </Button>
         </div>
       </aside>

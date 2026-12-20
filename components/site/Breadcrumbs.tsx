@@ -3,6 +3,7 @@ import { ChevronRight, Home } from 'lucide-react';
 import { getBreadcrumbSchema } from '@/lib/structured-data';
 import { jsonLd } from '@/lib/json-ld';
 import { SITE_BASE_URL } from '@/lib/corporate-data';
+import TranslatedText from '@/components/TranslatedText';
 
 export interface BreadcrumbItem {
   label: string;
@@ -54,7 +55,7 @@ export default function Breadcrumbs({ items, variant = 'light' }: BreadcrumbsPro
                     aria-current="page"
                     className={`font-semibold ${isDark ? 'text-amber-300' : 'text-[#004e7c]'}`}
                   >
-                    {item.label}
+                    <TranslatedText text={item.label} />
                   </span>
                 ) : (
                   <Link
@@ -66,7 +67,7 @@ export default function Breadcrumbs({ items, variant = 'light' }: BreadcrumbsPro
                     }`}
                   >
                     {idx === 0 && <Home className="h-3.5 w-3.5" aria-hidden="true" />}
-                    <span>{item.label}</span>
+                    <TranslatedText text={item.label} />
                   </Link>
                 )}
               </li>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandName } from "@/components/BrandName";
+import TranslatedText from "@/components/TranslatedText";
 import { FacebookIcon, InstagramIcon, YoutubeIcon, WhatsAppIcon, LinkedInIcon, GoogleIcon } from "./social-icons";
 import { COMPANY_INFO, LEGAL_POLICIES, OFFICE_LOCATIONS } from "@/lib/corporate-data";
 
@@ -17,17 +18,19 @@ export default function Footer() {
               {COMPANY_INFO.tagline}
             </p>
             <div className="rounded-2xl bg-white border border-slate-200/80 p-3.5 text-xs text-slate-600 space-y-1">
-              <p className="font-bold text-[#004e7c]">Statutory Registrations</p>
+              <p className="font-bold text-[#004e7c]">
+                <TranslatedText text="Statutory Registrations" />
+              </p>
               <p>CIN: U55101PN2023PTC225460</p>
               <p>GSTIN: 27AAKCK6182G1Z7</p>
               <p>NIDHI Pledge: EGA000031</p>
               <Link href="/certifications" className="inline-block text-[#0066a1] font-bold hover:underline pt-1">
-                Verify Certificates →
+                <TranslatedText text="Verify Certificates →" />
               </Link>
             </div>
             <div className="pt-2 space-y-2">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Follow Our Social Channels
+                <TranslatedText text="Follow Our Social Channels" />
               </p>
               <div className="flex flex-wrap gap-2 items-center">
                 <Link
@@ -97,7 +100,7 @@ export default function Footer() {
           {/* Column 2: Business Divisions */}
           <div className="space-y-4">
             <h4 className="text-base md:text-lg font-bold text-slate-900 pb-2 border-b border-slate-200">
-              Our Business
+              <TranslatedText text="Our Business" />
             </h4>
             <ul className="space-y-2.5 text-sm">
               {[
@@ -113,9 +116,9 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-slate-600 hover:text-amber-700 font-medium transition-colors flex items-center"
+                    className="text-slate-600 hover:text-[#004e7c] font-medium transition-colors flex items-center"
                   >
-                    <span className="mr-2 text-amber-500">→</span> {item.label}
+                    <span className="mr-2 text-[#0066a1]">→</span> <TranslatedText text={item.label} />
                   </Link>
                 </li>
               ))}
@@ -125,7 +128,7 @@ export default function Footer() {
           {/* Column 3: Company & Resources */}
           <div className="space-y-4">
             <h4 className="text-base md:text-lg font-bold text-slate-900 pb-2 border-b border-slate-200">
-              Company &amp; Ventures
+              <TranslatedText text="Company & Ventures" />
             </h4>
             <ul className="space-y-2.5 text-sm">
               {[
@@ -143,39 +146,39 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-slate-600 hover:text-amber-700 font-medium transition-colors flex items-center"
+                    className="text-slate-600 hover:text-[#004e7c] font-medium transition-colors flex items-center"
                   >
-                    <span className="mr-2 text-amber-500">→</span> {item.label}
+                    <span className="mr-2 text-[#0066a1]">→</span> <TranslatedText text={item.label} />
                   </Link>
                 </li>
               ))}
             </ul>
             <div className="pt-2 border-t border-slate-200 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold text-[#004e7c]">
-              <Link href="/portal/login" className="hover:underline">Customer Portal</Link>
-              <Link href="/partner/register" className="hover:underline">Partner Portal</Link>
-              <Link href="/employee/login" className="hover:underline">Staff Portal</Link>
+              <Link href="/portal/login" className="hover:underline"><TranslatedText text="Customer Portal" /></Link>
+              <Link href="/partner/register" className="hover:underline"><TranslatedText text="Partner Portal" /></Link>
+              <Link href="/employee/login" className="hover:underline"><TranslatedText text="Staff Portal" /></Link>
             </div>
           </div>
 
           {/* Column 4: Verified Offices & Direct Lines */}
           <div className="space-y-4">
             <h4 className="text-base md:text-lg font-bold text-slate-900 pb-2 border-b border-slate-200">
-              Offices &amp; Helpline
+              <TranslatedText text="Offices & Helpline" />
             </h4>
             <div className="space-y-3 text-sm">
               <div>
-                <p className="font-bold text-slate-900">Email:</p>
+                <p className="font-bold text-slate-900"><TranslatedText text="Email" />:</p>
                 <p className="text-slate-600 break-all">{COMPANY_INFO.emails.primary}</p>
                 <p className="text-slate-600 break-all">{COMPANY_INFO.emails.secondary}</p>
               </div>
               <div>
-                <p className="font-bold text-slate-900">Helpline:</p>
+                <p className="font-bold text-slate-900"><TranslatedText text="Helpline" />:</p>
                 <p className="text-slate-600">India: +91-9370528517 | 9326380922</p>
                 <p className="text-slate-600">PedneCar Goa: +91 86258 07465</p>
                 <p className="text-slate-600">UAE: +971-555995260 | 0557337618</p>
               </div>
               <div className="pt-2 border-t border-slate-200">
-                <p className="text-[#004e7c] font-bold">Corporate HQ (Navi Mumbai):</p>
+                <p className="text-[#004e7c] font-bold"><TranslatedText text="Corporate HQ (Navi Mumbai)" />:</p>
                 <p className="text-slate-600 text-xs leading-relaxed">
                   Office No:S-144, 2nd Floor, Haware Fantasia Business Park, Sector 30A, Vashi, Navi Mumbai 400703
                 </p>
@@ -185,11 +188,11 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-block text-[11px] font-bold text-[#0066a1] hover:underline mt-1"
                 >
-                  Open Google Location →
+                  <TranslatedText text="Open Google Location →" />
                 </a>
               </div>
               <div className="pt-2 border-t border-slate-200">
-                <p className="text-slate-800 font-bold">Goa Fleet Desk (PedneCar):</p>
+                <p className="text-slate-800 font-bold"><TranslatedText text="Goa Fleet Desk (PedneCar)" />:</p>
                 <p className="text-slate-600 text-xs leading-relaxed">
                   Flat No.203, Magic Marvel, Peddem, Mapusa, Goa 403507
                 </p>
@@ -199,7 +202,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-block text-[11px] font-bold text-[#0066a1] hover:underline mt-1"
                 >
-                  View Goa Desk on Google →
+                  <TranslatedText text="View Goa Desk on Google →" />
                 </a>
               </div>
               <div className="pt-2 border-t border-slate-200">
@@ -221,13 +224,13 @@ export default function Footer() {
                 href={`/${policy.slug}`}
                 className="hover:text-[#004e7c] hover:underline font-medium"
               >
-                {policy.shortLabel}
+                <TranslatedText text={policy.shortLabel} />
               </Link>
             ))}
           </div>
           <p className="text-slate-500 text-xs sm:text-sm font-medium text-center break-words" suppressHydrationWarning>
             &copy; {new Date().getFullYear()} <BrandName className="font-serif font-bold" /> Hospitality &amp; Holiday
-            Group. All rights reserved.
+            Group. <TranslatedText text="All rights reserved." />
           </p>
         </div>
       </div>

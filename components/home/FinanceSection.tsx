@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, CreditCard, Landmark } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PartnerLogoImage } from '@/components/shared/PartnerLogoImage';
+import TranslatedText from '@/components/TranslatedText';
 import { FINANCE_GOVERNANCE } from '@/lib/corporate-data';
 import { PAYMENT_OPTIONS } from '@/lib/payment-methods';
 
@@ -81,10 +82,10 @@ export default function FinanceSection({ compact = false }: { compact?: boolean 
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">
                 <CreditCard className="h-3.5 w-3.5" />
-                <span>Payments &amp; Easy EMI</span>
+                <TranslatedText text="Payments & Easy EMI" />
               </div>
               <h2 className="text-2xl sm:text-3xl font-serif font-black text-slate-900 tracking-tight">
-                Flexible Card Payments &amp; GST Billing
+                <TranslatedText text="Flexible Card Payments & GST Billing" />
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Encrypted Razorpay links supporting Mastercard, Visa, Diners Club, American Express,
@@ -112,7 +113,7 @@ export default function FinanceSection({ compact = false }: { compact?: boolean 
               </div>
               <Link href="/finance" className="shrink-0">
                 <Button className="bg-[#004e7c] hover:bg-[#003b5e] text-white font-bold rounded-xl px-5">
-                  <span>Finance &amp; Advisors</span>
+                  <TranslatedText text="Finance & Advisors" />
                   <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </Link>
@@ -134,7 +135,7 @@ export default function FinanceSection({ compact = false }: { compact?: boolean 
             Settlements · Advisory · Compliance
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-slate-900 tracking-tight">
-            Finance, Payment Options &amp; Advisors
+            <TranslatedText text="Finance, Payment Options & Advisors" />
           </h2>
           <p className="text-slate-600 text-base sm:text-lg mt-3 leading-relaxed">
             Transparent domestic and international payment options alongside GST-compliant invoicing
@@ -155,7 +156,7 @@ export default function FinanceSection({ compact = false }: { compact?: boolean 
                     Digital &amp; Card Payments
                   </p>
                   <h3 className="text-2xl font-serif font-bold text-slate-900">
-                    Payment Options &amp; EMI
+                    <TranslatedText text="Payment Options & EMI" />
                   </h3>
                 </div>
               </div>

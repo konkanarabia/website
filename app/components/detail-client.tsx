@@ -9,6 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { useEffect, useState } from "react";
 import { CheckCircle2, ShieldCheck, Clock, Shield, Sparkles, MapPin, Phone, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { FALLBACK_IMAGE, imageOrFallback } from "@/lib/images";
+import { useI18n } from "@/lib/i18n-provider";
+import TranslatedText from "@/components/TranslatedText";
 
 const getIcon = (iconName: string, className: string) => {
 	switch (iconName) {
@@ -38,6 +40,7 @@ const SINGULAR_CATEGORY_LABELS: Record<DetailClientProps['category'], string> = 
 
 export default function DetailClient({ item, allItems, category, categoryTitle }: DetailClientProps) {
 	const router = useRouter();
+	const { t } = useI18n();
 	const singularLabel = SINGULAR_CATEGORY_LABELS[category];
 	const [thumbPick, setThumbPick] = useState<{
 		sid: number;
@@ -108,10 +111,10 @@ export default function DetailClient({ item, allItems, category, categoryTitle }
 		<div className="container mx-auto px-4 py-12">
 			<div className="text-sm breadcrumbs mb-6">
 				<ul className="flex items-center gap-2 text-slate-500">
-					<li><Link href="/" className="hover:text-primary transition-colors">Home</Link></li>
+					<li><Link href="/" className="hover:text-primary transition-colors">{t("home")}</Link></li>
 					<li className="flex items-center gap-2">
 						<span className="text-slate-300">/</span>
-						<Link href={`/${category}`} className="hover:text-primary transition-colors uppercase font-bold text-[10px] tracking-widest">{categoryTitle}</Link>
+						<Link href={`/${category}`} className="hover:text-primary transition-colors uppercase font-bold text-[10px] tracking-widest"><TranslatedText text={categoryTitle} /></Link>
 					</li>
 					<li className="flex items-center gap-2">
 						<span className="text-slate-300">/</span>
@@ -211,18 +214,20 @@ export default function DetailClient({ item, allItems, category, categoryTitle }
 				<div>
 					<Tabs defaultValue="details" className="w-full">
 						<TabsList className="mb-6 grid grid-cols-2">
-							<TabsTrigger value="details">Details</TabsTrigger>
-							<TabsTrigger value="pricing">Pricing</TabsTrigger>
+							<TabsTrigger value="details">{t("details")}</TabsTrigger>
+							<TabsTrigger value="pricing"><TranslatedText text="Pricing" /></TabsTrigger>
 						</TabsList>
 
 						<TabsContent value="details" className="space-y-6 pt-2">
-							<div className="prose max-w-none text-slate-600 leading-relaxed" dangerouslySetInnerHTML={{ __html: item.details }} />
+							<div className="prose max-w-none text-slate-600 leading-relaxed">
+								<TranslatedText isHtml text={item.details || ""} />
+							</div>
 
 							{item.features && item.features.length > 0 && (
 								<div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
 									<h3 className="text-lg font-bold mb-4 flex items-center">
 										<Sparkles className="w-5 h-5 mr-2 text-primary" />
-										Key Features
+										<TranslatedText text="Key Features" />
 									</h3>
 									<ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 										{item.features.map((feature: string, i: number) => (
@@ -256,7 +261,7 @@ export default function DetailClient({ item, allItems, category, categoryTitle }
 					<div className="mt-8">
 						<Link href={enquiryHref} className="block w-full">
 							<Button size="lg" className="w-full py-7 font-bold rounded-xl shadow-lg transition-all hover:scale-[1.01] active:scale-[0.99]">
-								Enquire About This {singularLabel}
+								{t("enquire_now")} — <TranslatedText text={singularLabel} />
 							</Button>
 						</Link>
 					</div>
@@ -265,7 +270,7 @@ export default function DetailClient({ item, allItems, category, categoryTitle }
 
 			{item.whyChooseUs && item.whyChooseUs.length > 0 && (
 				<div className="mb-12">
-					<h2 className="text-2xl font-bold text-slate-900 mb-6">Why Choose {item.name}</h2>
+					<h2 className="text-2xl font-bold text-slate-900 mb-6"><TranslatedText text={`Why Choose ${item.name}`} /></h2>
 					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
 						{item.whyChooseUs.map((reason: any, idx: number) => (
 							<div key={idx} className="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
@@ -288,7 +293,7 @@ export default function DetailClient({ item, allItems, category, categoryTitle }
 								<MapPin className="w-5 h-5" />
 							</div>
 							<div>
-								<h2 className="text-xl font-bold text-slate-900">Location &amp; Directions</h2>
+								<h2 className="text-xl font-bold text-slate-900"><TranslatedText text="Location & Directions" /></h2>
 								{item.address && <p className="text-slate-600 text-sm mt-0.5">{item.address}</p>}
 								{item.phone && (
 									<p className="text-slate-500 text-xs mt-1 flex items-center gap-1.5">
@@ -306,7 +311,7 @@ export default function DetailClient({ item, allItems, category, categoryTitle }
 								className="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-900 text-white text-sm font-semibold rounded-xl hover:bg-amber-600 transition-colors shrink-0 w-fit"
 							>
 								<ExternalLink className="w-4 h-4" />
-								{category === 'restaurants' ? 'View on Google' : 'Open in Google Maps'}
+								<TranslatedText text={category === 'restaurants' ? 'View on Google' : 'Open in Google Maps'} />
 							</a>
 						)}
 					</div>
@@ -328,8 +333,8 @@ export default function DetailClient({ item, allItems, category, categoryTitle }
 			)}
 
 			<div className="flex justify-between items-center mt-16 gap-4 border-t pt-8">
-				<Button variant="outline" onClick={handlePrev} className="flex-1 sm:flex-none">Previous {singularLabel}</Button>
-				<Button variant="outline" onClick={handleNext} className="flex-1 sm:flex-none">Next {singularLabel}</Button>
+				<Button variant="outline" onClick={handlePrev} className="flex-1 sm:flex-none">{t("common_previous")} {t("common_view_details")}</Button>
+				<Button variant="outline" onClick={handleNext} className="flex-1 sm:flex-none">{t("common_next")} {t("common_view_details")}</Button>
 			</div>
 		</div>
 	);

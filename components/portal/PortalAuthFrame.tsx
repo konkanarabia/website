@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
 import { BrandName } from '@/components/BrandName';
+import { LocaleSwitcher } from '@/components/locale-switcher';
+import TranslatedText from '@/components/TranslatedText';
 
 export default function PortalAuthFrame({
   portalLabel,
@@ -29,18 +31,21 @@ export default function PortalAuthFrame({
             <div>
               <BrandName className="text-lg font-serif font-black" />
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                {portalLabel}
+                <TranslatedText text={portalLabel} />
               </p>
             </div>
           </Link>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#004e7c] hover:text-[#0F274A]"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Back to Public Website</span>
-          </Link>
+          <div className="flex items-center gap-3">
+            <LocaleSwitcher className="h-8 w-8 rounded-lg border border-slate-200 text-[#004e7c]" />
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#004e7c] hover:text-[#0F274A]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <TranslatedText text="Back to Public Website" />
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -48,12 +53,14 @@ export default function PortalAuthFrame({
         <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 space-y-6">
           <div className="space-y-1 text-center">
             <span className="inline-block rounded-full bg-[#004e7c]/10 text-[#004e7c] px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-              {portalLabel}
+              <TranslatedText text={portalLabel} />
             </span>
             <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 pt-1">
-              {title}
+              <TranslatedText text={title} />
             </h1>
-            <p className="text-sm text-slate-600">{subtitle}</p>
+            <p className="text-sm text-slate-600">
+              <TranslatedText text={subtitle} />
+            </p>
           </div>
           {children}
         </div>

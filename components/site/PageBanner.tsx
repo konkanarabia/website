@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Breadcrumbs, { type BreadcrumbItem } from './Breadcrumbs';
 import { Button } from '@/components/ui/button';
+import TranslatedText from '@/components/TranslatedText';
 
 interface BannerAction {
   label: string;
@@ -49,7 +50,7 @@ export default function PageBanner({
         <Breadcrumbs items={breadcrumbs} variant="dark" />
         {badge && (
           <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-300/40 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-200 mb-5">
-            {badge}
+            <TranslatedText text={badge} />
           </div>
         )}
         <h1
@@ -58,15 +59,17 @@ export default function PageBanner({
         >
           {highlight ? (
             <>
-              {title}{' '}
-              <span className="text-amber-300">{highlight}</span>
+              <TranslatedText text={title} />{' '}
+              <span className="text-amber-300">
+                <TranslatedText text={highlight} />
+              </span>
             </>
           ) : (
-            title
+            <TranslatedText text={title} />
           )}
         </h1>
         <p className="text-base sm:text-lg md:text-xl text-slate-200 max-w-3xl leading-relaxed font-normal">
-          {description}
+          <TranslatedText text={description} />
         </p>
         {actions && actions.length > 0 && (
           <div className="mt-8 flex flex-wrap gap-3">
@@ -80,7 +83,7 @@ export default function PageBanner({
                       : 'bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl shadow-lg'
                   }
                 >
-                  {action.label}
+                  <TranslatedText text={action.label} />
                 </Button>
               </Link>
             ))}

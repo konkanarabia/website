@@ -1,4 +1,6 @@
-export const TRANSLATIONS: Record<string, Record<string, string>> = {
+import { UI_KEYS } from './i18n/ui-keys';
+
+const BASE_TRANSLATIONS: Record<string, Record<string, string>> = {
   en: {
     // Navigation
     home: "Home",
@@ -648,3 +650,40 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     collab_desc: "אנו משתפים פעולה עם המותגים המובילים בעולם כדי לספק לכם את חוויות הנסיעה הטובות ביותר."
   }
 };
+
+export const TRANSLATIONS: Record<string, Record<string, string>> = Object.fromEntries(
+  Object.keys(BASE_TRANSLATIONS).map((lang) => [
+    lang,
+    { ...BASE_TRANSLATIONS[lang], ...(UI_KEYS[lang] || {}) },
+  ]),
+);
+
+const REVERSE_LOOKUP: Record<string, Map<string, string>> = (() => {
+  const en = TRANSLATIONS.en || {};
+  const maps: Record<string, Map<string, string>> = {};
+  for (const lang of Object.keys(TRANSLATIONS)) {
+    if (lang === 'en') continue;
+    const dict = TRANSLATIONS[lang];
+    const map = new Map<string, string>();
+    for (const [key, enVal] of Object.entries(en)) {
+      const translatedVal = dict[key];
+      if (translatedVal) {
+        map.set(enVal.toLowerCase().trim(), translatedVal);
+      }
+    }
+    maps[lang] = map;
+  }
+  return maps;
+})();
+
+/**
+ * O(1) client- and server-safe static dictionary lookup by English phrase.
+ * Returns null if the phrase is not present in the static dictionary.
+ */
+export function lookupStaticTranslation(text: string, lang: string): string | null {
+  const code = (lang || 'en').split('-')[0].toLowerCase();
+  if (code === 'en' || !text) return text;
+  const map = REVERSE_LOOKUP[code];
+  if (!map) return null;
+  return map.get(text.toLowerCase().trim()) ?? null;
+}

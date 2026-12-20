@@ -74,74 +74,74 @@ export default function Header() {
     { key: "home", name: t("home"), href: "/" },
     {
       key: "about",
-      name: "About Us",
+      name: t("nav_about_us"),
       href: "/about",
       subItems: [
-        { name: "About Us & Our Story", href: "/about" },
-        { name: "Our Management Team", href: "/team" },
-        { name: "Certifications & Licenses", href: "/certifications" },
-        { name: "Careers", href: "/careers" },
+        { name: t("nav_about_story"), href: "/about" },
+        { name: t("nav_management_team"), href: "/team" },
+        { name: t("nav_certifications"), href: "/certifications" },
+        { name: t("nav_careers"), href: "/careers" },
       ],
     },
     {
       key: "business",
-      name: "Our Business",
+      name: t("nav_our_business"),
       href: "/holidays",
       subItems: [
         {
           featured: true,
-          name: "Holidays, Travel & Tourism",
-          note: "Tour packages, custom itineraries & UAE visas",
+          name: t("nav_holidays_title"),
+          note: t("nav_holidays_note"),
           href: "/holidays",
         },
         {
           featured: true,
-          name: "Hospitality & Hotel Stays",
-          note: "Resorts, heritage villas & coastal retreats",
+          name: t("nav_hospitality_title"),
+          note: t("nav_hospitality_note"),
           href: "/hospitality",
         },
         {
           featured: true,
-          name: "Food, Theme Dining, Bar & Events",
-          note: "Konkan Swad, theme bars, weddings & MICE",
+          name: t("nav_food_title"),
+          note: t("nav_food_note"),
           href: "/restaurants",
         },
         {
           featured: true,
-          name: "Vehicle Rental & Transports",
-          note: "PedneCar Goa fleet, airport & fare calculator",
+          name: t("nav_vehicle_title"),
+          note: t("nav_vehicle_note"),
           href: "/pednecar",
         },
-        { name: "All Tour Packages", href: "/destinations" },
-        { name: "Custom Tour Builder", href: "/holidays/custom-tours" },
-        { name: "UAE Visa Services", href: "/visas" },
-        { name: "PedneCar Fare Calculator", href: "/pednecar/fare-calculator" },
+        { name: t("nav_all_packages"), href: "/destinations" },
+        { name: t("nav_custom_tour"), href: "/holidays/custom-tours" },
+        { name: t("nav_uae_visas"), href: "/visas" },
+        { name: t("nav_fare_calc"), href: "/pednecar/fare-calculator" },
       ],
     },
-    { key: "partners", name: "Our Partners", href: "/partners" },
+    { key: "partners", name: t("nav_our_partners"), href: "/partners" },
     {
       key: "ventures",
-      name: "Joint Ventures",
+      name: t("nav_joint_ventures"),
       href: "/europe-joint-venture",
       subItems: [
-        { name: "Europe Joint Venture", href: "/europe-joint-venture" },
-        { name: "Software Design, App & Portals", href: "/digital-solutions" },
+        { name: t("europe_jv"), href: "/europe-joint-venture" },
+        { name: t("nav_software_portals"), href: "/digital-solutions" },
         { name: t("franchise_opportunities"), href: "/franchise" },
       ],
     },
     {
       key: "media",
-      name: "Resources",
+      name: t("nav_resources"),
       href: "/testimonials",
       subItems: [
-        { name: "Customer Reviews", href: "/testimonials" },
-        { name: "Travel Blog & News", href: "/blog" },
-        { name: "Company Gallery", href: "/gallery" },
-        { name: "FAQs", href: "/faqs" },
+        { name: t("nav_reviews"), href: "/testimonials" },
+        { name: t("nav_blog_news"), href: "/blog" },
+        { name: t("nav_gallery"), href: "/gallery" },
+        { name: t("nav_faqs"), href: "/faqs" },
       ],
     },
-    { key: "finance", name: "Finance", href: "/finance" },
-    { key: "contact", name: "Contact Us", href: "/contact" },
+    { key: "finance", name: t("nav_finance"), href: "/finance" },
+    { key: "contact", name: t("nav_contact_us"), href: "/contact" },
   ];
 
   const isGroupActive = (group: NavGroup) => {
@@ -201,28 +201,28 @@ export default function Header() {
                 href="/contact"
                 className="text-white/85 hover:text-white transition-colors"
               >
-                Get a Quote
+                {t("action_get_quote")}
               </Link>
               <span className="hidden 2xl:inline-block h-3 w-px bg-white/15" aria-hidden="true" />
               <Link
                 href="/partner/register"
                 className="hidden 2xl:inline text-white/85 hover:text-white transition-colors"
               >
-                Partners
+                {t("nav_partners_short")}
               </Link>
               <span className="h-3 w-px bg-white/15" aria-hidden="true" />
               <Link
                 href="/franchise"
                 className="text-sky-200 hover:text-white font-semibold transition-colors"
               >
-                Franchise
+                {t("nav_franchise_short")}
               </Link>
               <span className="h-3 w-px bg-white/15" aria-hidden="true" />
               <Link
                 href="/careers"
                 className="text-white/85 hover:text-white transition-colors"
               >
-                Careers
+                {t("nav_careers")}
               </Link>
             </div>
 
@@ -287,7 +287,7 @@ export default function Header() {
               className="inline-flex items-center gap-1.5 rounded-md bg-white/12 hover:bg-white text-white hover:text-[#003b5e] border border-white/20 px-2.5 py-1 text-[11px] font-semibold tracking-wide transition-colors"
             >
               <User className="h-3 w-3" />
-              <span>Customer Portal</span>
+              <span>{t("action_customer_portal")}</span>
             </Link>
           </div>
         </div>
@@ -499,7 +499,7 @@ export default function Header() {
             <Link href="/enquiry" className="hidden sm:block flex-shrink-0 ml-1">
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} transition={spring}>
                 <Button className="bg-gradient-to-r from-[#0F274A] to-[#00558a] hover:from-[#091b36] hover:to-[#003b5e] text-white font-bold px-3 xl:px-4 py-2 rounded-xl shadow-md transition-all text-xs 2xl:text-sm whitespace-nowrap cursor-pointer">
-                  Book Now
+                  {t("action_book_now")}
                 </Button>
               </motion.div>
             </Link>
@@ -602,32 +602,32 @@ export default function Header() {
                   <li className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <Link href="/enquiry" onClick={() => setIsMobileMenuOpen(false)}>
                       <Button className="w-full bg-gradient-to-r from-[#0F274A] to-[#00558a] hover:from-[#091b36] hover:to-[#003b5e] text-white font-bold rounded-xl">
-                        Book Now
+                        {t("action_book_now")}
                       </Button>
                     </Link>
                     <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
                       <Button className="w-full bg-[#004e7c] hover:bg-[#003b5e] text-white font-bold rounded-xl">
-                        Get a Quote
+                        {t("action_get_quote")}
                       </Button>
                     </Link>
                     <Link href="/partner/register" onClick={() => setIsMobileMenuOpen(false)}>
                       <Button variant="outline" className="w-full border-[#0066a1]/30 text-[#004e7c] font-semibold rounded-xl">
-                        Become a Partner
+                        {t("action_become_partner")}
                       </Button>
                     </Link>
                     <Link href="/franchise" onClick={() => setIsMobileMenuOpen(false)}>
                       <Button variant="outline" className="w-full border-[#004e7c]/30 text-[#0F274A] bg-slate-50 hover:bg-slate-100 font-semibold rounded-xl">
-                        Franchise Enquiry
+                        {t("action_franchise_enquiry")}
                       </Button>
                     </Link>
                     <Link href="/careers" onClick={() => setIsMobileMenuOpen(false)}>
                       <Button variant="outline" className="w-full border-slate-200 text-slate-700 font-semibold rounded-xl">
-                        Careers
+                        {t("nav_careers")}
                       </Button>
                     </Link>
                     <Link href="/portal/login" onClick={() => setIsMobileMenuOpen(false)}>
                       <Button variant="outline" className="w-full border-[#0066a1]/30 text-[#004e7c] font-bold rounded-xl">
-                        Customer Portal
+                        {t("action_customer_portal")}
                       </Button>
                     </Link>
                   </li>
@@ -635,7 +635,7 @@ export default function Header() {
                   <li className="pt-4 flex flex-col items-center gap-3 border-t border-slate-100 mt-3">
                     <div className="flex flex-wrap items-center justify-center gap-3 w-full">
                       <LocaleSwitcher
-                        label="Language & Currency"
+                        label={t("action_lang_currency")}
                         className="h-9 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-[#004e7c] hover:bg-slate-100 hover:text-[#0F274A] font-semibold text-xs gap-2"
                       />
                       <div className="flex items-center gap-3">
