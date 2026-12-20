@@ -60,6 +60,8 @@ export const COMPANY_INFO = {
     facebook: 'https://www.facebook.com/konkanarabiahospitalitygroup',
     instagram: 'https://www.instagram.com/konkanarabiaholidays',
     youtube: 'https://www.youtube.com/@KonkanArabiaholiday',
+    linkedin: 'https://www.linkedin.com/in/konkanarabia-group-intl-3480493a7/',
+    google: 'https://share.google/a8ijJqcOW7aHD0F4I',
   },
 } as const;
 

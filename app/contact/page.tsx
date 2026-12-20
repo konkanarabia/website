@@ -12,7 +12,7 @@ import { contactFormSchema, formatZodErrors, nameSchema, emailSchema } from "@/l
 import { cn } from "@/lib/utils"
 import { PhoneInput } from "@/components/ui/phone-input"
 import { BrandName } from "@/components/BrandName"
-import { FacebookIcon, InstagramIcon, YoutubeIcon, WhatsAppIcon } from "@/app/components/social-icons"
+import { FacebookIcon, InstagramIcon, YoutubeIcon, WhatsAppIcon, LinkedInIcon, GoogleIcon } from "@/app/components/social-icons"
 import { COMPANY_INFO, OFFICE_LOCATIONS } from "@/lib/corporate-data"
 
 
@@ -332,6 +332,24 @@ export default function ContactPage() {
                 >
                   <WhatsAppIcon size={20} className="w-5 h-5" />
                   <span>WhatsApp</span>
+                </a>
+                <a
+                  href={COMPANY_INFO.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-2xl border border-slate-200 hover:border-[#0A66C2]/60 hover:bg-blue-50/40 px-3.5 py-2.5 text-xs font-bold text-slate-800 transition-all"
+                >
+                  <LinkedInIcon size={20} className="w-5 h-5" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={COMPANY_INFO.socials.google}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-2xl border border-slate-200 hover:border-[#4285F4]/60 hover:bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-800 transition-all"
+                >
+                  <GoogleIcon size={20} className="w-5 h-5" />
+                  <span>Google Profile</span>
                 </a>
               </div>
             </div>

@@ -191,7 +191,7 @@ ${toursContext}
 3. Hotels & Stays (/hospitality): La Casa Royale (Devbag/Malvan), Siddhivinayak Beach Resort, and upcoming flagship Resort SuvarnKonkan Palace (2027).
 4. Food & Beverages (/restaurants): **Konkan Swad — The Taste Of Konkan** (Authentic Malvani & Goan Seafood, Google Profile: https://share.google/GuWIMvtAp2beGkQ2M).
 5. Visas, Events & Franchise: UAE/Dubai & international visas (/visas), destination weddings & MICE (/events), Mumbai to Malabar Food Express franchise (/franchise).
-6. Verified Offices & Contact (/contact): Vashi Navi Mumbai HQ (Haware Fantasia Business Park, Sector 30A — +91-9370528517), Mapusa Goa (+91 86258 07465), Dubai Al Barsha 1 (+971-555995260), Email: bookings@konkanarabiahospitalitygroup.com.
+6. Verified Offices & Contact (/contact): Vashi Navi Mumbai HQ (Haware Fantasia Business Park, Sector 30A — +91-9370528517), Mapusa Goa (+91 86258 07465), Dubai Al Barsha 1 (+971-555995260), Email: bookings@konkanarabiahospitalitygroup.com, Google Profile: https://share.google/a8ijJqcOW7aHD0F4I, LinkedIn: https://www.linkedin.com/in/konkanarabia-group-intl-3480493a7/.
 
 Rules:
 - Answer helpfully across any KonkanArabia division without inventing fake prices or fake availability.

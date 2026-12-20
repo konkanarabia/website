@@ -2,6 +2,8 @@
  * Schema.org JSON-LD Structured Data Generators for SEO
  */
 
+import { COMPANY_INFO } from './corporate-data';
+
 const BASE_URL = 'https://konkanarabiahospitalitygroup.com';
 const LOGO_URL = `${BASE_URL}/logo/KonkanArabia-New-Logo.webp`;
 
@@ -47,9 +49,11 @@ export function getOrganizationSchema() {
       { '@type': 'Country', name: 'United Arab Emirates' },
     ],
     sameAs: [
-      'https://www.instagram.com/konkanarabiaholidays',
-      'https://www.facebook.com/konkanarabiahospitalitygroup',
-      'https://www.youtube.com/@KonkanArabiaholiday',
+      COMPANY_INFO.socials.instagram,
+      COMPANY_INFO.socials.facebook,
+      COMPANY_INFO.socials.youtube,
+      COMPANY_INFO.socials.linkedin,
+      COMPANY_INFO.socials.google,
     ],
   };
 }

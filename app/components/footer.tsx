@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BrandName } from "@/components/BrandName";
-import { FacebookIcon, InstagramIcon, YoutubeIcon, WhatsAppIcon } from "./social-icons";
+import { FacebookIcon, InstagramIcon, YoutubeIcon, WhatsAppIcon, LinkedInIcon, GoogleIcon } from "./social-icons";
 import { COMPANY_INFO, LEGAL_POLICIES, OFFICE_LOCATIONS } from "@/lib/corporate-data";
 
 export default function Footer() {
@@ -70,6 +70,26 @@ export default function Footer() {
                   <WhatsAppIcon size={18} className="w-[18px] h-[18px]" />
                   <span>WhatsApp</span>
                 </a>
+                <Link
+                  href={COMPANY_INFO.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#0A66C2]/60 hover:shadow-sm px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all"
+                  title="LinkedIn"
+                >
+                  <LinkedInIcon size={18} className="w-[18px] h-[18px]" />
+                  <span>LinkedIn</span>
+                </Link>
+                <Link
+                  href={COMPANY_INFO.socials.google}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#4285F4]/60 hover:shadow-sm px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all"
+                  title="Google Profile"
+                >
+                  <GoogleIcon size={18} className="w-[18px] h-[18px]" />
+                  <span>Google Profile</span>
+                </Link>
               </div>
             </div>
           </div>
