@@ -11,12 +11,16 @@ export const FINANCE_GOVERNANCE = {
     firmName: 'CA Jayanti R. Kulkarni & Company',
     location: 'Kudal, Sindhudurg, Maharashtra, India',
     roles: 'Statutory & Financial Auditors, Corporate Affairs & Company Secretary',
+    logo: '/logo/ca-india-logo.webp',
+    logoAlt: 'CA India — Chartered Accountants',
     summary:
       'CA Jayanti R. Kulkarni & Company (Kudal, Sindhudurg, Maharashtra, India) — Statutory & Financial Auditors, Corporate Affairs, Company Secretary compliance, GST governance, and ROC filings.',
   },
   bankers: {
     name: 'State Bank of India',
     regions: 'Maharashtra & Goa',
+    logo: '/logo/sbi-logo.webp',
+    logoAlt: 'State Bank of India (SBI)',
     summary:
       'Our Bankers: State Bank of India (Maharashtra & Goa) — Official corporate banking partner supporting NEFT/RTGS settlements, B2B travel accounts, and domestic/international remittances.',
   },

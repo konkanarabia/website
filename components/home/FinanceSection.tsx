@@ -1,9 +1,70 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CreditCard, Landmark, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CreditCard, Landmark } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PartnerLogoImage } from '@/components/shared/PartnerLogoImage';
 import { FINANCE_GOVERNANCE } from '@/lib/corporate-data';
 import { PAYMENT_OPTIONS } from '@/lib/payment-methods';
+
+const GOVERNANCE_HIGHLIGHTS = [
+  {
+    key: 'auditors',
+    logo: FINANCE_GOVERNANCE.auditors.logo,
+    logoAlt: FINANCE_GOVERNANCE.auditors.logoAlt,
+    title: FINANCE_GOVERNANCE.auditors.firmName,
+    compactMeta: `Statutory Auditors · ${FINANCE_GOVERNANCE.auditors.location}`,
+    fullMeta: `${FINANCE_GOVERNANCE.auditors.roles} · ${FINANCE_GOVERNANCE.auditors.location}`,
+  },
+  {
+    key: 'bankers',
+    logo: FINANCE_GOVERNANCE.bankers.logo,
+    logoAlt: FINANCE_GOVERNANCE.bankers.logoAlt,
+    title: `Our Bankers — ${FINANCE_GOVERNANCE.bankers.name}`,
+    compactMeta: FINANCE_GOVERNANCE.bankers.regions,
+    fullMeta: `Official Corporate Banking (${FINANCE_GOVERNANCE.bankers.regions})`,
+  },
+] as const;
+
+function GovernanceCards({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className={compact ? 'grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1' : 'grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm'}>
+      {GOVERNANCE_HIGHLIGHTS.map((item) => (
+        <div
+          key={item.key}
+          className={
+            compact
+              ? 'rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3 space-y-2'
+              : 'rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-2.5'
+          }
+        >
+          <div
+            className={
+              compact
+                ? 'h-10 w-20 rounded-xl bg-white border border-slate-200/80 px-2 py-1 flex items-center justify-center'
+                : 'h-11 w-24 rounded-xl bg-white border border-slate-200 px-2 py-1 flex items-center justify-center'
+            }
+          >
+            <Image
+              src={item.logo}
+              alt={item.logoAlt}
+              width={compact ? 72 : 88}
+              height={compact ? 32 : 36}
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <div className={compact ? undefined : 'space-y-1'}>
+            <p className={compact ? 'text-xs font-bold text-[#004e7c] leading-snug' : 'font-bold text-[#004e7c] leading-snug'}>
+              {item.title}
+            </p>
+            <p className={compact ? 'text-[11px] text-slate-600' : 'text-xs text-slate-600 leading-relaxed'}>
+              {compact ? item.compactMeta : item.fullMeta}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /**
  * Homepage & /finance Section: Payment Options & (in full mode) Bank & Finance Advisors.
@@ -27,10 +88,9 @@ export default function FinanceSection({ compact = false }: { compact?: boolean 
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Encrypted Razorpay links supporting Mastercard, Visa, Diners Club, American Express,
-                Credit Card EMI options, and GST billing. Our Bankers:{' '}
-                <strong className="text-slate-800">{FINANCE_GOVERNANCE.bankers.name}</strong> (
-                {FINANCE_GOVERNANCE.bankers.regions}).
+                Credit Card EMI options, and GST billing.
               </p>
+              <GovernanceCards compact />
             </div>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 shrink-0">
@@ -167,27 +227,7 @@ export default function FinanceSection({ compact = false }: { compact?: boolean 
                 {FINANCE_GOVERNANCE.bankers.regions}.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-1">
-                  <div className="flex items-center gap-2 font-bold text-[#004e7c]">
-                    <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-                    <span>{FINANCE_GOVERNANCE.auditors.firmName}</span>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {FINANCE_GOVERNANCE.auditors.roles} · {FINANCE_GOVERNANCE.auditors.location}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-1">
-                  <div className="flex items-center gap-2 font-bold text-[#004e7c]">
-                    <Landmark className="h-4 w-4 text-amber-600 shrink-0" />
-                    <span>Our Bankers — {FINANCE_GOVERNANCE.bankers.name}</span>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Official Corporate Banking ({FINANCE_GOVERNANCE.bankers.regions})
-                  </p>
-                </div>
-              </div>
+              <GovernanceCards />
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">

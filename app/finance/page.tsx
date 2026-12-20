@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -30,19 +31,28 @@ const FINANCE_STATUTORY = STATUTORY_REGISTRATIONS.filter((item) =>
 
 const FINANCE_DESKS = [
   {
-    role: FINANCE_GOVERNANCE.auditors.roles,
+    role: FINANCE_GOVERNANCE.auditors.firmName,
+    subtitle: FINANCE_GOVERNANCE.auditors.roles,
     scope: FINANCE_GOVERNANCE.auditors.summary,
     status: FINANCE_GOVERNANCE.auditors.location,
+    logo: FINANCE_GOVERNANCE.auditors.logo,
+    logoAlt: FINANCE_GOVERNANCE.auditors.logoAlt,
   },
   {
     role: `Our Bankers — ${FINANCE_GOVERNANCE.bankers.name}`,
+    subtitle: `Official Corporate Banking (${FINANCE_GOVERNANCE.bankers.regions})`,
     scope: FINANCE_GOVERNANCE.bankers.summary,
     status: `${FINANCE_GOVERNANCE.bankers.regions} · Verified beneficiary details issued directly on official proforma invoices.`,
+    logo: FINANCE_GOVERNANCE.bankers.logo,
+    logoAlt: FINANCE_GOVERNANCE.bankers.logoAlt,
   },
   {
     role: 'Franchise & Expansion Finance Desk',
+    subtitle: 'Business Development & Capital Structuring',
     scope: 'Unit economics review, franchisee capital structuring, and cross-border joint-venture coordination.',
     status: 'Coordinated via Navi Mumbai HQ Finance & Business Development Desk.',
+    logo: null,
+    logoAlt: '',
   },
 ] as const;
 
@@ -169,10 +179,27 @@ export default function FinancePage() {
                 className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-7 space-y-4 flex flex-col justify-between"
               >
                 <div className="space-y-3">
-                  <div className="h-11 w-11 rounded-2xl bg-[#004e7c]/10 text-[#004e7c] flex items-center justify-center">
-                    <Landmark className="h-5 w-5" />
+                  {advisor.logo ? (
+                    <div className="h-14 w-28 rounded-2xl border border-slate-200/80 bg-white px-2.5 py-1.5 flex items-center justify-center shadow-2xs">
+                      <Image
+                        src={advisor.logo}
+                        alt={advisor.logoAlt}
+                        width={104}
+                        height={44}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <div className="h-14 w-14 rounded-2xl bg-[#004e7c]/10 text-[#004e7c] flex items-center justify-center">
+                      <Landmark className="h-6 w-6" />
+                    </div>
+                  )}
+                  <div className="space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#0066a1]">
+                      {advisor.subtitle}
+                    </p>
+                    <h3 className="text-lg font-serif font-bold text-slate-900">{advisor.role}</h3>
                   </div>
-                  <h3 className="text-lg font-serif font-bold text-slate-900">{advisor.role}</h3>
                   <p className="text-sm text-slate-600 leading-relaxed">{advisor.scope}</p>
                 </div>
                 <p className="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs font-medium text-slate-600">
