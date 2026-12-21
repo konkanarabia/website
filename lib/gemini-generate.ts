@@ -9,12 +9,12 @@ export function getGeminiClient(): GoogleGenAI | null {
   return genAiClient;
 }
 
-/** Comma-separated override, e.g. `gemini-2.0-flash,gemini-2.5-flash` */
+/** Comma-separated override, e.g. `gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-4-hydrogen` */
 export function geminiModelCandidates(): string[] {
   const fromEnv =
     process.env.GEMINI_MODELS?.split(',').map((s) => s.trim()).filter(Boolean) ?? [];
   if (fromEnv.length > 0) return fromEnv;
-  return ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+  return ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-4-hydrogen'];
 }
 
 function extractModelText(response: unknown): string {
