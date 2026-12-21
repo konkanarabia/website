@@ -110,5 +110,12 @@ describe('i18n configuration & dictionary integrity', () => {
     expect(lookupStaticTranslation('Create Free Account', 'fr')).toBe('Créer un compte gratuit');
     expect(lookupStaticTranslation('Request Cancellation', 'he')).toBe('בקשת ביטול');
     expect(lookupStaticTranslation('cancellation requested', 'ru')).toBe('запрошена отмена');
+    // Partner Portal & Staff/Partner Login (Wave 4) phrases
+    expect(lookupStaticTranslation('Partner & Vendor Portal', 'es')).toBe('Portal de socios y proveedores');
+    expect(lookupStaticTranslation('Internal Employee Portal', 'hi')).toBe('आंतरिक कर्मचारी पोर्टल');
+    expect(lookupStaticTranslation('Compliance & Document Submission', 'fr')).toBe('Conformité et dépôt de documents');
+    expect(lookupStaticTranslation('Conversion Rate', 'de')).toBe('Konversionsrate');
+    expect(lookupStaticTranslation('Partner Performance Reports', 'ar')).toBe('تقارير أداء الشريك');
+    expect(lookupStaticTranslation('Publish Partner Service / Inventory', 'he')).toBe('פרסם שירות / מלאי שותף');
   });
 });

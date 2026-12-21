@@ -3,6 +3,7 @@ import PartnerService from '@/lib/models/PartnerService';
 import PartnerProfile from '@/lib/models/PartnerProfile';
 import { requirePortalRoles } from '@/lib/portal-auth';
 import PartnerServicesClient from '@/components/partner/PartnerServicesClient';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function PartnerServicesPage() {
   const user = await requirePortalRoles(['partner', 'admin']);
@@ -16,10 +17,10 @@ export default async function PartnerServicesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-          Service &amp; Inventory Management
+          <TranslatedText text="Service & Inventory Management" />
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          List room categories, fleet routes, restaurant offerings, or package allocations for contracting.
+          <TranslatedText text="List room categories, fleet routes, restaurant offerings, or package allocations for contracting." />
         </p>
       </div>
       <PartnerServicesClient

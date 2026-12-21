@@ -2,6 +2,7 @@ import dbConnect from '@/lib/mongodb';
 import PortalNotification from '@/lib/models/PortalNotification';
 import { requirePortalRoles } from '@/lib/portal-auth';
 import CustomerNotificationsClient from '@/components/portal/CustomerNotificationsClient';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function PartnerNotificationsPage() {
   const user = await requirePortalRoles(['partner', 'admin']);
@@ -15,10 +16,10 @@ export default async function PartnerNotificationsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-          Partner Notifications
+          <TranslatedText text="Partner Notifications" />
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          KYC status updates and enquiry assignment notices.
+          <TranslatedText text="KYC status updates and enquiry assignment notices." />
         </p>
       </div>
       <CustomerNotificationsClient initialItems={JSON.parse(JSON.stringify(items))} />

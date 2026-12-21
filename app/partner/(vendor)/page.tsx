@@ -8,6 +8,7 @@ import PartnerEnquiry from '@/lib/models/PartnerEnquiry';
 import PortalNotification from '@/lib/models/PortalNotification';
 import { requirePortalRoles } from '@/lib/portal-auth';
 import { Button } from '@/components/ui/button';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function PartnerDashboardPage() {
   const user = await requirePortalRoles(['partner', 'admin']);
@@ -34,18 +35,18 @@ export default async function PartnerDashboardPage() {
       <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
-            {(profile as any)?.partnerRef || 'Partner Desk'} • {(profile as any)?.partnerType || 'Vendor'}
+            {(profile as any)?.partnerRef || <TranslatedText text="Partner Desk" />} • <TranslatedText text={(profile as any)?.partnerType || 'Vendor'} />
           </p>
           <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-0.5">
             {(profile as any)?.companyName || user.name}
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Manage service inventory, KYC verification files, and bookings assigned by KonkanArabia Operations.
+            <TranslatedText text="Manage service inventory, KYC verification files, and bookings assigned by KonkanArabia Operations." />
           </p>
         </div>
         <Link href="/partner/services">
           <Button className="bg-[#004e7c] text-white font-bold rounded-xl">
-            Manage Services
+            <TranslatedText text="Manage Services" />
           </Button>
         </Link>
       </div>
@@ -58,8 +59,10 @@ export default async function PartnerDashboardPage() {
             className="bg-white rounded-2xl border border-slate-200/80 shadow-soft hover:shadow-lift p-5 flex items-center justify-between gap-3 transition-all"
           >
             <div>
-              <p className="text-xs font-bold uppercase text-slate-500">{c.label}</p>
-              <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">{c.value}</p>
+              <p className="text-xs font-bold uppercase text-slate-500"><TranslatedText text={c.label} /></p>
+              <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+                {typeof c.value === 'string' ? <TranslatedText text={c.value} /> : c.value}
+              </p>
             </div>
             <div className="h-11 w-11 rounded-2xl bg-[#004e7c]/10 text-[#004e7c] flex items-center justify-center shrink-0">
               <c.icon className="h-5 w-5" />

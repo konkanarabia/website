@@ -8,10 +8,13 @@ import PortalAuthFrame from '@/components/portal/PortalAuthFrame';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function PartnerLoginPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const tr = useTranslate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -31,11 +34,11 @@ export default function PartnerLoginPage() {
       if (!res.ok || !json.success) {
         throw new Error(json.error || 'Login failed');
       }
-      toast({ title: 'Partner Portal Unlocked', description: json.user.name });
+      toast({ title: tr('Partner Portal Unlocked'), description: json.user.name });
       router.push('/partner');
       router.refresh();
     } catch (err: any) {
-      setError(err?.message || 'Unable to sign in');
+      setError(err?.message || tr('Unable to sign in'));
     } finally {
       setLoading(false);
     }
@@ -55,7 +58,7 @@ export default function PartnerLoginPage() {
         )}
         <div className="space-y-1.5">
           <label htmlFor="prt-email" className="text-xs font-bold uppercase text-slate-600">
-            Partner Email
+            <TranslatedText text="Partner Email" />
           </label>
           <Input
             id="prt-email"
@@ -72,13 +75,13 @@ export default function PartnerLoginPage() {
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <label htmlFor="prt-password" className="text-xs font-bold uppercase text-slate-600">
-              Password
+              <TranslatedText text="Password" />
             </label>
             <Link
               href="/portal/forgot-password"
               className="text-xs font-semibold text-[#0066a1] hover:underline"
             >
-              Reset Password
+              <TranslatedText text="Reset Password" />
             </Link>
           </div>
           <Input
@@ -99,14 +102,14 @@ export default function PartnerLoginPage() {
           className="w-full bg-[#004e7c] hover:bg-[#003b5e] text-white font-bold h-11 rounded-xl"
         >
           {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <LogIn className="h-4 w-4 mr-2" />}
-          Sign In to Partner Desk
+          <TranslatedText text="Sign In to Partner Desk" />
         </Button>
       </form>
 
       <div className="pt-4 border-t border-slate-100 text-center text-xs text-slate-600">
-        New vendor or franchise applicant?{' '}
+        <TranslatedText text="New vendor or franchise applicant?" />{' '}
         <Link href="/partner/register" className="font-bold text-[#0066a1] hover:underline">
-          Register as Partner
+          <TranslatedText text="Register as Partner" />
         </Link>
       </div>
     </PortalAuthFrame>

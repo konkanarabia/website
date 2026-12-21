@@ -2,6 +2,7 @@ import dbConnect from '@/lib/mongodb';
 import PartnerProfile from '@/lib/models/PartnerProfile';
 import { requirePortalRoles } from '@/lib/portal-auth';
 import PartnerProfileClient from '@/components/partner/PartnerProfileClient';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function PartnerProfilePage() {
   const user = await requirePortalRoles(['partner', 'admin']);
@@ -24,10 +25,10 @@ export default async function PartnerProfilePage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-          Partner Profile Management
+          <TranslatedText text="Partner Profile Management" />
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Keep trade registration numbers, contact phone, and operating summary up to date.
+          <TranslatedText text="Keep trade registration numbers, contact phone, and operating summary up to date." />
         </p>
       </div>
       <PartnerProfileClient initialProfile={JSON.parse(JSON.stringify(initial))} />
