@@ -124,5 +124,12 @@ describe('i18n configuration & dictionary integrity', () => {
     expect(lookupStaticTranslation('Company Announcements', 'de')).toBe('Unternehmensankündigungen');
     expect(lookupStaticTranslation('Task Management', 'ar')).toBe('إدارة المهام');
     expect(lookupStaticTranslation('Internal Employee Directory', 'ru')).toBe('Внутренний справочник сотрудников');
+    // Wave 6: Partner Registration & Admin Core phrases
+    expect(lookupStaticTranslation('Executive Control Center', 'es')).toBe('Centro de control ejecutivo');
+    expect(lookupStaticTranslation('Security & Administrative Audit Logs', 'hi')).toBe('सुरक्षा और प्रशासनिक ऑडिट लॉग');
+    expect(lookupStaticTranslation('Translation & Multi-Language Manager', 'fr')).toBe('Gestionnaire de traductions et langues');
+    expect(lookupStaticTranslation('Partner & Vendor Registration', 'de')).toBe('Partner- & Anbieterregistrierung');
+    expect(lookupStaticTranslation('Website Settings & Governance', 'ar')).toBe('إعدادات الموقع والحوكمة');
+    expect(lookupStaticTranslation('Bookings, Invoices & Refund Management', 'he')).toBe('ניהול הזמנות, חשבוניות והחזרים');
   });
 });

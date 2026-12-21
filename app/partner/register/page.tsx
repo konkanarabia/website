@@ -7,6 +7,7 @@ import { ArrowLeft, CheckCircle2, FileUp, Loader2 } from 'lucide-react';
 import { BrandName } from '@/components/BrandName';
 import { LocaleSwitcher } from '@/components/locale-switcher';
 import TranslatedText from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -17,6 +18,7 @@ import { formatZodErrors } from '@/lib/validations';
 
 export default function PartnerRegisterPage() {
   const { toast } = useToast();
+  const tr = useTranslate();
   const [submitting, setSubmitting] = useState(false);
   const [partnerRef, setPartnerRef] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -44,7 +46,7 @@ export default function PartnerRegisterPage() {
       const errMap = formatZodErrors(parsed.error);
       setErrors(errMap);
       toast({
-        title: 'Please check partner application details',
+        title: tr('Please check partner application details'),
         description: Object.values(errMap)[0],
         variant: 'destructive',
       });
@@ -68,9 +70,9 @@ export default function PartnerRegisterPage() {
         throw new Error(json.error || 'Partner registration failed');
       }
       setPartnerRef(json.partnerRef);
-      toast({ title: 'Partner Application Submitted', description: `Ref: ${json.partnerRef}` });
+      toast({ title: tr('Partner Application Submitted'), description: `${tr('Ref:')} ${json.partnerRef}` });
     } catch (err: any) {
-      setErrors({ form: err?.message || 'Unable to register right now' });
+      setErrors({ form: err?.message || tr('Unable to register right now') });
     } finally {
       setSubmitting(false);
     }
@@ -109,26 +111,26 @@ export default function PartnerRegisterPage() {
               <TranslatedText text="Partner Onboarding Request Logged" />
             </h1>
             <p className="text-slate-700 max-w-lg mx-auto text-sm sm:text-base">
-              Your registration under <strong>{formData.partnerType}</strong> ({formData.companyName}) is queued for compliance &amp; KYC review by KonkanArabia Admin.
+              <TranslatedText text="Your registration under" /> <strong><TranslatedText text={formData.partnerType} /></strong> ({formData.companyName}) <TranslatedText text="is queued for compliance & KYC review by KonkanArabia Admin." />
             </p>
             <div className="inline-block bg-white border border-emerald-200 rounded-2xl px-6 py-3 text-sm">
-              Partner Reference: <strong className="font-mono text-[#004e7c]">{partnerRef}</strong>
+              <TranslatedText text="Partner Reference:" /> <strong className="font-mono text-[#004e7c]">{partnerRef}</strong>
             </div>
             <p className="text-xs text-slate-500">
-              Once Admin activates your account, sign in at <Link href="/partner/login" className="font-bold text-[#0066a1] underline">/partner/login</Link>.
+              <TranslatedText text="Once Admin activates your account, sign in at" /> <Link href="/partner/login" className="font-bold text-[#0066a1] underline">/partner/login</Link>.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-10 space-y-6" noValidate>
             <div className="border-b border-slate-100 pb-4">
               <span className="inline-block rounded-full bg-[#004e7c]/10 text-[#004e7c] px-3 py-1 text-xs font-bold uppercase tracking-wider">
-                Become a KonkanArabia Partner
+                <TranslatedText text="Become a KonkanArabia Partner" />
               </span>
               <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-2">
-                Partner &amp; Vendor Registration
+                <TranslatedText text="Partner & Vendor Registration" />
               </h1>
               <p className="text-sm text-slate-600 mt-1">
-                Open to Hotels, Resorts, Vehicle Owners, Drivers, Travel Agents, Restaurant Franchisees, Tourism Operators, and Business Partners.
+                <TranslatedText text="Open to Hotels, Resorts, Vehicle Owners, Drivers, Travel Agents, Restaurant Franchisees, Tourism Operators, and Business Partners." />
               </p>
             </div>
 
@@ -140,7 +142,7 @@ export default function PartnerRegisterPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-slate-500">Partner Category *</label>
+                <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Partner Category *" /></label>
                 <select
                   value={formData.partnerType}
                   onChange={(e) => setFormData({ ...formData, partnerType: e.target.value })}
@@ -148,23 +150,23 @@ export default function PartnerRegisterPage() {
                 >
                   {PARTNER_TYPES.map((pt) => (
                     <option key={pt} value={pt}>
-                      {pt}
+                      {tr(pt)}
                     </option>
                   ))}
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-slate-500">Business / Operator Name *</label>
+                <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Business / Operator Name *" /></label>
                 <Input
                   value={formData.companyName}
                   onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                  placeholder="Property, Fleet, Agency or Entity Name"
+                  placeholder={tr('Property, Fleet, Agency or Entity Name')}
                   className="h-11 rounded-xl"
                 />
                 {errors.companyName && <p className="text-xs text-red-600">{errors.companyName}</p>}
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-slate-500">Primary Contact Person *</label>
+                <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Primary Contact Person *" /></label>
                 <Input
                   value={formData.contactName}
                   onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
@@ -173,7 +175,7 @@ export default function PartnerRegisterPage() {
                 {errors.contactName && <p className="text-xs text-red-600">{errors.contactName}</p>}
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-slate-500">Business Email *</label>
+                <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Business Email *" /></label>
                 <Input
                   type="email"
                   value={formData.email}
@@ -183,7 +185,7 @@ export default function PartnerRegisterPage() {
                 {errors.email && <p className="text-xs text-red-600">{errors.email}</p>}
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-slate-500">Phone Number *</label>
+                <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Phone Number *" /></label>
                 <PhoneInput
                   id="prt-phone"
                   name="phone"
@@ -195,17 +197,17 @@ export default function PartnerRegisterPage() {
                 {errors.phone && <p className="text-xs text-red-600">{errors.phone}</p>}
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-slate-500">Operating City / State *</label>
+                <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Operating City / State *" /></label>
                 <Input
                   value={formData.city}
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                  placeholder="e.g., Mapusa Goa, Malvan, Dubai"
+                  placeholder={tr('e.g., Mapusa Goa, Malvan, Dubai')}
                   className="h-11 rounded-xl"
                 />
                 {errors.city && <p className="text-xs text-red-600">{errors.city}</p>}
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-slate-500">GSTIN / Trade / Commercial License (Optional)</label>
+                <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="GSTIN / Trade / Commercial License (Optional)" /></label>
                 <Input
                   value={formData.licenseOrGstNumber}
                   onChange={(e) => setFormData({ ...formData, licenseOrGstNumber: e.target.value })}
@@ -213,7 +215,7 @@ export default function PartnerRegisterPage() {
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-slate-500">Website URL (Optional)</label>
+                <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Website URL (Optional)" /></label>
                 <Input
                   value={formData.website}
                   onChange={(e) => setFormData({ ...formData, website: e.target.value })}
@@ -225,12 +227,12 @@ export default function PartnerRegisterPage() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-slate-500">Services / Inventory Overview *</label>
+              <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Services / Inventory Overview *" /></label>
               <Textarea
                 rows={3}
                 value={formData.summary}
                 onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
-                placeholder="Describe rooms count, commercial vehicle models, agency markets, or culinary expertise..."
+                placeholder={tr('Describe rooms count, commercial vehicle models, agency markets, or culinary expertise...')}
                 className="rounded-xl"
               />
               {errors.summary && <p className="text-xs text-red-600">{errors.summary}</p>}
@@ -240,8 +242,8 @@ export default function PartnerRegisterPage() {
               <div className="flex items-center gap-3 text-sm">
                 <FileUp className="h-5 w-5 text-[#0066a1]" />
                 <div>
-                  <p className="font-bold text-slate-800">Optional Initial KYC / Trade License (.pdf, .png, .jpg)</p>
-                  <p className="text-xs text-slate-500">Or submit KYC documents later after account approval (Max 4 MB)</p>
+                  <p className="font-bold text-slate-800"><TranslatedText text="Optional Initial KYC / Trade License (.pdf, .png, .jpg)" /></p>
+                  <p className="text-xs text-slate-500"><TranslatedText text="Or submit KYC documents later after account approval (Max 4 MB)" /></p>
                 </div>
               </div>
               <Input
@@ -254,18 +256,18 @@ export default function PartnerRegisterPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-slate-500">Portal Password *</label>
+                <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Portal Password *" /></label>
                 <Input
                   type="password"
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  placeholder="Min 8 chars, letters & numbers"
+                  placeholder={tr('Min 8 chars, letters & numbers')}
                   className="h-11 rounded-xl"
                 />
                 {errors.password && <p className="text-xs text-red-600">{errors.password}</p>}
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-slate-500">Confirm Password *</label>
+                <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Confirm Password *" /></label>
                 <Input
                   type="password"
                   value={formData.confirmPassword}
@@ -281,7 +283,7 @@ export default function PartnerRegisterPage() {
               disabled={submitting}
               className="w-full sm:w-auto bg-gradient-to-r from-[#D9411A] to-[#BF840E] text-white font-bold px-8 h-12 rounded-xl"
             >
-              {submitting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : 'Submit Partner Registration'}
+              {submitting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <TranslatedText text="Submit Partner Registration" />}
             </Button>
           </form>
         )}

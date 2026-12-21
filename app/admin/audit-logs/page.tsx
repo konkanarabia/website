@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Activity } from 'lucide-react';
 import { requireAdmin } from '@/lib/auth';
 import { getAuditLogsAdmin } from '@/app/actions/admin-hub';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,18 +37,17 @@ export default async function AdminAuditLogsPage({
         <div>
           <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
             <Activity className="h-6 w-6 text-blue-700" />
-            Security &amp; Administrative Audit Logs
+            <TranslatedText text="Security & Administrative Audit Logs" />
           </h1>
           <p className="text-sm text-gray-500 mt-1">
-            Immutable trail of administrative mutations, RBAC changes, financial updates, and
-            partner reviews.
+            <TranslatedText text="Immutable trail of administrative mutations, RBAC changes, financial updates, and partner reviews." />
           </p>
         </div>
         <Link
           href="/admin/overview"
           className="px-4 py-2 rounded-lg border border-gray-200 bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50"
         >
-          Back to Overview
+          <TranslatedText text="Back to Overview" />
         </Link>
       </div>
 
@@ -75,14 +75,14 @@ export default async function AdminAuditLogsPage({
           type="submit"
           className="px-4 py-2 rounded-lg bg-[#004e7c] text-white text-sm font-semibold hover:bg-[#003b5e]"
         >
-          Filter Logs
+          <TranslatedText text="Filter Logs" />
         </button>
         {(q || actionFilter) && (
           <Link
             href="/admin/audit-logs"
             className="px-4 py-2 rounded-lg border border-gray-200 text-sm text-gray-600 hover:bg-gray-50"
           >
-            Reset
+            <TranslatedText text="Reset" />
           </Link>
         )}
       </form>
@@ -92,18 +92,18 @@ export default async function AdminAuditLogsPage({
           <table className="w-full text-sm text-left">
             <thead className="bg-gray-50 text-xs uppercase text-gray-500">
               <tr>
-                <th className="px-5 py-3">Timestamp</th>
-                <th className="px-5 py-3">Actor Role</th>
-                <th className="px-5 py-3">Action</th>
-                <th className="px-5 py-3">Resource</th>
-                <th className="px-5 py-3">Summary</th>
+                <th className="px-5 py-3"><TranslatedText text="Timestamp" /></th>
+                <th className="px-5 py-3"><TranslatedText text="Actor Role" /></th>
+                <th className="px-5 py-3"><TranslatedText text="Action" /></th>
+                <th className="px-5 py-3"><TranslatedText text="Resource" /></th>
+                <th className="px-5 py-3"><TranslatedText text="Summary" /></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="px-5 py-8 text-center text-gray-500">
-                    No matching audit records found.
+                    <TranslatedText text="No matching audit records found." />
                   </td>
                 </tr>
               ) : (

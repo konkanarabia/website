@@ -1,6 +1,7 @@
 import { requireAdmin } from '@/lib/auth';
 import { getPartnersAndTicketsAdmin } from '@/app/actions/admin-hub';
 import AdminPartnersCrmClient from '@/components/admin/AdminPartnersCrmClient';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,11 +13,10 @@ export default async function AdminPartnersPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">
-          Partners, Vendor Compliance &amp; CRM Support
+          <TranslatedText text="Partners, Vendor Compliance & CRM Support" />
         </h1>
         <p className="text-sm text-gray-500 mt-1">
-          Approve vendor onboarding applications, dispatch customer enquiries to partners, and
-          respond to portal support tickets.
+          <TranslatedText text="Approve vendor onboarding applications, dispatch customer enquiries to partners, and respond to portal support tickets." />
         </p>
       </div>
       <AdminPartnersCrmClient

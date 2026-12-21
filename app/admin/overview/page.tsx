@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { requireAdmin } from '@/lib/auth';
 import { getAdminOverviewMetrics } from '@/app/actions/admin-hub';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export const dynamic = 'force-dynamic';
 
@@ -71,9 +72,9 @@ export default async function AdminOverviewPage() {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Executive Control Center</h1>
+          <h1 className="text-2xl font-bold text-gray-900"><TranslatedText text="Executive Control Center" /></h1>
           <p className="text-sm text-gray-500 mt-1">
-            Centralized KPIs, cross-portal administration, finance, CRM, and audit logs.
+            <TranslatedText text="Centralized KPIs, cross-portal administration, finance, CRM, and audit logs." />
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -81,13 +82,13 @@ export default async function AdminOverviewPage() {
             href="/admin?tab=enquiries"
             className="px-4 py-2 rounded-lg bg-[#004e7c] text-white text-sm font-semibold hover:bg-[#003b5e] transition-colors"
           >
-            View Enquiries Inbox
+            <TranslatedText text="View Enquiries Inbox" />
           </Link>
           <Link
             href="/admin/audit-logs"
             className="px-4 py-2 rounded-lg bg-white border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-50 transition-colors"
           >
-            Audit Logs
+            <TranslatedText text="Audit Logs" />
           </Link>
         </div>
       </div>
@@ -103,7 +104,7 @@ export default async function AdminOverviewPage() {
             >
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
-                  {c.label}
+                  <TranslatedText text={c.label} />
                 </span>
                 <span className={`p-2 rounded-lg ${c.tone}`}>
                   <Icon className="h-4 w-4" />
@@ -117,7 +118,7 @@ export default async function AdminOverviewPage() {
       </div>
 
       <section className="bg-white rounded-2xl border border-gray-200 p-6">
-        <h2 className="text-base font-bold text-gray-900 mb-4">Administration Modules</h2>
+        <h2 className="text-base font-bold text-gray-900 mb-4"><TranslatedText text="Administration Modules" /></h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {shortcuts.map((s) => {
             const Icon = s.icon;
@@ -128,7 +129,7 @@ export default async function AdminOverviewPage() {
                 className="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
               >
                 <Icon className="h-4 w-4 text-blue-700 shrink-0" />
-                <span className="text-sm font-semibold text-gray-800">{s.label}</span>
+                <span className="text-sm font-semibold text-gray-800"><TranslatedText text={s.label} /></span>
               </Link>
             );
           })}
@@ -137,27 +138,27 @@ export default async function AdminOverviewPage() {
 
       <section className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
         <div className="p-5 border-b border-gray-100 flex items-center justify-between">
-          <h2 className="text-base font-bold text-gray-900">Recent Administrative Activity</h2>
+          <h2 className="text-base font-bold text-gray-900"><TranslatedText text="Recent Administrative Activity" /></h2>
           <Link href="/admin/audit-logs" className="text-xs font-semibold text-blue-700 hover:underline">
-            View Full Audit Ledger
+            <TranslatedText text="View Full Audit Ledger" />
           </Link>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead className="bg-gray-50 text-xs uppercase text-gray-500">
               <tr>
-                <th className="px-5 py-3">Timestamp</th>
-                <th className="px-5 py-3">Actor</th>
-                <th className="px-5 py-3">Action</th>
-                <th className="px-5 py-3">Resource</th>
-                <th className="px-5 py-3">Summary</th>
+                <th className="px-5 py-3"><TranslatedText text="Timestamp" /></th>
+                <th className="px-5 py-3"><TranslatedText text="Actor" /></th>
+                <th className="px-5 py-3"><TranslatedText text="Action" /></th>
+                <th className="px-5 py-3"><TranslatedText text="Resource" /></th>
+                <th className="px-5 py-3"><TranslatedText text="Summary" /></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {metrics.recentAudits.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="px-5 py-8 text-center text-gray-500">
-                    No administrative actions recorded yet.
+                    <TranslatedText text="No administrative actions recorded yet." />
                   </td>
                 </tr>
               ) : (

@@ -17,6 +17,7 @@ import {
 } from '@/app/actions/translate';
 import { SUPPORTED_LOCALES } from '@/lib/i18n-config';
 import { TRANSLATIONS } from '@/lib/translations';
+import { TranslatedText } from '@/components/TranslatedText';
 import { toast } from 'sonner';
 
 const TARGET_LOCALES = SUPPORTED_LOCALES.filter((l) => l.lang !== 'en');
@@ -105,10 +106,10 @@ export default function TranslationsAdminPage() {
       <div>
         <h1 className="text-3xl font-bold text-gray-800 flex items-center gap-3">
           <Globe className="w-8 h-8 text-[#004e7c]" />
-          Translation &amp; Multi-Language Manager
+          <TranslatedText text="Translation & Multi-Language Manager" />
         </h1>
         <p className="text-gray-500 mt-1">
-          {staticKeyCount} static dictionary keys per language across 9 locales (including RTL Arabic &amp; Hebrew), plus MongoDB catalog cache.
+          {staticKeyCount} <TranslatedText text="static dictionary keys per language across 9 locales (including RTL Arabic & Hebrew), plus MongoDB catalog cache." />
         </p>
       </div>
 
@@ -120,7 +121,7 @@ export default function TranslationsAdminPage() {
               <Database className="w-7 h-7" />
             </div>
             <div>
-              <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">Total Cached Entries</p>
+              <p className="text-xs font-bold text-gray-500 uppercase tracking-wide"><TranslatedText text="Total Cached Entries" /></p>
               <h2 className="text-3xl font-black text-gray-800">
                 {loadingStats ? (
                   <Loader2 className="w-6 h-6 animate-spin text-gray-400" />
@@ -144,9 +145,9 @@ export default function TranslationsAdminPage() {
 
         <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between col-span-1 md:col-span-2 gap-4">
           <div>
-            <h3 className="font-bold text-gray-800 text-lg">Seed Dynamic Catalog Cache (Gemini)</h3>
+            <h3 className="font-bold text-gray-800 text-lg"><TranslatedText text="Seed Dynamic Catalog Cache (Gemini)" /></h3>
             <p className="text-sm text-gray-500 mt-1">
-              Pre-translate up to 30 uncached database catalog strings per click into MongoDB so public visitors load translations instantly without live AI calls.
+              <TranslatedText text="Pre-translate up to 30 uncached database catalog strings per click into MongoDB so public visitors load translations instantly without live AI calls." />
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -173,7 +174,7 @@ export default function TranslationsAdminPage() {
               className="bg-[#004e7c] hover:bg-[#003b5e] disabled:opacity-60 text-white px-4 py-2 rounded-lg font-semibold transition-colors flex items-center gap-2 text-sm"
             >
               {seeding ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-              <span>{seeding ? 'Translating...' : 'Seed Next 30'}</span>
+              <span><TranslatedText text={seeding ? 'Translating...' : 'Seed Next 30'} /></span>
             </button>
             <button
               type="button"
@@ -181,7 +182,7 @@ export default function TranslationsAdminPage() {
               className="ml-auto bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 px-4 py-2 rounded-lg font-semibold transition-colors flex items-center gap-2 text-sm"
             >
               <Trash2 className="w-4 h-4" />
-              <span>Clear Cache</span>
+              <span><TranslatedText text="Clear Cache" /></span>
             </button>
           </div>
         </div>
@@ -199,7 +200,7 @@ export default function TranslationsAdminPage() {
             </div>
             <p className="font-semibold text-gray-800 text-sm">{loc.name}</p>
             <p className="text-xs text-gray-500">
-              Cached DB entries: <strong className="text-gray-900">{stats?.byLocale?.[loc.lang] ?? 0}</strong>
+              <TranslatedText text="Cached DB entries:" /> <strong className="text-gray-900">{stats?.byLocale?.[loc.lang] ?? 0}</strong>
             </p>
           </div>
         ))}
@@ -210,7 +211,7 @@ export default function TranslationsAdminPage() {
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 space-y-4">
           <h3 className="font-bold text-gray-800 text-lg flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 text-green-500" />
-            Task Status
+            <TranslatedText text="Task Status" />
           </h3>
           <p className="text-gray-600 text-sm bg-gray-50 border border-gray-100 rounded-lg p-4 font-medium leading-relaxed">
             {runMessage}
@@ -220,7 +221,7 @@ export default function TranslationsAdminPage() {
 
       {/* Guide Card */}
       <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 rounded-xl p-6 shadow-sm">
-        <h3 className="font-bold text-blue-900 text-lg">How it works</h3>
+        <h3 className="font-bold text-blue-900 text-lg"><TranslatedText text="How it works" /></h3>
         <ul className="mt-3 space-y-2.5 text-blue-800 text-sm">
           <li className="flex items-start gap-2.5">
             <span className="font-bold text-blue-600 shrink-0">1.</span>
