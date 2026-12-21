@@ -102,5 +102,13 @@ describe('i18n configuration & dictionary integrity', () => {
     expect(lookupStaticTranslation('Users & Roles', 'de')).toBe('Benutzer & Rollen');
     expect(lookupStaticTranslation('Vehicle Rentals', 'pt')).toBe('Aluguel de veículos');
     expect(lookupStaticTranslation('Visa Processing', 'ar')).toBe('معالجة التأشيرات');
+    expect(lookupStaticTranslation('Destinations', 'de')).toBe('Reiseziele');
+    // Customer Portal (Wave 3) phrases
+    expect(lookupStaticTranslation('My Bookings & Trip History', 'es')).toBe('Mis reservas e historial de viajes');
+    expect(lookupStaticTranslation('Travel Documents Vault', 'hi')).toBe('यात्रा दस्तावेज़ वॉल्ट');
+    expect(lookupStaticTranslation('Invoices & Payment Status', 'ar')).toBe('الفواتير وحالة الدفع');
+    expect(lookupStaticTranslation('Create Free Account', 'fr')).toBe('Créer un compte gratuit');
+    expect(lookupStaticTranslation('Request Cancellation', 'he')).toBe('בקשת ביטול');
+    expect(lookupStaticTranslation('cancellation requested', 'ru')).toBe('запрошена отмена');
   });
 });

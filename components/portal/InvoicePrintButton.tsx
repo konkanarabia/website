@@ -2,6 +2,7 @@
 
 import { Printer } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default function InvoicePrintButton() {
   return (
@@ -11,7 +12,7 @@ export default function InvoicePrintButton() {
       className="bg-[#004e7c] text-white font-bold rounded-xl print:hidden"
     >
       <Printer className="h-4 w-4 mr-2" />
-      Print / Download PDF Invoice
+      <TranslatedText text="Print / Download PDF Invoice" />
     </Button>
   );
 }

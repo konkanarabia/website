@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Bell, CheckCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export interface NotificationRecord {
   _id: string;
@@ -49,12 +50,12 @@ export default function CustomerNotificationsClient({
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold text-slate-600">
-          {unreadCount} Unread Notification{unreadCount === 1 ? '' : 's'}
+          {unreadCount} <TranslatedText text={unreadCount === 1 ? 'Unread Notification' : 'Unread Notifications'} />
         </p>
         {unreadCount > 0 && (
           <Button size="sm" variant="outline" onClick={markAllRead} className="rounded-xl">
             <CheckCheck className="h-4 w-4 mr-1.5" />
-            Mark All Read
+            <TranslatedText text="Mark All Read" />
           </Button>
         )}
       </div>
@@ -62,7 +63,7 @@ export default function CustomerNotificationsClient({
       {items.length === 0 ? (
         <div className="bg-white rounded-3xl border border-slate-200/80 p-10 text-center space-y-2 text-slate-500">
           <Bell className="h-10 w-10 text-slate-300 mx-auto" />
-          <p className="font-semibold text-slate-700">No notifications right now.</p>
+          <p className="font-semibold text-slate-700"><TranslatedText text="No notifications right now." /></p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -81,13 +82,13 @@ export default function CustomerNotificationsClient({
                 <p className="text-sm text-slate-600">{n.message}</p>
                 {n.href && (
                   <Link href={n.href} className="inline-block text-xs font-bold text-[#0066a1] hover:underline pt-1">
-                    Open Details →
+                    <TranslatedText text="Open Details →" />
                   </Link>
                 )}
               </div>
               {!n.isRead && (
                 <Button size="sm" variant="ghost" onClick={() => markRead(n._id)} className="text-xs shrink-0">
-                  Mark Read
+                  <TranslatedText text="Mark Read" />
                 </Button>
               )}
             </div>

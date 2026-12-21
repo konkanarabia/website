@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export interface CustomerBookingRecord {
   _id: string;
@@ -30,6 +32,7 @@ export default function CustomerBookingsClient({
   initialBookings: CustomerBookingRecord[];
 }) {
   const { toast } = useToast();
+  const tr = useTranslate();
   const [bookings, setBookings] = useState<CustomerBookingRecord[]>(initialBookings);
   const [tab, setTab] = useState<'active' | 'history'>('active');
   const [creating, setCreating] = useState(false);
@@ -76,13 +79,13 @@ export default function CustomerBookingsClient({
         notes: '',
       });
       toast({
-        title: 'Booking Request Created',
-        description: `Reference ${json.booking.bookingRef}`,
+        title: tr('Booking Request Created'),
+        description: `${tr('Reference')} ${json.booking.bookingRef}`,
       });
     } catch (err: any) {
       toast({
-        title: 'Creation Failed',
-        description: err?.message || 'Error creating booking request',
+        title: tr('Creation Failed'),
+        description: err?.message || tr('Error creating booking request'),
         variant: 'destructive',
       });
     } finally {
@@ -101,7 +104,7 @@ export default function CustomerBookingsClient({
       setBookings((prev) =>
         prev.map((b) => (b._id === id ? { ...b, status: json.status } : b)),
       );
-      toast({ title: 'Booking status updated', description: json.status });
+      toast({ title: tr('Booking status updated'), description: tr(String(json.status).replace('_', ' ')) });
     }
   };
 
@@ -118,7 +121,7 @@ export default function CustomerBookingsClient({
                 : 'bg-white border border-slate-200 text-slate-700'
             }`}
           >
-            Active &amp; Upcoming ({activeList.length})
+            <TranslatedText text="Active & Upcoming" /> ({activeList.length})
           </button>
           <button
             type="button"
@@ -129,56 +132,58 @@ export default function CustomerBookingsClient({
                 : 'bg-white border border-slate-200 text-slate-700'
             }`}
           >
-            Booking History ({historyList.length})
+            <TranslatedText text="Booking History" /> ({historyList.length})
           </button>
         </div>
 
         <Button onClick={() => setFormOpen((p) => !p)} className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl">
           <Plus className="h-4 w-4 mr-1.5" />
-          New Booking Request
+          <TranslatedText text="New Booking Request" />
         </Button>
       </div>
 
       {formOpen && (
         <form onSubmit={handleCreateBooking} className="bg-white rounded-3xl border border-slate-200 shadow-soft p-6 space-y-4">
-          <h2 className="text-lg font-serif font-bold text-slate-900">Create New Booking Request</h2>
+          <h2 className="text-lg font-serif font-bold text-slate-900">
+            <TranslatedText text="Create New Booking Request" />
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-slate-500">Division</label>
+              <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Division" /></label>
               <select
                 value={formData.division}
                 onChange={(e) => setFormData({ ...formData, division: e.target.value })}
                 className="w-full h-11 rounded-xl border border-slate-200 px-3 text-sm bg-white"
               >
-                <option value="holiday">Holidays &amp; Tours</option>
-                <option value="hospitality">Hotels &amp; Resorts</option>
-                <option value="pednecar">PedneCar Taxi / Fleet</option>
-                <option value="visa">Visa Assistance</option>
-                <option value="event">Events &amp; Weddings</option>
-                <option value="restaurant">Restaurants &amp; Dining</option>
+                <option value="holiday">{tr('Holidays & Tours')}</option>
+                <option value="hospitality">{tr('Hotels & Resorts')}</option>
+                <option value="pednecar">{tr('PedneCar Taxi / Fleet')}</option>
+                <option value="visa">{tr('Visa Assistance')}</option>
+                <option value="event">{tr('Events & Weddings')}</option>
+                <option value="restaurant">{tr('Restaurants & Dining')}</option>
               </select>
             </div>
             <div className="space-y-1 md:col-span-2">
-              <label className="text-xs font-bold uppercase text-slate-500">Package / Property / Service Name *</label>
+              <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Package / Property / Service Name *" /></label>
               <Input
                 value={formData.itemTitle}
                 onChange={(e) => setFormData({ ...formData, itemTitle: e.target.value })}
                 required
-                placeholder="e.g., Dubai 5N Luxury Package / La Casa Royale / MOPA Airport Transfer"
+                placeholder={tr('e.g., Dubai 5N Luxury Package / La Casa Royale / MOPA Airport Transfer')}
                 className="h-11 rounded-xl"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-slate-500">Destination / City</label>
+              <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Destination / City" /></label>
               <Input
                 value={formData.destination}
                 onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
-                placeholder="e.g., Goa, Dubai, Malvan"
+                placeholder={tr('e.g., Goa, Dubai, Malvan')}
                 className="h-11 rounded-xl"
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-slate-500">Start Date *</label>
+              <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Start Date *" /></label>
               <Input
                 type="date"
                 required
@@ -188,7 +193,7 @@ export default function CustomerBookingsClient({
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-slate-500">Travelers *</label>
+              <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Travelers *" /></label>
               <Input
                 type="number"
                 min={1}
@@ -200,22 +205,22 @@ export default function CustomerBookingsClient({
             </div>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-bold uppercase text-slate-500">Notes</label>
+            <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Notes" /></label>
             <Textarea
               rows={2}
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              placeholder="Room preferences, pickup flight details, meal requests..."
+              placeholder={tr('Room preferences, pickup flight details, meal requests...')}
               className="rounded-xl"
             />
           </div>
           <div className="flex gap-2">
             <Button type="submit" disabled={creating} className="bg-[#004e7c] text-white font-bold rounded-xl">
               {creating ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-              Submit Request
+              <TranslatedText text="Submit Request" />
             </Button>
             <Button type="button" variant="outline" onClick={() => setFormOpen(false)} className="rounded-xl">
-              Cancel
+              <TranslatedText text="Cancel" />
             </Button>
           </div>
         </form>
@@ -224,8 +229,8 @@ export default function CustomerBookingsClient({
       {displayed.length === 0 ? (
         <div className="bg-white rounded-3xl border border-slate-200/80 p-10 text-center space-y-2 text-slate-500">
           <Calendar className="h-10 w-10 mx-auto text-slate-300" />
-          <p className="font-semibold text-slate-700">No bookings in this view yet.</p>
-          <p className="text-xs">Click &ldquo;New Booking Request&rdquo; above to log a trip or stay with our desk.</p>
+          <p className="font-semibold text-slate-700"><TranslatedText text="No bookings in this view yet." /></p>
+          <p className="text-xs"><TranslatedText text={'Click "New Booking Request" above to log a trip or stay with our desk.'} /></p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -235,19 +240,19 @@ export default function CustomerBookingsClient({
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="font-mono font-bold text-[#004e7c]">{b.bookingRef}</span>
                   <span className="rounded-full bg-slate-100 text-slate-700 px-2.5 py-0.5 font-semibold uppercase">
-                    {b.division}
+                    <TranslatedText text={b.division} />
                   </span>
                   <span className="rounded-full bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 font-bold uppercase">
-                    {b.status.replace('_', ' ')}
+                    <TranslatedText text={b.status.replace('_', ' ')} />
                   </span>
                   <span className="rounded-full bg-sky-50 text-[#0066a1] px-2.5 py-0.5 font-bold uppercase">
-                    Payment: {b.paymentStatus.replace('_', ' ')}
+                    <TranslatedText text="Payment:" /> <TranslatedText text={b.paymentStatus.replace('_', ' ')} />
                   </span>
                 </div>
                 <h3 className="text-lg font-serif font-bold text-slate-900">{b.itemTitle}</h3>
                 <p className="text-sm text-slate-600">
-                  Start: <strong>{b.startDate}</strong> {b.endDate ? `→ ${b.endDate}` : ''} • Guests: <strong>{b.travelers}</strong>
-                  {b.totalAmountINR > 0 && ` • Quote: ₹${b.totalAmountINR.toLocaleString('en-IN')}`}
+                  <TranslatedText text="Start:" /> <strong>{b.startDate}</strong> {b.endDate ? `→ ${b.endDate}` : ''} • <TranslatedText text="Guests:" /> <strong>{b.travelers}</strong>
+                  {b.totalAmountINR > 0 && <> • <TranslatedText text="Quote:" /> ₹{b.totalAmountINR.toLocaleString('en-IN')}</>}
                 </p>
               </div>
               {['requested', 'quoted', 'confirmed'].includes(b.status) && (
@@ -259,7 +264,7 @@ export default function CustomerBookingsClient({
                   className="text-red-600 border-red-200 hover:bg-red-50 rounded-xl shrink-0"
                 >
                   <XCircle className="h-4 w-4 mr-1.5" />
-                  Request Cancellation
+                  <TranslatedText text="Request Cancellation" />
                 </Button>
               )}
             </div>

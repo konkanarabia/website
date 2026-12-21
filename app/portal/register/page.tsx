@@ -11,10 +11,13 @@ import { PhoneInput } from '@/components/ui/phone-input';
 import { useToast } from '@/components/ui/use-toast';
 import { portalRegisterSchema } from '@/lib/portal-validations';
 import { formatZodErrors } from '@/lib/validations';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function CustomerRegisterPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const tr = useTranslate();
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -50,11 +53,11 @@ export default function CustomerRegisterPage() {
         throw new Error(json.error || 'Registration failed');
       }
 
-      toast({ title: 'Account Created', description: 'Welcome to KonkanArabia Customer Portal.' });
+      toast({ title: tr('Account Created'), description: tr('Welcome to KonkanArabia Customer Portal.') });
       router.push('/portal');
       router.refresh();
     } catch (err: any) {
-      setErrors({ form: err?.message || 'Unable to register right now.' });
+      setErrors({ form: err?.message || tr('Unable to register right now.') });
     } finally {
       setLoading(false);
     }
@@ -73,17 +76,17 @@ export default function CustomerRegisterPage() {
           </div>
         )}
         <div className="space-y-1">
-          <label className="text-xs font-bold uppercase text-slate-600">Full Name *</label>
+          <label className="text-xs font-bold uppercase text-slate-600"><TranslatedText text="Full Name *" /></label>
           <Input
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            placeholder="Your full name"
+            placeholder={tr('Your full name')}
             className="h-11 rounded-xl"
           />
           {errors.name && <p className="text-xs text-red-600">{errors.name}</p>}
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-bold uppercase text-slate-600">Email *</label>
+          <label className="text-xs font-bold uppercase text-slate-600"><TranslatedText text="Email *" /></label>
           <Input
             type="email"
             value={formData.email}
@@ -94,7 +97,7 @@ export default function CustomerRegisterPage() {
           {errors.email && <p className="text-xs text-red-600">{errors.email}</p>}
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-bold uppercase text-slate-600">Phone (Optional)</label>
+          <label className="text-xs font-bold uppercase text-slate-600"><TranslatedText text="Phone (Optional)" /></label>
           <PhoneInput
             id="reg-phone"
             name="phone"
@@ -107,16 +110,16 @@ export default function CustomerRegisterPage() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="text-xs font-bold uppercase text-slate-600">City</label>
+            <label className="text-xs font-bold uppercase text-slate-600"><TranslatedText text="City" /></label>
             <Input
               value={formData.city}
               onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-              placeholder="Mumbai / Dubai"
+              placeholder={tr('Mumbai / Dubai')}
               className="h-11 rounded-xl"
             />
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-bold uppercase text-slate-600">Country</label>
+            <label className="text-xs font-bold uppercase text-slate-600"><TranslatedText text="Country" /></label>
             <Input
               value={formData.country}
               onChange={(e) => setFormData({ ...formData, country: e.target.value })}
@@ -125,23 +128,23 @@ export default function CustomerRegisterPage() {
           </div>
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-bold uppercase text-slate-600">Password *</label>
+          <label className="text-xs font-bold uppercase text-slate-600"><TranslatedText text="Password *" /></label>
           <Input
             type="password"
             value={formData.password}
             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-            placeholder="Min 8 chars, letters & numbers"
+            placeholder={tr('Min 8 chars, letters & numbers')}
             className="h-11 rounded-xl"
           />
           {errors.password && <p className="text-xs text-red-600">{errors.password}</p>}
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-bold uppercase text-slate-600">Confirm Password *</label>
+          <label className="text-xs font-bold uppercase text-slate-600"><TranslatedText text="Confirm Password *" /></label>
           <Input
             type="password"
             value={formData.confirmPassword}
             onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-            placeholder="Re-enter password"
+            placeholder={tr('Re-enter password')}
             className="h-11 rounded-xl"
           />
           {errors.confirmPassword && <p className="text-xs text-red-600">{errors.confirmPassword}</p>}
@@ -153,14 +156,14 @@ export default function CustomerRegisterPage() {
           className="w-full bg-gradient-to-r from-[#D9411A] to-[#BF840E] text-white font-bold h-11 rounded-xl"
         >
           {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <UserPlus className="h-4 w-4 mr-2" />}
-          Register &amp; Open Portal
+          <TranslatedText text="Register & Open Portal" />
         </Button>
       </form>
 
       <div className="pt-4 border-t border-slate-100 text-center text-xs text-slate-600">
-        Already have an account?{' '}
+        <TranslatedText text="Already have an account?" />{' '}
         <Link href="/portal/login" className="font-bold text-[#0066a1] hover:underline">
-          Sign In
+          <TranslatedText text="Sign In" />
         </Link>
       </div>
     </PortalAuthFrame>

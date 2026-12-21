@@ -7,8 +7,11 @@ import { CheckCircle2, Loader2 } from 'lucide-react';
 import PortalAuthFrame from '@/components/portal/PortalAuthFrame';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 function ResetPasswordInner() {
+  const tr = useTranslate();
   const searchParams = useSearchParams();
   const initialToken = searchParams.get('token') || '';
   const [token, setToken] = useState(initialToken);
@@ -34,7 +37,7 @@ function ResetPasswordInner() {
       }
       setDone(true);
     } catch (err: any) {
-      setError(err?.message || 'Reset failed');
+      setError(err?.message || tr('Reset failed'));
     } finally {
       setLoading(false);
     }
@@ -44,11 +47,11 @@ function ResetPasswordInner() {
     return (
       <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3">
         <CheckCircle2 className="h-10 w-10 text-emerald-600 mx-auto" />
-        <h2 className="font-bold text-slate-900">Password Updated</h2>
-        <p className="text-xs text-slate-600">All prior active sessions have been signed out for safety.</p>
+        <h2 className="font-bold text-slate-900"><TranslatedText text="Password Updated" /></h2>
+        <p className="text-xs text-slate-600"><TranslatedText text="All prior active sessions have been signed out for safety." /></p>
         <Link href="/portal/login">
           <Button className="bg-[#004e7c] text-white font-bold rounded-xl w-full mt-2">
-            Sign In With New Password
+            <TranslatedText text="Sign In With New Password" />
           </Button>
         </Link>
       </div>
@@ -64,29 +67,29 @@ function ResetPasswordInner() {
       )}
       {!initialToken && (
         <div className="space-y-1">
-          <label className="text-xs font-bold uppercase text-slate-600">Reset Token</label>
+          <label className="text-xs font-bold uppercase text-slate-600"><TranslatedText text="Reset Token" /></label>
           <Input
             value={token}
             onChange={(e) => setToken(e.target.value)}
             required
-            placeholder="Paste reset token"
+            placeholder={tr('Paste reset token')}
             className="h-11 rounded-xl font-mono text-xs"
           />
         </div>
       )}
       <div className="space-y-1">
-        <label className="text-xs font-bold uppercase text-slate-600">New Password</label>
+        <label className="text-xs font-bold uppercase text-slate-600"><TranslatedText text="New Password" /></label>
         <Input
           type="password"
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="Min 8 chars, letters & numbers"
+          placeholder={tr('Min 8 chars, letters & numbers')}
           className="h-11 rounded-xl"
         />
       </div>
       <div className="space-y-1">
-        <label className="text-xs font-bold uppercase text-slate-600">Confirm New Password</label>
+        <label className="text-xs font-bold uppercase text-slate-600"><TranslatedText text="Confirm New Password" /></label>
         <Input
           type="password"
           required
@@ -96,7 +99,7 @@ function ResetPasswordInner() {
         />
       </div>
       <Button type="submit" disabled={loading} className="w-full bg-[#004e7c] text-white font-bold h-11 rounded-xl">
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Update Password'}
+        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <TranslatedText text="Update Password" />}
       </Button>
     </form>
   );
@@ -109,7 +112,7 @@ export default function ResetPasswordPage() {
       title="Set New Password"
       subtitle="Choose a strong password for your KonkanArabia account."
     >
-      <Suspense fallback={<div className="text-center text-sm text-slate-500">Loading reset form...</div>}>
+      <Suspense fallback={<div className="text-center text-sm text-slate-500"><TranslatedText text="Loading reset form..." /></div>}>
         <ResetPasswordInner />
       </Suspense>
     </PortalAuthFrame>

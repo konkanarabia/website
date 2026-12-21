@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { PhoneInput } from '@/components/ui/phone-input';
 import { useToast } from '@/components/ui/use-toast';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function CustomerProfileClient({
   initialUser,
@@ -20,6 +22,7 @@ export default function CustomerProfileClient({
   };
 }) {
   const { toast } = useToast();
+  const tr = useTranslate();
   const [saving, setSaving] = useState(false);
   const [formData, setFormData] = useState({
     name: initialUser.name,
@@ -42,11 +45,11 @@ export default function CustomerProfileClient({
       if (!res.ok || !json.success) {
         throw new Error(json.error || 'Could not update profile');
       }
-      toast({ title: 'Profile updated successfully' });
+      toast({ title: tr('Profile updated successfully') });
     } catch (err: any) {
       toast({
-        title: 'Update Failed',
-        description: err?.message || 'Error saving profile',
+        title: tr('Update Failed'),
+        description: err?.message || tr('Error saving profile'),
         variant: 'destructive',
       });
     } finally {
@@ -58,11 +61,11 @@ export default function CustomerProfileClient({
     <form onSubmit={handleSave} className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 space-y-5 max-w-2xl">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5 sm:col-span-2">
-          <label className="text-xs font-bold uppercase text-slate-500">Email (Account Login)</label>
+          <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Email (Account Login)" /></label>
           <Input value={initialUser.email} disabled className="h-11 rounded-xl bg-slate-100" />
         </div>
         <div className="space-y-1.5 sm:col-span-2">
-          <label className="text-xs font-bold uppercase text-slate-500">Full Name *</label>
+          <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Full Name *" /></label>
           <Input
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -71,7 +74,7 @@ export default function CustomerProfileClient({
           />
         </div>
         <div className="space-y-1.5 sm:col-span-2">
-          <label className="text-xs font-bold uppercase text-slate-500">Phone</label>
+          <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Phone" /></label>
           <PhoneInput
             id="profile-phone"
             name="phone"
@@ -81,7 +84,7 @@ export default function CustomerProfileClient({
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-bold uppercase text-slate-500">City</label>
+          <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="City" /></label>
           <Input
             value={formData.city}
             onChange={(e) => setFormData({ ...formData, city: e.target.value })}
@@ -89,7 +92,7 @@ export default function CustomerProfileClient({
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-xs font-bold uppercase text-slate-500">Country</label>
+          <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Country" /></label>
           <Input
             value={formData.country}
             onChange={(e) => setFormData({ ...formData, country: e.target.value })}
@@ -97,7 +100,7 @@ export default function CustomerProfileClient({
           />
         </div>
         <div className="space-y-1.5 sm:col-span-2">
-          <label className="text-xs font-bold uppercase text-slate-500">Preferred Quote Currency</label>
+          <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Preferred Quote Currency" /></label>
           <select
             value={formData.preferredCurrency}
             onChange={(e) => setFormData({ ...formData, preferredCurrency: e.target.value })}
@@ -114,7 +117,7 @@ export default function CustomerProfileClient({
 
       <Button type="submit" disabled={saving} className="bg-[#004e7c] text-white font-bold rounded-xl px-6 h-11">
         {saving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
-        Save Changes
+        <TranslatedText text="Save Changes" />
       </Button>
     </form>
   );

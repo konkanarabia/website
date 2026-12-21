@@ -16,6 +16,7 @@ import PortalNotification from '@/lib/models/PortalNotification';
 import SupportTicket from '@/lib/models/SupportTicket';
 import { requireCustomerPortalUser } from '@/lib/portal-auth';
 import { Button } from '@/components/ui/button';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function CustomerDashboardPage() {
   const user = await requireCustomerPortalUser();
@@ -45,18 +46,18 @@ export default async function CustomerDashboardPage() {
       <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
-            Traveler Account
+            <TranslatedText text="Traveler Account" />
           </p>
           <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-0.5">
-            Welcome back, {user.name}
+            <TranslatedText text="Welcome back" />, {user.name}
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Track itinerary quotes, upload passport/visa documents, view payment status, and manage support requests.
+            <TranslatedText text="Track itinerary quotes, upload passport/visa documents, view payment status, and manage support requests." />
           </p>
         </div>
         <Link href="/portal/bookings">
           <Button className="bg-[#004e7c] text-white font-bold rounded-xl">
-            Manage Bookings
+            <TranslatedText text="Manage Bookings" />
           </Button>
         </Link>
       </div>
@@ -69,7 +70,9 @@ export default async function CustomerDashboardPage() {
             className="bg-white rounded-2xl border border-slate-200/80 shadow-soft hover:shadow-lift p-5 flex items-center justify-between gap-3 transition-all"
           >
             <div>
-              <p className="text-xs font-bold uppercase text-slate-500">{c.label}</p>
+              <p className="text-xs font-bold uppercase text-slate-500">
+                <TranslatedText text={c.label} />
+              </p>
               <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">{c.value}</p>
             </div>
             <div className="h-11 w-11 rounded-2xl bg-[#004e7c]/10 text-[#004e7c] flex items-center justify-center shrink-0">
@@ -81,18 +84,20 @@ export default async function CustomerDashboardPage() {
 
       <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-serif font-bold text-slate-900">Recent Bookings</h2>
+          <h2 className="text-xl font-serif font-bold text-slate-900">
+            <TranslatedText text="Recent Bookings" />
+          </h2>
           <Link href="/portal/bookings" className="text-xs font-bold text-[#0066a1] hover:underline">
-            View All →
+            <TranslatedText text="View All →" />
           </Link>
         </div>
         {bookings.length === 0 ? (
           <p className="text-sm text-slate-500">
-            No bookings logged under your account yet. Start from{' '}
+            <TranslatedText text="No bookings logged under your account yet. Start from" />{' '}
             <Link href="/destinations" className="text-[#0066a1] font-semibold underline">
-              Holiday Packages
+              <TranslatedText text="Holiday Packages" />
             </Link>{' '}
-            or create a direct request inside My Bookings.
+            <TranslatedText text="or create a direct request inside My Bookings." />
           </p>
         ) : (
           <div className="divide-y divide-slate-100">
@@ -103,10 +108,12 @@ export default async function CustomerDashboardPage() {
                     {b.bookingRef}
                   </span>
                   <span className="font-bold text-slate-900">{b.itemTitle}</span>
-                  <p className="text-xs text-slate-500">Start Date: {b.startDate}</p>
+                  <p className="text-xs text-slate-500">
+                    <TranslatedText text="Start Date:" /> {b.startDate}
+                  </p>
                 </div>
                 <span className="rounded-full bg-amber-50 text-amber-800 border border-amber-200 px-3 py-0.5 text-xs font-bold uppercase">
-                  {String(b.status).replace('_', ' ')}
+                  <TranslatedText text={String(b.status).replace('_', ' ')} />
                 </span>
               </div>
             ))}

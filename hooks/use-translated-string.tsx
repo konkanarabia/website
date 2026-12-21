@@ -1,9 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n-provider";
 import { lookupStaticTranslation } from "@/lib/translations";
 import { fetchCachedTranslation } from "@/components/TranslatedText";
+
+/**
+ * Synchronous translator for client-side attributes (placeholders, options, toasts, maps)
+ * backed by the merged core dictionary and lazy-loaded language packs.
+ */
+export function useTranslate(): (text: string) => string {
+  const { lang, packVersion } = useI18n();
+  return useCallback(
+    (text: string) => {
+      if (lang === "en" || !text || packVersion < 0) return text;
+      return lookupStaticTranslation(text, lang) ?? text;
+    },
+    [lang, packVersion],
+  );
+}
 
 export function useTranslatedString(text: string): string {
   const { locale, lang, packReady, packVersion } = useI18n();

@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { Bookmark, Trash2, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export interface SavedItemRecord {
   _id: string;
@@ -23,6 +25,7 @@ export default function CustomerSavedClient({
   initialItems: SavedItemRecord[];
 }) {
   const { toast } = useToast();
+  const tr = useTranslate();
   const [items, setItems] = useState<SavedItemRecord[]>(initialItems);
 
   const handleRemove = async (id: string) => {
@@ -31,7 +34,7 @@ export default function CustomerSavedClient({
     });
     if (res.ok) {
       setItems((prev) => prev.filter((i) => i._id !== id));
-      toast({ title: 'Removed from saved list' });
+      toast({ title: tr('Removed from saved list') });
     }
   };
 
@@ -39,16 +42,16 @@ export default function CustomerSavedClient({
     return (
       <div className="bg-white rounded-3xl border border-slate-200/80 p-12 text-center space-y-4">
         <Bookmark className="h-10 w-10 text-slate-300 mx-auto" />
-        <h2 className="text-xl font-serif font-bold text-slate-900">No Saved Destinations or Packages Yet</h2>
+        <h2 className="text-xl font-serif font-bold text-slate-900"><TranslatedText text="No Saved Destinations or Packages Yet" /></h2>
         <p className="text-sm text-slate-600 max-w-md mx-auto">
-          Browse our domestic &amp; international packages or hospitality stays and click &ldquo;Save to My Account&rdquo; to shortlist itineraries here.
+          <TranslatedText text={'Browse our domestic & international packages or hospitality stays and click "Save to My Account" to shortlist itineraries here.'} />
         </p>
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           <Link href="/destinations">
-            <Button className="bg-[#004e7c] text-white rounded-xl">Explore Holiday Packages</Button>
+            <Button className="bg-[#004e7c] text-white rounded-xl"><TranslatedText text="Explore Holiday Packages" /></Button>
           </Link>
           <Link href="/hospitality">
-            <Button variant="outline" className="rounded-xl">Explore Resorts</Button>
+            <Button variant="outline" className="rounded-xl"><TranslatedText text="Explore Resorts" /></Button>
           </Link>
         </div>
       </div>
@@ -76,7 +79,7 @@ export default function CustomerSavedClient({
           <div className="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
             <Link href={item.href}>
               <Button size="sm" variant="outline" className="rounded-xl">
-                <ExternalLink className="h-3.5 w-3.5 mr-1" /> View
+                <ExternalLink className="h-3.5 w-3.5 mr-1" /> <TranslatedText text="View" />
               </Button>
             </Link>
             <Button

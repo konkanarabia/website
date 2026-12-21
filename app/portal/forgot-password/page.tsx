@@ -6,8 +6,11 @@ import { Loader2, MailCheck } from 'lucide-react';
 import PortalAuthFrame from '@/components/portal/PortalAuthFrame';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function ForgotPasswordPage() {
+  const tr = useTranslate();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [sentMessage, setSentMessage] = useState('');
@@ -23,7 +26,7 @@ export default function ForgotPasswordPage() {
       });
       const json = await res.json();
       setSentMessage(
-        json.message || 'If an account matches that email, reset instructions were sent.',
+        json.message || tr('If an account matches that email, reset instructions were sent.'),
       );
     } finally {
       setLoading(false);
@@ -41,14 +44,14 @@ export default function ForgotPasswordPage() {
           <MailCheck className="h-9 w-9 text-emerald-600 mx-auto" />
           <p className="text-sm text-emerald-900 font-medium">{sentMessage}</p>
           <Link href="/portal/login" className="inline-block text-xs font-bold text-[#004e7c] hover:underline">
-            Return to Sign In
+            <TranslatedText text="Return to Sign In" />
           </Link>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
             <label htmlFor="reset-email" className="text-xs font-bold uppercase text-slate-600">
-              Registered Email
+              <TranslatedText text="Registered Email" />
             </label>
             <Input
               id="reset-email"
@@ -65,12 +68,12 @@ export default function ForgotPasswordPage() {
             disabled={loading}
             className="w-full bg-[#004e7c] text-white font-bold h-11 rounded-xl"
           >
-            {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : 'Send Recovery Link'}
+            {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <TranslatedText text="Send Recovery Link" />}
           </Button>
           <p className="text-center text-xs text-slate-600 pt-2">
-            Remembered your password?{' '}
+            <TranslatedText text="Remembered your password?" />{' '}
             <Link href="/portal/login" className="font-bold text-[#0066a1] hover:underline">
-              Back to Sign In
+              <TranslatedText text="Back to Sign In" />
             </Link>
           </p>
         </form>

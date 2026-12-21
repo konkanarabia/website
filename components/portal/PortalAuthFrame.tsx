@@ -67,7 +67,7 @@ export default function PortalAuthFrame({
       </main>
 
       <footer className="py-5 text-center text-xs text-slate-500">
-        KonkanArabia Hospitality &amp; Holiday Group • Role-Protected Portal Access
+        KonkanArabia Hospitality &amp; Holiday Group • <TranslatedText text="Role-Protected Portal Access" />
       </footer>
     </div>
   );
