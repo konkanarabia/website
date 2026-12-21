@@ -5,7 +5,7 @@ import { Suspense } from 'react'
 import { getHospitality } from '@/app/actions/hospitality'
 
 export const metadata: Metadata = {
-  title: 'Hospitality & Dining Enquiry | KonkanArabia',
+  title: 'Hospitality & Dining Enquiry',
   description: 'Book your stay at Siddhivinayak Devbag Beach Resort or La Casa Royale Devbag, or reserve a table at Konkan Swad Restaurant.',
 };
 

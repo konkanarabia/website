@@ -15,11 +15,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const visa = await Visa.findOne({ id }).lean();
   if (!visa) return { title: 'Visa Service Not Found' };
 
-  const title = `${visa.name} Visa Assistance | KonkanArabia Travel Services`;
+  const pageTitle = `${visa.name} Visa Assistance`;
+  const title = `${pageTitle} | KonkanArabia Travel Services`;
   const description = visa.description ? `${visa.description.slice(0, 155)}...` : `Fast and hassle-free visa processing for ${visa.name} with complete document support by KonkanArabia.`;
 
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: {
       canonical: `/visas/${visa.id}`,

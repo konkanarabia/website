@@ -15,11 +15,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const event = await Event.findOne({ id }).lean();
   if (!event) return { title: 'Event Not Found' };
 
-  const title = `${event.name} | Luxury Event Management | KonkanArabia`;
+  const pageTitle = `${event.name} | Luxury Event Management`;
+  const title = `${pageTitle} | KonkanArabia`;
   const description = event.description ? `${event.description.slice(0, 155)}...` : `Organize ${event.name} with premium venue styling, catering, and management by KonkanArabia.`;
 
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: {
       canonical: `/events/${event.id}`,

@@ -15,12 +15,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const hospitality = await Hospitality.findOne({ id }).lean();
   if (!hospitality) return { title: 'Stay Not Found' };
 
-  const title = `${hospitality.name} | Luxury Resort & Beach Stay | KonkanArabia`;
+  const pageTitle = `${hospitality.name} | Luxury Resort & Beach Stay`;
+  const title = `${pageTitle} | KonkanArabia`;
   const locationText = hospitality.location ? ` in ${hospitality.location}` : '';
   const description = hospitality.description ? `${hospitality.description.slice(0, 155)}...` : `Experience authentic coastal luxury at ${hospitality.name}${locationText} with KonkanArabia Hospitality Group.`;
 
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: {
       canonical: `/hospitality/${hospitality.id}`,

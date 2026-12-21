@@ -27,11 +27,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     return { title: 'Destination Not Found' };
   }
 
-  const title = `${destination.name} Luxury Holiday Package | KonkanArabia`;
+  const pageTitle = `${destination.name} Luxury Holiday Package`;
+  const title = `${pageTitle} | KonkanArabia`;
   const description = destination.shortDescription || (destination.description ? destination.description.slice(0, 155) + '...' : `Book luxury holiday tour packages to ${destination.name} with KonkanArabia.`);
 
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: {
       canonical: `/destinations/${destination.id}`,

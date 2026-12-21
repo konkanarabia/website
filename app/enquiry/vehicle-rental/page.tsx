@@ -4,7 +4,7 @@ import { Car, Phone } from 'lucide-react';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Vehicle Rental Enquiry | Car & Bike Rentals | KonkanArabia',
+  title: 'Vehicle Rental Enquiry | Car & Bike Rentals',
   description: 'Book a well-maintained car or bike for your next trip. Fast and reliable vehicle rental services with competitive rates.',
 };
 

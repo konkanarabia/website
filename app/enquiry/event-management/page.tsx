@@ -3,7 +3,7 @@ import EventEnquiryForm from '@/app/components/event-enquiry-form';
 import { PartyPopper } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Event Management Enquiry | Destination Events | KonkanArabia',
+  title: 'Event Management Enquiry | Destination Events',
   description: 'Plan your dream destination wedding, corporate retreat, or private party with our expert event management team.',
 };
 

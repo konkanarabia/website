@@ -15,11 +15,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const vehicle = await Vehicle.findOne({ id }).lean();
   if (!vehicle) return { title: 'Vehicle Not Found' };
 
-  const title = `${vehicle.name} Rental | KonkanArabia Luxury Transport`;
+  const pageTitle = `${vehicle.name} Rental`;
+  const title = `${pageTitle} | KonkanArabia Luxury Transport`;
   const description = vehicle.description ? `${vehicle.description.slice(0, 155)}...` : `Rent ${vehicle.name} with professional chauffeur for executive transfers and tourist trips.`;
 
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: {
       canonical: `/vehicles/${vehicle.id}`,

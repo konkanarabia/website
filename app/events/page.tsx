@@ -7,7 +7,7 @@ import { getEvents } from "../actions/events";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Event Management, Theme Bar & Celebrations | KonkanArabia',
+  title: 'Event Management, Theme Bar & Celebrations',
   description: 'Memorable events tailored to your vision. From luxury destination weddings and coastal theme dining to corporate retreats, KonkanArabia manages every detail.',
   alternates: { canonical: '/events' },
 };

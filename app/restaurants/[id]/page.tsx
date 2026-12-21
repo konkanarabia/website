@@ -48,11 +48,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   );
   if (!res) return { title: 'Restaurant Not Found' };
 
-  const title = `${res.name} | Authentic Malvani & Coastal Dining | KonkanArabia`;
+  const pageTitle = `${res.name} | Authentic Malvani & Coastal Dining`;
+  const title = `${pageTitle} | KonkanArabia`;
   const description = res.description ? `${res.description.slice(0, 155)}...` : `Savor fresh seafood and traditional coastal recipes at ${res.name} with KonkanArabia.`;
 
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: {
       canonical: `/restaurants/${res.id}`,
