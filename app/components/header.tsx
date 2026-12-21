@@ -193,6 +193,7 @@ export default function Header({
           <div className="flex items-center gap-2 2xl:gap-2.5 min-w-0 font-medium text-white/90 shrink-0">
             <a
               href={toTelHref(indiaPhone)}
+              dir="ltr"
               className="inline-flex items-center gap-1 hover:text-sky-200 transition-colors shrink-0"
             >
               <Phone className="h-3 w-3 text-sky-300 shrink-0" />
@@ -201,6 +202,7 @@ export default function Header({
             <span className="h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
             <a
               href={toTelHref(goaPhone)}
+              dir="ltr"
               className="hover:text-sky-200 transition-colors shrink-0"
             >
               PedneCar: {goaPhone}
@@ -208,6 +210,7 @@ export default function Header({
             <span className="hidden 2xl:inline-block h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
             <a
               href={toTelHref(uaePhone)}
+              dir="ltr"
               className="hidden 2xl:inline hover:text-sky-200 transition-colors shrink-0"
             >
               {uaePhone}
@@ -343,7 +346,7 @@ export default function Header({
                 alt="KonkanArabia Logo"
                 width={82}
                 height={82}
-                className="relative z-10 w-[52px] h-[52px] sm:w-[60px] sm:h-[60px] md:w-[68px] md:h-[68px] xl:w-20 xl:h-20 object-contain px-1"
+                className="relative z-10 w-[52px] h-[52px] sm:w-[60px] sm:h-[60px] md:w-[68px] md:h-[68px] xl:w-[66px] xl:h-[66px] 2xl:w-20 2xl:h-20 object-contain px-1"
                 style={{ height: "auto" }}
               />
             </motion.div>
@@ -356,8 +359,8 @@ export default function Header({
                   </span>
                   <div className="h-[1px] hidden xs:block xs:flex-none xs:w-2.5 sm:w-5 bg-[#0F274A]/30" />
                 </div>
-                <div className="flex items-center gap-0.5 leading-none mt-1 sm:mt-0.5">
-                  <BrandName className="text-[17px] xs:text-xl sm:text-[22px] xl:text-[26px] font-serif font-black tracking-tight" />
+                <div dir="ltr" className="flex items-center gap-0.5 leading-none mt-1 sm:mt-0.5">
+                  <BrandName className="text-[17px] xs:text-xl sm:text-[22px] xl:text-[22px] 2xl:text-[26px] font-serif font-black tracking-tight" />
                   <span className="text-[8px] sm:text-[9px] font-sans font-semibold text-[#856122] self-start mt-0.5">®</span>
                 </div>
               </div>
@@ -420,7 +423,7 @@ export default function Header({
                             aria-expanded={isDropdownOpen}
                             aria-haspopup="menu"
                             onClick={() => setOpenDropdown(null)}
-                            className={`flex items-center text-[11px] xl:text-[12.5px] 2xl:text-[13.5px] font-medium px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
+                            className={`flex items-center text-[10.5px] xl:text-[11px] 2xl:text-[13px] font-medium px-1 xl:px-1.5 2xl:px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                               isActive
                                 ? "text-[#0F274A] bg-slate-100/95 font-bold border border-[#004e7c]/25"
                                 : "text-[#004e7c] hover:text-[#0F274A]"
@@ -510,7 +513,7 @@ export default function Header({
                       ) : (
                         <Link
                           href={group.href}
-                          className={`text-[11px] xl:text-[12.5px] 2xl:text-[13.5px] font-medium px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-lg transition-colors block whitespace-nowrap ${
+                          className={`text-[10.5px] xl:text-[11px] 2xl:text-[13px] font-medium px-1 xl:px-1.5 2xl:px-2.5 py-1.5 rounded-lg transition-colors block whitespace-nowrap ${
                             isActive
                               ? "text-[#0F274A] bg-slate-100/95 font-bold border border-[#004e7c]/25"
                               : "text-[#004e7c] hover:text-[#0F274A]"
@@ -527,7 +530,7 @@ export default function Header({
 
             <Link href="/enquiry" className="hidden sm:block flex-shrink-0 ml-1">
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} transition={spring}>
-                <Button className="bg-gradient-to-r from-[#0F274A] to-[#00558a] hover:from-[#091b36] hover:to-[#003b5e] text-white font-bold px-3 xl:px-4 py-2 rounded-xl shadow-md transition-all text-xs 2xl:text-sm whitespace-nowrap cursor-pointer">
+                <Button className="bg-gradient-to-r from-[#0F274A] to-[#00558a] hover:from-[#091b36] hover:to-[#003b5e] text-white font-bold px-2.5 xl:px-3 2xl:px-4 py-2 rounded-xl shadow-md transition-all text-[11px] 2xl:text-sm whitespace-nowrap cursor-pointer">
                   {t("action_book_now")}
                 </Button>
               </motion.div>
@@ -711,8 +714,8 @@ export default function Header({
                       </div>
                     </div>
                     <div className="text-center text-xs text-slate-500 space-y-1 pt-1">
-                      <p className="font-semibold text-slate-700">{indiaPhone} | Goa: {goaPhone} | {uaePhone}</p>
-                      <p className="text-[11px] text-slate-400">{primaryEmail}</p>
+                      <p dir="ltr" className="font-semibold text-slate-700">{indiaPhone} | Goa: {goaPhone} | {uaePhone}</p>
+                      <p dir="ltr" className="text-[11px] text-slate-400">{primaryEmail}</p>
                     </div>
                   </li>
                 </ul>

@@ -79,7 +79,7 @@ export default function Partners({
         <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
           <Link href="/partners">
             <Button className="bg-[#004e7c] hover:bg-[#003b5e] text-white font-bold rounded-xl px-6">
-              View Partner Directory
+              <TranslatedText text="View Partner Directory" />
               <ArrowRight className="h-4 w-4 ml-2" />
             </Button>
           </Link>
@@ -88,7 +88,7 @@ export default function Partners({
               variant="outline"
               className="border-[#004e7c]/30 text-[#004e7c] font-bold rounded-xl px-6"
             >
-              Become a Partner
+              <TranslatedText text="Become a Partner" />
             </Button>
           </Link>
         </div>

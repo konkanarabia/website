@@ -6,6 +6,7 @@ import { getSiteContentSection } from '@/lib/site-content';
 import type { FaqItemData } from '@/lib/site-content-defaults';
 import { jsonLd } from '@/lib/json-ld';
 import { Button } from '@/components/ui/button';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export const metadata: Metadata = {
   title: 'Frequently Asked Questions',
@@ -56,21 +57,21 @@ export default async function FaqsPage() {
         <div className="bg-[#004e7c] text-white rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5">
             <h2 className="text-xl sm:text-2xl font-serif font-bold">
-              Still have questions about an upcoming trip?
+              <TranslatedText text="Still have questions about an upcoming trip?" />
             </h2>
             <p className="text-sm text-slate-200">
-              Reach our Vashi, Goa, or Dubai specialists or submit an itemized quote request.
+              <TranslatedText text="Reach our Vashi, Goa, or Dubai specialists or submit an itemized quote request." />
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link href="/enquiry">
               <Button className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl">
-                Get a Quote
+                <TranslatedText text="Get a Quote" />
               </Button>
             </Link>
             <Link href="/contact">
               <Button variant="secondary" className="bg-white/10 hover:bg-white/20 text-white border border-white/25 rounded-xl">
-                Contact Offices
+                <TranslatedText text="Contact Offices" />
               </Button>
             </Link>
           </div>

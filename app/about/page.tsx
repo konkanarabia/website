@@ -347,7 +347,7 @@ export default async function AboutPage() {
                 href={item.href}
                 className="rounded-2xl bg-white border border-slate-200 px-5 py-4 text-sm font-bold text-[#004e7c] hover:border-[#0066a1] hover:text-[#D9411A] transition-colors flex items-center justify-between"
               >
-                <span>{item.label}</span>
+                <span><TranslatedText text={item.label} /></span>
                 <span aria-hidden="true">→</span>
               </Link>
             ))}

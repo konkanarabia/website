@@ -5,6 +5,7 @@ import PageBanner from '@/components/site/PageBanner';
 import CareersExplorer from '@/components/site/CareersExplorer';
 import { getOpenJobs } from '@/app/actions/careers';
 import { Button } from '@/components/ui/button';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export const revalidate = 300;
 
@@ -60,8 +61,8 @@ export default async function CareersPage() {
               <div className="h-10 w-10 rounded-xl bg-[#004e7c]/10 text-[#004e7c] flex items-center justify-center">
                 <perk.icon className="h-5 w-5" />
               </div>
-              <h2 className="text-lg font-serif font-bold text-slate-900">{perk.title}</h2>
-              <p className="text-sm text-slate-600 leading-relaxed">{perk.desc}</p>
+              <h2 className="text-lg font-serif font-bold text-slate-900"><TranslatedText text={perk.title} /></h2>
+              <p className="text-sm text-slate-600 leading-relaxed"><TranslatedText text={perk.desc} /></p>
             </div>
           ))}
         </div>
@@ -71,10 +72,10 @@ export default async function CareersPage() {
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0066a1]">
                 <Briefcase className="h-3.5 w-3.5" />
-                Recruitment Explorer
+                <TranslatedText text="Recruitment Explorer" />
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-1">
-                Explore Openings by Department &amp; Location
+                <TranslatedText text="Explore Openings by Department & Location" />
               </h2>
             </div>
           </div>
@@ -85,15 +86,15 @@ export default async function CareersPage() {
         <div className="bg-[#004e7c] text-white rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-2xl">
             <h2 className="text-2xl font-serif font-bold">
-              Don&apos;t See a Specific Vacancy Matching Your Profile?
+              <TranslatedText text="Don't See a Specific Vacancy Matching Your Profile?" />
             </h2>
             <p className="text-sm sm:text-base text-slate-200">
-              Send us your resume for upcoming resort openings (including Resort SuvarnKonkan Palace 2027), tour operations, or chauffeur roles.
+              <TranslatedText text="Send us your resume for upcoming resort openings (including Resort SuvarnKonkan Palace 2027), tour operations, or chauffeur roles." />
             </p>
           </div>
           <Link href="/careers/general-application/apply" className="shrink-0">
             <Button className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl px-6 h-12">
-              Submit General Resume
+              <TranslatedText text="Submit General Resume" />
             </Button>
           </Link>
         </div>

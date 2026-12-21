@@ -105,7 +105,7 @@ export default function TeamGrid({ members, showFilters = true }: TeamGridProps)
                     </span>
                     <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
                       <MapPin className="h-3 w-3 text-amber-600" />
-                      {member.location}
+                      <TranslatedText text={member.location} />
                     </span>
                   </div>
                   <div>
@@ -117,7 +117,7 @@ export default function TeamGrid({ members, showFilters = true }: TeamGridProps)
                     </p>
                   </div>
                   <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
-                    {member.bio}
+                    <TranslatedText text={member.bio} />
                   </p>
                 </div>
               </div>

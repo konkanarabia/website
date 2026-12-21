@@ -6,6 +6,7 @@ import { Calculator, Car, PhoneCall, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Price } from '@/components/ui/price';
+import { useTranslate } from '@/hooks/use-translated-string';
 import TranslatedText from '@/components/TranslatedText';
 
 const VEHICLES = [
@@ -18,6 +19,7 @@ const VEHICLES = [
 type TripMode = 'airport' | 'one-way' | 'round-trip' | 'outstation' | 'hourly';
 
 export default function FareCalculator() {
+  const tr = useTranslate();
   const [tripMode, setTripMode] = useState<TripMode>('airport');
   const [vehicleId, setVehicleId] = useState<string>('rumion');
   const [distanceKm, setDistanceKm] = useState<number>(45);
@@ -56,7 +58,7 @@ export default function FareCalculator() {
   return (
     <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-10 space-y-6">
       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-        Estimated PedneCar planning ranges—actual fares vary by pickup zone (North vs South Goa, MOPA vs Dabolim), night hours, permits, tolls, and season. Confirm exact rates with Goa dispatch (+91 86258 07465).
+        <TranslatedText text="Estimated PedneCar planning ranges—actual fares vary by pickup zone (North vs South Goa, MOPA vs Dabolim), night hours, permits, tolls, and season. Confirm exact rates with Goa dispatch (+91 86258 07465)." />
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -102,7 +104,7 @@ export default function FareCalculator() {
             >
               {VEHICLES.map((v) => (
                 <option key={v.id} value={v.id}>
-                  {v.label}
+                  {tr(v.label)}
                 </option>
               ))}
             </select>
@@ -171,15 +173,15 @@ export default function FareCalculator() {
 
           <div className="space-y-1">
             <p className="text-xs text-slate-200 uppercase font-semibold">
-              {selectedVehicle.label}
+              <TranslatedText text={selectedVehicle.label} />
             </p>
-            <div className="text-2xl sm:text-3xl font-black text-white flex flex-wrap items-baseline gap-2">
-              <Price amount={estimate.low} sourceCurrency="INR" showConversion={false} />
+            <div className="text-2xl sm:text-3xl font-black text-white flex flex-wrap items-baseline gap-2" dir="ltr">
+              <Price amount={estimate.low} sourceCurrency="INR" showConversion={true} />
               <span className="text-amber-300 text-lg">–</span>
-              <Price amount={estimate.high} sourceCurrency="INR" showConversion={false} />
+              <Price amount={estimate.high} sourceCurrency="INR" showConversion={true} />
             </div>
             <p className="text-xs text-slate-200/90 pt-1">
-              Excludes applicable state entry taxes, parking &amp; expressway tolls unless specified in quote.
+              <TranslatedText text="Excludes applicable state entry taxes, parking & expressway tolls unless specified in quote." />
             </p>
           </div>
 
@@ -194,13 +196,13 @@ export default function FareCalculator() {
                 <ArrowRight className="h-4 w-4 ml-1.5" />
               </Button>
             </Link>
-            <a href="tel:+918625807465" className="block">
+            <a href="tel:+918625807465" dir="ltr" className="block">
               <Button
                 variant="secondary"
                 className="w-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold h-11 rounded-xl"
               >
                 <PhoneCall className="h-4 w-4 mr-2" />
-                Call Goa Desk: +91 86258 07465
+                <TranslatedText text="Call Goa Desk" />: <span dir="ltr">+91 86258 07465</span>
               </Button>
             </a>
           </div>

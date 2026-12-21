@@ -6,6 +6,7 @@ import PageBanner from '@/components/site/PageBanner';
 import { DEFAULT_BLOG_POSTS, DEFAULT_NEWS_POSTS } from '@/lib/blog-defaults';
 import { getPublishedPostsByType } from '@/lib/public-cms';
 import { sanitizeRichHtml } from '@/lib/sanitize';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export const revalidate = 120;
 
@@ -48,7 +49,7 @@ export default async function BlogPage() {
         {cmsBlogPosts.length > 0 && (
           <section className="space-y-6">
             <h2 className="text-2xl font-serif font-bold text-slate-900">
-              Latest Editorial Dispatches
+              <TranslatedText text="Latest Editorial Dispatches" />
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {cmsBlogPosts.map((post) => (
@@ -66,7 +67,7 @@ export default async function BlogPage() {
                         className="object-cover"
                       />
                       <span className="absolute top-4 left-4 rounded-full bg-white/95 text-[#004e7c] px-3 py-1 text-xs font-bold uppercase tracking-wider shadow-xs">
-                        {post.category}
+                        <TranslatedText text={post.category} />
                       </span>
                     </div>
                   ) : null}
@@ -78,15 +79,15 @@ export default async function BlogPage() {
                         </p>
                       )}
                       <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
-                        {post.title}
+                        <TranslatedText text={post.title} />
                       </h3>
                       <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                        {post.excerpt}
+                        <TranslatedText text={post.excerpt} />
                       </p>
                       {post.contentHtml ? (
                         <details className="pt-2">
                           <summary className="text-xs font-bold text-[#0066a1] cursor-pointer hover:text-[#D9411A]">
-                            Read Full Article
+                            <TranslatedText text="Read Full Article" />
                           </summary>
                           <div
                             className="prose prose-sm max-w-none text-slate-700 mt-3 pt-3 border-t border-slate-100"
@@ -118,20 +119,20 @@ export default async function BlogPage() {
                     className="object-cover"
                   />
                   <span className="absolute top-4 left-4 rounded-full bg-white/95 text-[#004e7c] px-3 py-1 text-xs font-bold uppercase tracking-wider shadow-xs">
-                    {guide.category}
+                    <TranslatedText text={guide.category} />
                   </span>
                 </div>
                 <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2.5">
                     <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 uppercase tracking-wider">
                       <BookOpen className="h-3.5 w-3.5" />
-                      <span>Division Brief</span>
+                      <span><TranslatedText text="Division Brief" /></span>
                     </div>
                     <h2 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
-                      {guide.title}
+                      <TranslatedText text={guide.title} />
                     </h2>
                     <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                      {guide.excerpt}
+                      <TranslatedText text={guide.excerpt} />
                     </p>
                   </div>
                   {guide.href && (
@@ -139,7 +140,7 @@ export default async function BlogPage() {
                       href={guide.href}
                       className="inline-flex items-center gap-2 text-sm font-bold text-[#0066a1] hover:text-[#D9411A] pt-2 transition-colors"
                     >
-                      <span>{guide.linkLabel || 'Explore Division'}</span>
+                      <span><TranslatedText text={guide.linkLabel || 'Explore Division'} /></span>
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   )}
@@ -153,10 +154,10 @@ export default async function BlogPage() {
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#0066a1]">
               <Newspaper className="h-3.5 w-3.5" />
-              Group Dispatches &amp; Announcements
+              <TranslatedText text="Group Dispatches & Announcements" />
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-              Latest KonkanArabia News &amp; Milestones
+              <TranslatedText text="Latest KonkanArabia News & Milestones" />
             </h2>
           </div>
 
@@ -176,7 +177,7 @@ export default async function BlogPage() {
                       className="object-cover"
                     />
                     <span className="absolute top-4 left-4 rounded-full bg-amber-500 text-slate-950 px-3 py-1 text-xs font-bold uppercase tracking-wider">
-                      {item.category}
+                      <TranslatedText text={item.category} />
                     </span>
                   </div>
                 ) : null}
@@ -188,10 +189,10 @@ export default async function BlogPage() {
                       </p>
                     )}
                     <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
-                      {item.title}
+                      <TranslatedText text={item.title} />
                     </h3>
                     <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                      {item.excerpt}
+                      <TranslatedText text={item.excerpt} />
                     </p>
                   </div>
                 </div>
@@ -211,21 +212,21 @@ export default async function BlogPage() {
                     className="object-cover"
                   />
                   <span className="absolute top-4 left-4 rounded-full bg-amber-500 text-slate-950 px-3 py-1 text-xs font-bold uppercase tracking-wider">
-                    {item.category}
+                    <TranslatedText text={item.category} />
                   </span>
                 </div>
                 <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2.5">
                     {item.badgeDate && (
                       <p className="text-xs font-bold uppercase tracking-wider text-[#0066a1]">
-                        {item.badgeDate}
+                        <TranslatedText text={item.badgeDate} />
                       </p>
                     )}
                     <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
-                      {item.title}
+                      <TranslatedText text={item.title} />
                     </h3>
                     <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                      {item.excerpt}
+                      <TranslatedText text={item.excerpt} />
                     </p>
                   </div>
                   {item.href && (
@@ -233,7 +234,7 @@ export default async function BlogPage() {
                       href={item.href}
                       className="inline-flex items-center gap-2 text-sm font-bold text-[#0066a1] hover:text-[#D9411A] pt-2 transition-colors"
                     >
-                      <span>{item.linkLabel || 'Explore Division'}</span>
+                      <span><TranslatedText text={item.linkLabel || 'Explore Division'} /></span>
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   )}

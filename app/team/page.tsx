@@ -4,6 +4,7 @@ import PageBanner from '@/components/site/PageBanner';
 import TeamGrid from '@/components/site/TeamGrid';
 import { getPublicTeamMembers } from '@/app/actions/team';
 import { Button } from '@/components/ui/button';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export const revalidate = 300;
 
@@ -39,14 +40,14 @@ export default async function TeamPage() {
 
         <div className="bg-[#004e7c] text-white rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h2 className="text-2xl font-serif font-bold">Want to Build a Hospitality Career With Us?</h2>
+            <h2 className="text-2xl font-serif font-bold"><TranslatedText text="Want to Build a Hospitality Career With Us?" /></h2>
             <p className="text-sm text-slate-200 mt-1">
-              Explore full-time career roles across India and UAE.
+              <TranslatedText text="Explore full-time career roles across India and UAE." />
             </p>
           </div>
           <Link href="/careers">
             <Button className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl px-6">
-              View Open Roles
+              <TranslatedText text="View Open Roles" />
             </Button>
           </Link>
         </div>

@@ -89,6 +89,7 @@ export default function LocalSeoSection() {
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link
               href="tel:+919370528517"
+              dir="ltr"
               className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#0066a1] font-bold rounded-xl hover:bg-slate-100 transition-colors text-sm whitespace-nowrap"
             >
               <Phone className="w-4 h-4" />

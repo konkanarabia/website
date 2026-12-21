@@ -10,6 +10,8 @@ import type { SwiperRef } from 'swiper/react'
 import { ChevronLeft, ChevronRight, Star, ShieldCheck, Sparkles, Car } from 'lucide-react'
 import { Button } from "@/components/ui/button"
 import { BrandName } from "@/components/BrandName"
+import { useI18n } from "@/lib/i18n-provider"
+import { useTranslate } from "@/hooks/use-translated-string"
 import TranslatedText from "@/components/TranslatedText"
 import { ease, spring } from "@/lib/motion"
 import { DEFAULT_HERO_SLIDES, type HeroSlideData } from "@/lib/site-content-defaults"
@@ -56,6 +58,8 @@ function HeroFloatChip({
 }
 
 export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
+  const { lang } = useI18n();
+  const tr = useTranslate();
   const heroSlides = slides && slides.length > 0 ? slides : DEFAULT_HERO_SLIDES;
   const swiperRef = useRef<SwiperRef>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -98,7 +102,6 @@ export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
         {heroSlides.map((slide, sIdx) => {
           const isActive = sIdx === activeIndex;
           const HeadlineTag = isActive ? 'h1' : 'h2';
-          const words = slide.title.split(" ");
 
           if (slide.isBanner) {
             return (
@@ -142,10 +145,12 @@ export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
                       </motion.div>
 
                       <HeadlineTag className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-black text-white tracking-tight leading-[1.12] mb-2 sm:mb-3">
-                        <span className="block text-sm sm:text-base md:text-lg font-sans font-semibold uppercase tracking-[0.2em] text-amber-300 mb-1">
+                        <span className={`block text-sm sm:text-base md:text-lg font-sans font-semibold uppercase text-amber-300 mb-1 ${lang === 'en' ? 'tracking-[0.2em]' : 'tracking-normal'}`}>
                           <TranslatedText text="Welcome To" />
                         </span>
-                        <BrandName variant="dark" className="text-3xl sm:text-4xl md:text-[42px] lg:text-5xl" />
+                        <span dir="ltr" className="inline-block">
+                          <BrandName variant="dark" className="text-3xl sm:text-4xl md:text-[42px] lg:text-5xl" />
+                        </span>
                         <span className="block text-base sm:text-xl md:text-2xl font-serif font-bold text-slate-100 mt-1">
                           <TranslatedText text="Hospitality Group" />
                         </span>
@@ -214,32 +219,17 @@ export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
                     <TranslatedText text={slide.badge} />
                   </motion.div>
 
-                  {/* Masked Headline Words — freshcart-landing signature style */}
-                  <HeadlineTag className="flex w-full max-w-full flex-wrap justify-center gap-x-[0.25em] text-center text-3xl sm:text-5xl lg:text-6xl font-serif font-black mb-4 text-white tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
-                    {words.map((word, wIdx) => (
-                      <span
-                        key={`${word}-${wIdx}`}
-                        className="inline-block overflow-hidden pb-[0.08em] align-bottom"
-                      >
-                        <motion.span
-                          key={`word-${slide.id}-${wIdx}-${isActive}`}
-                          initial={reduce ? { opacity: 0 } : { y: "110%" }}
-                          animate={reduce ? { opacity: 1 } : { y: "0%" }}
-                          transition={{
-                            duration: 0.65,
-                            ease,
-                            delay: 0.08 * wIdx,
-                          }}
-                          className={
-                            wIdx === words.length - 1
-                              ? "inline-block text-amber-400"
-                              : "inline-block"
-                          }
-                        >
-                          <TranslatedText text={word} />
-                        </motion.span>
-                      </span>
-                    ))}
+                  {/* Full Headline translated as one phrase to preserve grammar & RTL order */}
+                  <HeadlineTag className="w-full max-w-full text-center text-3xl sm:text-5xl lg:text-6xl font-serif font-black mb-4 text-white tracking-normal sm:tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)] overflow-hidden pb-[0.08em]">
+                    <motion.span
+                      key={`title-${slide.id}-${isActive}`}
+                      initial={reduce ? { opacity: 0 } : { y: "45%", opacity: 0 }}
+                      animate={reduce ? { opacity: 1 } : { y: "0%", opacity: 1 }}
+                      transition={{ duration: 0.55, ease }}
+                      className="inline-block"
+                    >
+                      <TranslatedText text={slide.title} />
+                    </motion.span>
                   </HeadlineTag>
 
                   {/* Subtitle with soft fadeUp */}
@@ -312,7 +302,7 @@ export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
               <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
               <span className="font-bold text-white">4.9/5</span>
             </span>
-            <span className="text-slate-300 font-medium">10,000+ Journeys Hosted</span>
+            <span className="text-slate-300 font-medium"><TranslatedText text="10,000+ Journeys Hosted" /></span>
           </HeroFloatChip>
 
           <HeroFloatChip
@@ -321,7 +311,7 @@ export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
             className="hidden lg:block absolute bottom-8 right-8 z-20 pointer-events-none"
           >
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span className="text-slate-200">Verified Chauffeurs & 24/7 Airport Support</span>
+            <span className="text-slate-200"><TranslatedText text="Verified Chauffeurs & 24/7 Airport Support" /></span>
           </HeroFloatChip>
         </>
       )}
@@ -338,7 +328,7 @@ export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
           size="icon"
           className="rounded-full bg-white/80 hover:bg-white border-none shadow-lg text-slate-800"
           onClick={handlePrevSlide}
-          aria-label="Previous slide"
+          aria-label={tr("Previous slide")}
         >
           <ChevronLeft className="h-5 w-5" />
         </Button>
@@ -355,7 +345,7 @@ export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
           size="icon"
           className="rounded-full bg-white/80 hover:bg-white border-none shadow-lg text-slate-800"
           onClick={handleNextSlide}
-          aria-label="Next slide"
+          aria-label={tr("Next slide")}
         >
           <ChevronRight className="h-5 w-5" />
         </Button>

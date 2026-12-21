@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import DestinationList from "../components/destination-list";
+import TranslatedText from "@/components/TranslatedText";
 import { Sparkles } from 'lucide-react';
 
 // Rendered at build time and re-rendered at most every 5 minutes. Without
@@ -19,14 +20,13 @@ export default function DestinationsPage() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-amber-500/10 text-amber-700 border border-amber-300/60 rounded-full text-sm font-bold tracking-wide uppercase mb-6">
             <Sparkles className="w-4 h-4 text-amber-600" />
-            Curated Experiences
+            <TranslatedText text="Curated Experiences" />
           </div>
           <h1 className="text-5xl md:text-7xl font-serif font-black text-slate-900 mb-8 tracking-tighter">
-            Handpicked <span className="text-amber-600">Journeys</span>
+            <TranslatedText text="Handpicked" /> <span className="text-amber-600"><TranslatedText text="Journeys" /></span>
           </h1>
           <p className="text-xl text-slate-500 leading-relaxed font-medium max-w-3xl mx-auto">
-            From the mystical valleys of Japan to the sun-kissed sands of the Konkan coast. 
-            Discover travel stories written just for you.
+            <TranslatedText text="From the mystical valleys of Japan to the sun-kissed sands of the Konkan coast. Discover travel stories written just for you." />
           </p>
         </div>
       </div>

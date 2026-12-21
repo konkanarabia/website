@@ -29,13 +29,16 @@ export default async function DestinationList() {
         <div>
           <div className={`inline-flex items-center gap-2 px-3 py-1 ${accentColor} bg-opacity-10 rounded-full text-xs font-bold uppercase tracking-wider mb-4`}>
             {icon}
-            {title}
+            <TranslatedText text={title} />
           </div>
-          <h2 className="text-4xl font-serif font-black text-slate-900 tracking-tight">{title}{' '}<span className="text-amber-600">Escapes</span></h2>
-          <p className="text-slate-500 mt-2 font-medium">{subtitle}</p>
+          <h2 className="text-4xl font-serif font-black text-slate-900 tracking-tight">
+            <TranslatedText text={title} />{' '}
+            <span className="text-amber-600"><TranslatedText text="Escapes" /></span>
+          </h2>
+          <p className="text-slate-500 mt-2 font-medium"><TranslatedText text={subtitle} /></p>
         </div>
         <div className="text-sm font-bold text-slate-600 bg-amber-50 px-4 py-2 rounded-full border border-amber-200/60">
-            {items.length} Packages Available
+          {items.length} <TranslatedText text="Packages Available" />
         </div>
       </div>
 
@@ -58,7 +61,7 @@ export default async function DestinationList() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-40 group-hover:opacity-60 transition-opacity"></div>
                   <div className="absolute bottom-4 left-4 right-4">
                      <div className="flex items-center gap-2 text-white/90 text-[10px] font-bold uppercase tracking-widest mb-1">
-                        <Calendar className="w-3 h-3 text-amber-400" /> {dest.duration}
+                        <Calendar className="w-3 h-3 text-amber-400" /> <TranslatedText text={dest.duration} />
                      </div>
                      <h3 className="text-xl font-bold text-white drop-shadow-md"><TranslatedText text={dest.name} /></h3>
                   </div>
@@ -67,7 +70,7 @@ export default async function DestinationList() {
                   <p className="text-sm text-slate-500 leading-relaxed mb-6 line-clamp-2 font-medium"><TranslatedText text={dest.description} /></p>
                   <div className="flex items-center justify-between">
                     <div className="flex flex-col">
-                        <span className="text-[10px] text-slate-400 font-bold uppercase">Starting from</span>
+                        <span className="text-[10px] text-slate-400 font-bold uppercase"><TranslatedText text="Starting from" /></span>
                         {dest.priceMin ? (
                           <Price
                             amount={dest.priceMin}
@@ -76,12 +79,12 @@ export default async function DestinationList() {
                             className="text-lg font-black text-slate-900"
                           />
                         ) : (
-                          <span className="text-lg font-black text-slate-900">Call for Price</span>
+                          <span className="text-lg font-black text-slate-900"><TranslatedText text="Call for Price" /></span>
                         )}
                     </div>
                     <Link href={`/destinations/${dest.id}`} passHref>
                       <Button className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 px-6 py-6 rounded-2xl transition-all shadow-md flex items-center gap-2 font-bold group/btn">
-                        Details
+                        <TranslatedText text="Details" />
                         <Sparkles className="w-4 h-4 transition-transform group-hover/btn:rotate-12" />
                       </Button>
                     </Link>
@@ -93,7 +96,7 @@ export default async function DestinationList() {
         </div>
       ) : (
         <div className="py-16 text-center bg-slate-50 rounded-3xl border border-slate-200 px-6">
-           <p className="text-slate-600 font-semibold">Custom itineraries for this region are available through our Travel Desk.</p>
+           <p className="text-slate-600 font-semibold"><TranslatedText text="Custom itineraries for this region are available through our Travel Desk." /></p>
         </div>
       )}
     </div>

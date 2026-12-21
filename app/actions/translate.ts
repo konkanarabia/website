@@ -82,6 +82,72 @@ async function translateTextInner(
 }
 
 /**
+ * Batched translation lookup for public visitor requests (static packs + single MongoDB $in query).
+ * Never calls Gemini on public traffic.
+ */
+export async function translateTextsBatchAction(
+  texts: string[],
+  locale: string,
+  htmlTexts?: string[],
+): Promise<{ success: boolean; map?: Record<string, string>; error?: string }> {
+  try {
+    if (!Array.isArray(texts) || typeof locale !== 'string') {
+      return { success: false, error: 'Invalid input' };
+    }
+    const lang = getLanguageCode(locale);
+    const targetLanguage = getLanguageName(locale);
+    if (!targetLanguage || targetLanguage === 'English' || lang === 'en') {
+      return { success: true, map: {} };
+    }
+
+    const htmlSet = new Set(Array.isArray(htmlTexts) ? htmlTexts : []);
+    const unique = Array.from(
+      new Set(
+        texts
+          .filter((t): t is string => typeof t === 'string' && t.trim().length > 0 && t.length <= 20000)
+          .slice(0, 120),
+      ),
+    );
+    if (unique.length === 0) return { success: true, map: {} };
+
+    await loadLanguagePack(lang);
+    const map: Record<string, string> = {};
+    const misses: Array<{ text: string; hash: string }> = [];
+
+    for (const text of unique) {
+      const staticText = lookupStaticTranslation(text, lang);
+      if (staticText !== null) {
+        map[text] = htmlSet.has(text) ? sanitizeRichHtml(staticText) : staticText;
+      } else {
+        misses.push({ text, hash: hashText(text) });
+      }
+    }
+
+    if (misses.length > 0) {
+      await dbConnect();
+      const cached = await Translation.find(
+        { locale: lang, hash: { $in: misses.map((m) => m.hash) } },
+        'hash translatedText',
+      ).lean<Array<{ hash: string; translatedText?: string }>>();
+
+      const byHash = new Map<string, string>();
+      for (const row of cached) {
+        if (row.hash && row.translatedText) byHash.set(row.hash, row.translatedText);
+      }
+      for (const miss of misses) {
+        const hit = byHash.get(miss.hash);
+        if (hit) map[miss.text] = htmlSet.has(miss.text) ? sanitizeRichHtml(hit) : hit;
+      }
+    }
+
+    return { success: true, map };
+  } catch (error: unknown) {
+    console.error('Batched translation error:', error);
+    return { success: false, error: 'Translation failed' };
+  }
+}
+
+/**
  * Returns total and per-locale statistics for cached MongoDB translations.
  */
 export async function getTranslationStats() {

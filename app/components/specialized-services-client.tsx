@@ -154,7 +154,7 @@ export default function SpecializedServicesClient({
                       className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-slate-200 text-xs font-bold text-[#004e7c] hover:bg-slate-50 hover:text-[#D9411A] transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
-                      <span>{service.externalLabel || 'Open External Link'}</span>
+                      <span><TranslatedText text={service.externalLabel || 'Open External Link'} /></span>
                     </a>
                   )}
                 </div>

@@ -14,6 +14,7 @@ import PageBanner from '@/components/site/PageBanner';
 import { PartnerLogoImage } from '@/components/shared/PartnerLogoImage';
 import { Button } from '@/components/ui/button';
 import { PAYMENT_OPTIONS } from '@/lib/payment-methods';
+import { TranslatedText } from '@/components/TranslatedText';
 import { getSiteContentSection } from '@/lib/site-content';
 import type { FinanceGovernanceData, StatutoryRegData } from '@/lib/site-content-defaults';
 
@@ -88,10 +89,10 @@ export default async function FinancePage() {
               </div>
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest text-amber-700">
-                  Accepted Methods
+                  <TranslatedText text="Accepted Methods" />
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-                  Digital &amp; Card Payment Options
+                  <TranslatedText text="Digital & Card Payment Options" />
                 </h2>
               </div>
             </div>
@@ -101,7 +102,7 @@ export default async function FinancePage() {
                 className="border-[#004e7c]/30 text-[#004e7c] font-bold rounded-xl"
               >
                 <FileText className="h-4 w-4 mr-2" />
-                Portal Invoices
+                <TranslatedText text="Portal Invoices" />
               </Button>
             </Link>
           </div>
@@ -109,10 +110,7 @@ export default async function FinancePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-5">
               <p className="text-slate-600 text-base leading-relaxed">
-                Travel bookings, Goa PedneCar transfers, hotel stays, and custom packages can be
-                settled securely using <strong>Mastercard</strong>, <strong>Visa</strong>,{' '}
-                <strong>Diners Club</strong>, <strong>American Express</strong>, debit/credit
-                cards, and encrypted <strong>Razorpay</strong> payment links.
+                <TranslatedText text="Travel bookings, Goa PedneCar transfers, hotel stays, and custom packages can be settled securely using Mastercard, Visa, Diners Club, American Express, debit/credit cards, and encrypted Razorpay payment links." />
               </p>
               <div className="flex flex-wrap gap-4 items-center">
                 {PAYMENT_OPTIONS.map((option) => (
@@ -134,16 +132,14 @@ export default async function FinancePage() {
 
             <div className="lg:col-span-5 rounded-2xl bg-amber-50/90 border border-amber-200/80 p-6 space-y-3">
               <h3 className="text-lg font-serif font-bold text-slate-900">
-                Credit Card Installment (EMI) Options
+                <TranslatedText text="Credit Card Installment (EMI) Options" />
               </h3>
               <p className="text-sm text-slate-700 leading-relaxed">
-                Flexible installment plans are available on major credit cards subject to issuing
-                bank approval, helping families plan international holidays and event bookings
-                comfortably.
+                <TranslatedText text="Flexible installment plans are available on major credit cards subject to issuing bank approval, helping families plan international holidays and event bookings comfortably." />
               </p>
               <p className="inline-flex items-center gap-2 text-xs font-bold text-amber-800 pt-1">
                 <CheckCircle2 className="h-4 w-4 text-amber-600 shrink-0" />
-                <span>Easy EMI Available via Supported Credit Cards</span>
+                <span><TranslatedText text="Easy EMI Available via Supported Credit Cards" /></span>
               </p>
             </div>
           </div>
@@ -153,10 +149,10 @@ export default async function FinancePage() {
         <section id="advisors" className="space-y-6 scroll-mt-24">
           <div className="space-y-1">
             <span className="text-xs font-bold uppercase tracking-widest text-[#0066a1]">
-              Governance, Audit &amp; Banking
+              <TranslatedText text="Governance, Audit & Banking" />
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-              Statutory Auditors, Corporate Affairs &amp; Bankers
+              <TranslatedText text="Statutory Auditors, Corporate Affairs & Bankers" />
             </h2>
           </div>
 
@@ -167,12 +163,12 @@ export default async function FinancePage() {
                 className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-1.5"
               >
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  {item.label}
+                  <TranslatedText text={item.label} />
                 </p>
                 <p className="font-mono text-base font-bold text-[#004e7c] break-all">
                   {item.value}
                 </p>
-                <p className="text-xs text-slate-600">{item.authority}</p>
+                <p className="text-xs text-slate-600"><TranslatedText text={item.authority} /></p>
               </div>
             ))}
           </div>
@@ -201,14 +197,14 @@ export default async function FinancePage() {
                   )}
                   <div className="space-y-1">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#0066a1]">
-                      {advisor.subtitle}
+                      <TranslatedText text={advisor.subtitle} />
                     </p>
-                    <h3 className="text-lg font-serif font-bold text-slate-900">{advisor.role}</h3>
+                    <h3 className="text-lg font-serif font-bold text-slate-900"><TranslatedText text={advisor.role} /></h3>
                   </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">{advisor.scope}</p>
+                  <p className="text-sm text-slate-600 leading-relaxed"><TranslatedText text={advisor.scope} /></p>
                 </div>
                 <p className="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs font-medium text-slate-600">
-                  {advisor.status}
+                  <TranslatedText text={advisor.status} />
                 </p>
               </div>
             ))}
@@ -220,20 +216,19 @@ export default async function FinancePage() {
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-300">
               <Building2 className="h-4 w-4" />
-              Corporate &amp; Agency Accounts
+              <TranslatedText text="Corporate & Agency Accounts" />
             </div>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold">
-              Need GST Billing, Bank Transfer Details, or Franchise Investment Terms?
+              <TranslatedText text="Need GST Billing, Bank Transfer Details, or Franchise Investment Terms?" />
             </h2>
             <p className="text-sm text-slate-200">
-              Reach our Mumbai HQ Accounts &amp; Bookings Desk directly for verified proforma
-              invoices and official payment links.
+              <TranslatedText text="Reach our Mumbai HQ Accounts & Bookings Desk directly for verified proforma invoices and official payment links." />
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link href="/contact">
               <Button className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl px-6">
-                Contact Finance Desk
+                <TranslatedText text="Contact Finance Desk" />
                 <ArrowRight className="h-4 w-4 ml-2" />
               </Button>
             </Link>
@@ -243,7 +238,7 @@ export default async function FinancePage() {
                 className="bg-white/10 border-white/25 text-white hover:bg-white/20 rounded-xl px-5"
               >
                 <ShieldCheck className="h-4 w-4 mr-2" />
-                Terms &amp; Disclosures
+                <TranslatedText text="Terms & Disclosures" />
               </Button>
             </Link>
           </div>

@@ -196,7 +196,7 @@ export default function PedneCarPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <a href="tel:+918625807465">
+                <a href="tel:+918625807465" dir="ltr">
                   <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-6 py-6 rounded-2xl shadow-lg shadow-amber-500/30 flex items-center gap-2">
                     <Phone className="w-4 h-4" />
                     <span>+91 86258 07465</span>
@@ -244,12 +244,12 @@ export default function PedneCarPage() {
 
             <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100">
               <div className="p-4 bg-amber-50/60 rounded-xl border border-amber-200/60">
-                <p className="font-bold text-amber-950 text-base">24/7 Availability</p>
-                <p className="text-xs text-amber-800">MOPA, Dabolim, Thivim & Madgaon</p>
+                <p className="font-bold text-amber-950 text-base"><TranslatedText text="24/7 Availability" /></p>
+                <p className="text-xs text-amber-800"><TranslatedText text="MOPA, Dabolim, Thivim & Madgaon" /></p>
               </div>
               <div className="p-4 bg-amber-50/60 rounded-xl border border-amber-200/60">
-                <p className="font-bold text-amber-950 text-base">Fleet Special</p>
-                <p className="text-xs text-amber-800">Toyota Rumion 7-Seater MUV</p>
+                <p className="font-bold text-amber-950 text-base"><TranslatedText text="Fleet Special" /></p>
+                <p className="text-xs text-amber-800"><TranslatedText text="Toyota Rumion 7-Seater MUV" /></p>
               </div>
             </div>
           </div>
@@ -390,9 +390,9 @@ export default function PedneCarPage() {
                   <Phone className="w-5 h-5 text-amber-400 shrink-0" />
                   <span>
                     <strong><TranslatedText text="Call Desk:" /></strong>{' '}
-                    <a href="tel:+918625807465" className="hover:text-amber-400 transition-colors underline font-semibold">+91 86258 07465</a> •{' '}
-                    <a href="tel:+919326380922" className="hover:text-amber-400 transition-colors underline font-semibold">09326380922</a> •{' '}
-                    <a href="tel:+919370528517" className="hover:text-amber-400 transition-colors underline font-semibold">9370528517</a>
+                    <a href="tel:+918625807465" dir="ltr" className="hover:text-amber-400 transition-colors underline font-semibold">+91 86258 07465</a> •{' '}
+                    <a href="tel:+919326380922" dir="ltr" className="hover:text-amber-400 transition-colors underline font-semibold">09326380922</a> •{' '}
+                    <a href="tel:+919370528517" dir="ltr" className="hover:text-amber-400 transition-colors underline font-semibold">9370528517</a>
                   </span>
                 </div>
               </div>

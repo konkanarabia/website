@@ -109,7 +109,7 @@ export default function ItemList({ items, category, title, description, icon: Ic
                         className="inline-flex items-center gap-1.5 text-xs font-bold text-[#004e7c] hover:text-[#D9411A] bg-slate-100 hover:bg-slate-200/70 px-3 py-1.5 rounded-xl transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
-                        <span>{category === 'restaurants' ? 'View on Google' : 'Google Maps'}</span>
+                        <span><TranslatedText text={category === 'restaurants' ? 'View on Google' : 'Google Maps'} /></span>
                       </a>
                     )}
                   </div>

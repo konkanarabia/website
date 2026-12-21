@@ -64,10 +64,10 @@ function GovernanceCards({
           </div>
           <div className={compact ? undefined : 'space-y-1'}>
             <p className={compact ? 'text-xs font-bold text-[#004e7c] leading-snug' : 'font-bold text-[#004e7c] leading-snug'}>
-              {item.title}
+              <TranslatedText text={item.title} />
             </p>
             <p className={compact ? 'text-[11px] text-slate-600' : 'text-xs text-slate-600 leading-relaxed'}>
-              {compact ? item.compactMeta : item.fullMeta}
+              <TranslatedText text={compact ? item.compactMeta : item.fullMeta} />
             </p>
           </div>
         </div>
@@ -104,8 +104,7 @@ export default function FinanceSection({
                 <TranslatedText text="Flexible Card Payments & GST Billing" />
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Encrypted Razorpay links supporting Mastercard, Visa, Diners Club, American Express,
-                Credit Card EMI options, and GST billing.
+                <TranslatedText text="Encrypted Razorpay links supporting Mastercard, Visa, Diners Club, American Express, Credit Card EMI options, and GST billing." />
               </p>
               <GovernanceCards compact governance={gov} />
             </div>

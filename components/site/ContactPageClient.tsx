@@ -189,7 +189,7 @@ export default function ContactPageClient({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#004e7c] hover:text-[#D9411A] transition-colors"
                     >
-                      <span>📍 View Vashi HQ Google Location ↗</span>
+                      <span>📍 <TranslatedText text="View Vashi HQ Google Location" /> ↗</span>
                     </a>
                   </div>
                 )}
@@ -251,7 +251,7 @@ export default function ContactPageClient({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#004e7c] hover:text-[#D9411A] transition-colors"
                     >
-                      <span>📍 View Dubai Desk Google Location ↗</span>
+                      <span>📍 <TranslatedText text="View Dubai Desk Google Location" /> ↗</span>
                     </a>
                   </div>
                 )}
@@ -306,7 +306,7 @@ export default function ContactPageClient({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-[#D9411A] transition-colors"
                     >
-                      <span>📍 View Goa Head Office on Google ↗</span>
+                      <span>📍 <TranslatedText text="View Goa Head Office on Google" /> ↗</span>
                     </a>
                   </div>
                 )}
@@ -316,7 +316,7 @@ export default function ContactPageClient({
             <div className="bg-white p-6 rounded-3xl shadow-xl border border-slate-200 space-y-4">
               <div className="space-y-1">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#0066a1]">
-                  Social Media Channels
+                  <TranslatedText text="Social Media Channels" />
                 </p>
                 <h2 className="text-xl font-bold text-slate-900">
                   <TranslatedText text="Follow & Message Us" />
@@ -543,7 +543,7 @@ export default function ContactPageClient({
                 </div>
               </div>
               <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700">
-                Verified Google Business Location
+                <TranslatedText text="Verified Google Business Location" />
               </span>
             </div>
             <div className="w-full h-[420px]">

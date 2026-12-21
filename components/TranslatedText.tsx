@@ -3,10 +3,50 @@
 import React, { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n-provider";
 import { lookupStaticTranslation } from "@/lib/translations";
-import { translateTextAction } from "@/app/actions/translate";
+import { translateTextsBatchAction } from "@/app/actions/translate";
 
 const clientResultCache = new Map<string, string>();
-const inFlightRequests = new Map<string, Promise<string | null>>();
+
+type PendingEntry = {
+  text: string;
+  isHtml: boolean;
+  resolve: (value: string | null) => void;
+};
+
+const batchQueues = new Map<
+  string,
+  { timer: ReturnType<typeof setTimeout> | null; entries: PendingEntry[] }
+>();
+
+function flushBatch(lang: string, locale: string) {
+  const queue = batchQueues.get(lang);
+  if (!queue || queue.entries.length === 0) return;
+  const current = queue.entries.splice(0, 100);
+  queue.timer = null;
+
+  const uniqueTexts = Array.from(new Set(current.map((e) => e.text)));
+  const htmlTexts = Array.from(new Set(current.filter((e) => e.isHtml).map((e) => e.text)));
+
+  void translateTextsBatchAction(uniqueTexts, locale, htmlTexts)
+    .then((result) => {
+      const map = result.success && result.map ? result.map : {};
+      for (const entry of current) {
+        const hit = map[entry.text];
+        const value = typeof hit === "string" && hit.length > 0 ? hit : entry.text;
+        clientResultCache.set(`${lang}:${entry.isHtml ? "1" : "0"}:${entry.text}`, value);
+        entry.resolve(value);
+      }
+    })
+    .catch((error) => {
+      console.error("Failed to translate batch:", error);
+      for (const entry of current) entry.resolve(null);
+    })
+    .finally(() => {
+      if (queue.entries.length > 0 && !queue.timer) {
+        queue.timer = setTimeout(() => flushBatch(lang, locale), 20);
+      }
+    });
+}
 
 export function fetchCachedTranslation(
   text: string,
@@ -23,27 +63,17 @@ export function fetchCachedTranslation(
   const cached = clientResultCache.get(cacheKey);
   if (cached !== undefined) return Promise.resolve(cached);
 
-  const existing = inFlightRequests.get(cacheKey);
-  if (existing) return existing;
-
-  const promise = translateTextAction(text, locale, { html: isHtml })
-    .then((result) => {
-      if (result.success && typeof result.text === "string") {
-        clientResultCache.set(cacheKey, result.text);
-        return result.text;
-      }
-      return null;
-    })
-    .catch((error) => {
-      console.error("Failed to translate:", error);
-      return null;
-    })
-    .finally(() => {
-      inFlightRequests.delete(cacheKey);
-    });
-
-  inFlightRequests.set(cacheKey, promise);
-  return promise;
+  return new Promise<string | null>((resolve) => {
+    let queue = batchQueues.get(lang);
+    if (!queue) {
+      queue = { timer: null, entries: [] };
+      batchQueues.set(lang, queue);
+    }
+    queue.entries.push({ text, isHtml, resolve });
+    if (!queue.timer) {
+      queue.timer = setTimeout(() => flushBatch(lang, locale), 25);
+    }
+  });
 }
 
 interface TranslatedTextProps {
@@ -72,10 +102,10 @@ export function TranslatedText({
       return;
     }
 
-    let isMounted = true;
+    let active = true;
     setLoading(true);
     void fetchCachedTranslation(text, locale, isHtml).then((resolved) => {
-      if (isMounted) {
+      if (active) {
         if (resolved !== null) {
           setAsyncTranslated({ key: cacheKey, value: resolved });
         }
@@ -84,7 +114,7 @@ export function TranslatedText({
     });
 
     return () => {
-      isMounted = false;
+      active = false;
     };
   }, [text, locale, lang, isHtml, staticHit, packReady, packVersion, cacheKey]);
 

@@ -23,7 +23,7 @@ export function BrandName({ className, variant = "light" }: BrandNameProps) {
       : "bg-gradient-to-b from-[#D6B362] via-[#B28A3E] to-[#856122] drop-shadow-[0_1px_0_rgba(133,97,34,0.16)]";
 
   return (
-    <span className={cn("inline-flex items-baseline whitespace-nowrap", className)}>
+    <span dir="ltr" className={cn("inline-flex items-baseline whitespace-nowrap", className)}>
       <span className={cn("bg-clip-text text-transparent", konkanGradient)}>
         Konkan
       </span>

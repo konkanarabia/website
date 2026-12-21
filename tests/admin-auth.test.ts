@@ -92,6 +92,7 @@ const PUBLIC_ACTIONS = new Set([
   'getReviewSummary',
   'getReviews',
   'translateTextAction',
+  'translateTextsBatchAction',
   'getTravelAdvice',
   'getTravelWeatherAndPacking',
   'getOpenJobs',

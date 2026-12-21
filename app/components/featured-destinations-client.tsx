@@ -70,7 +70,7 @@ export default function FeaturedDestinationsClient({
                     
                     {dest.type && (
                       <span className="absolute top-4 left-4 text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full bg-white/90 text-slate-900 backdrop-blur-sm shadow-sm">
-                        {dest.type}
+                        <TranslatedText text={dest.type} />
                       </span>
                     )}
                   </div>

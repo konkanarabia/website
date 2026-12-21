@@ -35,7 +35,7 @@ export default function Footer({
               <BrandName className="font-black" /> Hospitality &amp; Holiday Mgmt. Pvt. Ltd.
             </h3>
             <p className="text-slate-600 text-sm sm:text-base font-medium">
-              {COMPANY_INFO.tagline}
+              <TranslatedText text={COMPANY_INFO.tagline} />
             </p>
             <div className="rounded-2xl bg-white border border-slate-200/80 p-3.5 text-xs text-slate-600 space-y-1">
               <p className="font-bold text-[#004e7c]">
@@ -111,7 +111,7 @@ export default function Footer({
                   title="Google Profile"
                 >
                   <GoogleIcon size={18} className="w-[18px] h-[18px]" />
-                  <span>Google Profile</span>
+                  <span><TranslatedText text="Google Profile" /></span>
                 </Link>
               </div>
             </div>
@@ -193,9 +193,9 @@ export default function Footer({
               </div>
               <div>
                 <p className="font-bold text-slate-900"><TranslatedText text="Helpline" />:</p>
-                <p className="text-slate-600">India: {indiaPhone} | 9326380922</p>
-                <p className="text-slate-600">PedneCar Goa: {goaPhone}</p>
-                <p className="text-slate-600">UAE: {uaePhone} | 0557337618</p>
+                <p className="text-slate-600"><TranslatedText text="India" />: <span dir="ltr">{indiaPhone} | 9326380922</span></p>
+                <p className="text-slate-600"><TranslatedText text="PedneCar Goa" />: <span dir="ltr">{goaPhone}</span></p>
+                <p className="text-slate-600"><TranslatedText text="UAE" />: <span dir="ltr">{uaePhone} | 0557337618</span></p>
               </div>
               <div className="pt-2 border-t border-slate-200">
                 <p className="text-[#004e7c] font-bold"><TranslatedText text="Corporate HQ (Navi Mumbai)" />:</p>
@@ -230,7 +230,7 @@ export default function Footer({
                 ) : null}
               </div>
               <div className="pt-2 border-t border-slate-200">
-                <p className="text-[#004e7c] font-bold">Dubai: {dubaiOffice.title}</p>
+                <p className="text-[#004e7c] font-bold"><TranslatedText text="Dubai" />: {dubaiOffice.title}</p>
                 <p className="text-slate-600 text-xs leading-relaxed">
                   {dubaiOffice.address}
                 </p>
