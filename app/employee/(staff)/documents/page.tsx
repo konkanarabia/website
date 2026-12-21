@@ -3,6 +3,7 @@ import EmployeeDocument from '@/lib/models/EmployeeDocument';
 import User from '@/lib/models/User';
 import { requirePortalRoles } from '@/lib/portal-auth';
 import EmployeeDocumentsClient from '@/components/employee/EmployeeDocumentsClient';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function EmployeeDocumentsPage() {
   const user = await requirePortalRoles(['employee', 'manager', 'hr', 'admin']);
@@ -25,10 +26,10 @@ export default async function EmployeeDocumentsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-          Employee Documents
+          <TranslatedText text="Employee Documents" />
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Private staff IDs, appointment letters, NDAs, and certifications. Access restricted strictly to owner and HR.
+          <TranslatedText text="Private staff IDs, appointment letters, NDAs, and certifications. Access restricted strictly to owner and HR." />
         </p>
       </div>
       <EmployeeDocumentsClient

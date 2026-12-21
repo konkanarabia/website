@@ -2,6 +2,7 @@ import dbConnect from '@/lib/mongodb';
 import PerformanceReview from '@/lib/models/PerformanceReview';
 import { requirePortalRoles } from '@/lib/portal-auth';
 import EmployeePerformanceClient from '@/components/employee/EmployeePerformanceClient';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function EmployeePerformancePage() {
   const user = await requirePortalRoles(['employee', 'manager', 'hr', 'admin']);
@@ -16,10 +17,10 @@ export default async function EmployeePerformancePage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-          Performance Management
+          <TranslatedText text="Performance Management" />
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Submit periodic goal reflections; Managers &amp; HR record structured appraisal feedback.
+          <TranslatedText text="Submit periodic goal reflections; Managers & HR record structured appraisal feedback." />
         </p>
       </div>
       <EmployeePerformanceClient

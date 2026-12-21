@@ -3,6 +3,7 @@ import PayrollRecord from '@/lib/models/PayrollRecord';
 import User from '@/lib/models/User';
 import { requirePortalRoles } from '@/lib/portal-auth';
 import EmployeePayrollClient from '@/components/employee/EmployeePayrollClient';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function EmployeePayrollPage() {
   const user = await requirePortalRoles(['employee', 'manager', 'hr', 'admin']);
@@ -25,10 +26,10 @@ export default async function EmployeePayrollPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-          Payroll &amp; Payslips
+          <TranslatedText text="Payroll & Payslips" />
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Inspect monthly payslips and net disbursements. Issuing payslips is restricted strictly to HR and Administrators.
+          <TranslatedText text="Inspect monthly payslips and net disbursements. Issuing payslips is restricted strictly to HR and Administrators." />
         </p>
       </div>
       <EmployeePayrollClient

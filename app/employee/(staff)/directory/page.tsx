@@ -2,6 +2,7 @@ import { Mail, MapPin, Phone, Users } from 'lucide-react';
 import dbConnect from '@/lib/mongodb';
 import User from '@/lib/models/User';
 import { requirePortalRoles } from '@/lib/portal-auth';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function InternalEmployeeDirectoryPage() {
   await requirePortalRoles(['employee', 'manager', 'hr', 'admin']);
@@ -19,17 +20,17 @@ export default async function InternalEmployeeDirectoryPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-          Internal Employee Directory
+          <TranslatedText text="Internal Employee Directory" />
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Authenticated directory of active KonkanArabia staff, managers, and HR personnel ({staff.length}).
+          <TranslatedText text="Authenticated directory of active KonkanArabia staff, managers, and HR personnel" /> ({staff.length}).
         </p>
       </div>
 
       {staff.length === 0 ? (
         <div className="bg-white rounded-3xl border border-slate-200/80 p-10 text-center space-y-2 text-slate-500">
           <Users className="h-10 w-10 text-slate-300 mx-auto" />
-          <p className="font-semibold text-slate-700">No active staff accounts listed.</p>
+          <p className="font-semibold text-slate-700"><TranslatedText text="No active staff accounts listed." /></p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

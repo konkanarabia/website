@@ -2,6 +2,7 @@ import dbConnect from '@/lib/mongodb';
 import AttendanceRecord from '@/lib/models/AttendanceRecord';
 import { requirePortalRoles } from '@/lib/portal-auth';
 import EmployeeAttendanceClient from '@/components/employee/EmployeeAttendanceClient';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function EmployeeAttendancePage() {
   const user = await requirePortalRoles(['employee', 'manager', 'hr', 'admin']);
@@ -22,10 +23,10 @@ export default async function EmployeeAttendancePage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-          Attendance Management
+          <TranslatedText text="Attendance Management" />
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Daily shift Check-In / Check-Out tracking and work-mode logs.
+          <TranslatedText text="Daily shift Check-In / Check-Out tracking and work-mode logs." />
         </p>
       </div>
       <EmployeeAttendanceClient

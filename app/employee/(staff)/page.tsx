@@ -16,6 +16,7 @@ import Announcement from '@/lib/models/Announcement';
 import PortalNotification from '@/lib/models/PortalNotification';
 import { requirePortalRoles } from '@/lib/portal-auth';
 import { Button } from '@/components/ui/button';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function EmployeeDashboardPage() {
   const user = await requirePortalRoles(['employee', 'manager', 'hr', 'admin']);
@@ -69,18 +70,18 @@ export default async function EmployeeDashboardPage() {
       <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
-            Role: {user.role.toUpperCase()} {user.department ? `• ${user.department}` : ''}
+            <TranslatedText text="Role:" /> <TranslatedText text={user.role} /> {user.department ? `• ${user.department}` : ''}
           </p>
           <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 mt-0.5">
-            Welcome, {user.name}
+            <TranslatedText text="Welcome" />, {user.name}
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Internal workspace for KonkanArabia staff, division coordinators, managers, and HR.
+            <TranslatedText text="Internal workspace for KonkanArabia staff, division coordinators, managers, and HR." />
           </p>
         </div>
         <Link href="/employee/attendance">
           <Button className="bg-[#004e7c] text-white font-bold rounded-xl">
-            Manage Check-In / Shift
+            <TranslatedText text="Manage Check-In / Shift" />
           </Button>
         </Link>
       </div>
@@ -93,8 +94,10 @@ export default async function EmployeeDashboardPage() {
             className="bg-white rounded-2xl border border-slate-200/80 shadow-soft hover:shadow-lift p-5 flex items-center justify-between gap-3 transition-all"
           >
             <div>
-              <p className="text-xs font-bold uppercase text-slate-500">{c.label}</p>
-              <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">{c.value}</p>
+              <p className="text-xs font-bold uppercase text-slate-500"><TranslatedText text={c.label} /></p>
+              <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+                {typeof c.value === 'string' ? <TranslatedText text={c.value} /> : c.value}
+              </p>
             </div>
             <div className="h-11 w-11 rounded-2xl bg-[#004e7c]/10 text-[#004e7c] flex items-center justify-center shrink-0">
               <c.icon className="h-5 w-5" />
@@ -105,13 +108,13 @@ export default async function EmployeeDashboardPage() {
 
       <div className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-serif font-bold text-slate-900">Recent Announcements</h2>
+          <h2 className="text-xl font-serif font-bold text-slate-900"><TranslatedText text="Recent Announcements" /></h2>
           <Link href="/employee/announcements" className="text-xs font-bold text-[#0066a1] hover:underline">
-            All Memos →
+            <TranslatedText text="All Memos →" />
           </Link>
         </div>
         {announcements.length === 0 ? (
-          <p className="text-sm text-slate-500">No company announcements posted yet.</p>
+          <p className="text-sm text-slate-500"><TranslatedText text="No company announcements posted yet." /></p>
         ) : (
           <div className="divide-y divide-slate-100">
             {announcements.map((a: any) => (

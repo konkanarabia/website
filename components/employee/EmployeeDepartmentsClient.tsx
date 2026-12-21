@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export interface DepartmentItem {
   code: string;
@@ -23,6 +25,7 @@ export default function EmployeeDepartmentsClient({
   canManage: boolean;
 }) {
   const { toast } = useToast();
+  const tr = useTranslate();
   const [departments, setDepartments] = useState<DepartmentItem[]>(initialDepartments);
   const [saving, setSaving] = useState(false);
 
@@ -52,9 +55,9 @@ export default function EmployeeDepartmentsClient({
         return [json.department, ...clean];
       });
       setFormData({ code: '', name: '', headName: '', location: 'Navi Mumbai HQ', description: '' });
-      toast({ title: 'Department Saved' });
+      toast({ title: tr('Department Saved') });
     } catch (err: any) {
-      toast({ title: 'Error', description: err?.message, variant: 'destructive' });
+      toast({ title: tr('Error'), description: err?.message, variant: 'destructive' });
     } finally {
       setSaving(false);
     }
@@ -66,30 +69,30 @@ export default function EmployeeDepartmentsClient({
         <form onSubmit={handleSave} className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 space-y-4">
           <h2 className="text-lg font-serif font-bold text-slate-900 flex items-center gap-2">
             <Plus className="h-4 w-4 text-[#0066a1]" />
-            Add / Update Department (Manager / HR)
+            <TranslatedText text="Add / Update Department (Manager / HR)" />
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <Input
               value={formData.code}
               onChange={(e) => setFormData({ ...formData, code: e.target.value })}
-              placeholder="Code (e.g. TOURS)"
+              placeholder={tr('Code (e.g. TOURS)')}
               required
             />
             <Input
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder="Department Name"
+              placeholder={tr('Department Name')}
               required
             />
             <Input
               value={formData.headName}
               onChange={(e) => setFormData({ ...formData, headName: e.target.value })}
-              placeholder="Head Name (Optional)"
+              placeholder={tr('Head Name (Optional)')}
             />
             <Input
               value={formData.location}
               onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-              placeholder="Location"
+              placeholder={tr('Location')}
               required
             />
           </div>
@@ -97,11 +100,11 @@ export default function EmployeeDepartmentsClient({
             rows={2}
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-            placeholder="Department scope and responsibilities"
+            placeholder={tr('Department scope and responsibilities')}
             required
           />
           <Button type="submit" disabled={saving} className="bg-[#004e7c] text-white font-bold rounded-xl">
-            {saving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : 'Save Department'}
+            {saving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <TranslatedText text="Save Department" />}
           </Button>
         </form>
       )}
@@ -117,7 +120,7 @@ export default function EmployeeDepartmentsClient({
             </div>
             <h3 className="text-lg font-serif font-bold text-slate-900">{d.name}</h3>
             <p className="text-xs font-semibold text-slate-500">
-              {d.location} {d.headName ? `• Lead: ${d.headName}` : ''}
+              {d.location} {d.headName ? `• ${tr('Lead:')} ${d.headName}` : ''}
             </p>
             <p className="text-sm text-slate-600 pt-1">{d.description}</p>
           </div>

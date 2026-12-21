@@ -2,6 +2,7 @@ import dbConnect from '@/lib/mongodb';
 import Department from '@/lib/models/Department';
 import { requirePortalRoles } from '@/lib/portal-auth';
 import EmployeeDepartmentsClient, { type DepartmentItem } from '@/components/employee/EmployeeDepartmentsClient';
+import { TranslatedText } from '@/components/TranslatedText';
 
 const DEFAULT_DEPARTMENTS: DepartmentItem[] = [
   { code: 'EXEC', name: 'Executive & Administration', location: 'Vashi Corporate HQ', description: 'Statutory governance, finance & corporate coordination.' },
@@ -20,10 +21,10 @@ export default async function EmployeeDepartmentsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-          Department Management
+          <TranslatedText text="Department Management" />
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          View division structures; Managers, HR, and Admins can create or update departments.
+          <TranslatedText text="View division structures; Managers, HR, and Admins can create or update departments." />
         </p>
       </div>
       <EmployeeDepartmentsClient

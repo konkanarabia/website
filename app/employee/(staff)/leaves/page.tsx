@@ -2,6 +2,7 @@ import dbConnect from '@/lib/mongodb';
 import LeaveRequest from '@/lib/models/LeaveRequest';
 import { requirePortalRoles } from '@/lib/portal-auth';
 import EmployeeLeavesClient from '@/components/employee/EmployeeLeavesClient';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function EmployeeLeavesPage() {
   const user = await requirePortalRoles(['employee', 'manager', 'hr', 'admin']);
@@ -17,10 +18,10 @@ export default async function EmployeeLeavesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-          Leave Management &amp; Approvals
+          <TranslatedText text="Leave Management & Approvals" />
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Submit casual, sick, or earned leave applications. Managers &amp; HR review team approvals directly below.
+          <TranslatedText text="Submit casual, sick, or earned leave applications. Managers & HR review team approvals directly below." />
         </p>
       </div>
       <EmployeeLeavesClient

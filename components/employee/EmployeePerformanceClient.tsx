@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export interface PerfReviewItem {
   _id: string;
@@ -29,6 +31,7 @@ export default function EmployeePerformanceClient({
   canGrade: boolean;
 }) {
   const { toast } = useToast();
+  const tr = useTranslate();
   const [reviews, setReviews] = useState<PerfReviewItem[]>(initialReviews);
   const [submitting, setSubmitting] = useState(false);
 
@@ -55,9 +58,9 @@ export default function EmployeePerformanceClient({
       }
       setReviews((prev) => [json.review, ...prev]);
       setFormData({ cycleLabel: 'H2 2026', goalsSummary: '', selfAssessment: '' });
-      toast({ title: 'Self-Assessment Submitted' });
+      toast({ title: tr('Self-Assessment Submitted') });
     } catch (err: any) {
-      toast({ title: 'Error', description: err?.message, variant: 'destructive' });
+      toast({ title: tr('Error'), description: err?.message, variant: 'destructive' });
     } finally {
       setSubmitting(false);
     }
@@ -66,7 +69,7 @@ export default function EmployeePerformanceClient({
   const handleGrade = async (id: string) => {
     const entry = gradeMap[id] || { rating: 4, feedback: '' };
     if (!entry.feedback.trim()) {
-      toast({ title: 'Please enter manager feedback', variant: 'destructive' });
+      toast({ title: tr('Please enter manager feedback'), variant: 'destructive' });
       return;
     }
     const res = await fetch(`/api/employee/performance/${id}`, {
@@ -76,19 +79,19 @@ export default function EmployeePerformanceClient({
     });
     const json = await res.json();
     if (!res.ok || !json.success) {
-      toast({ title: 'Error', description: json.error, variant: 'destructive' });
+      toast({ title: tr('Error'), description: json.error, variant: 'destructive' });
       return;
     }
     setReviews((prev) => prev.map((r) => (r._id === id ? json.review : r)));
-    toast({ title: 'Performance Review Completed' });
+    toast({ title: tr('Performance Review Completed') });
   };
 
   return (
     <div className="space-y-8">
       <form onSubmit={handleSelfSubmit} className="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 space-y-4">
-        <h2 className="text-lg font-serif font-bold text-slate-900">Submit Self-Assessment</h2>
+        <h2 className="text-lg font-serif font-bold text-slate-900"><TranslatedText text="Submit Self-Assessment" /></h2>
         <div className="space-y-1 max-w-xs">
-          <label className="text-xs font-bold uppercase text-slate-500">Review Cycle *</label>
+          <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Review Cycle *" /></label>
           <Input
             value={formData.cycleLabel}
             onChange={(e) => setFormData({ ...formData, cycleLabel: e.target.value })}
@@ -96,7 +99,7 @@ export default function EmployeePerformanceClient({
           />
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-bold uppercase text-slate-500">Key Goals &amp; Responsibilities *</label>
+          <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Key Goals & Responsibilities *" /></label>
           <Textarea
             rows={2}
             required
@@ -105,7 +108,7 @@ export default function EmployeePerformanceClient({
           />
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-bold uppercase text-slate-500">Self-Evaluation &amp; Milestones *</label>
+          <label className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Self-Evaluation & Milestones *" /></label>
           <Textarea
             rows={3}
             required
@@ -114,14 +117,14 @@ export default function EmployeePerformanceClient({
           />
         </div>
         <Button type="submit" disabled={submitting} className="bg-[#004e7c] text-white font-bold rounded-xl">
-          {submitting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : 'Submit Self-Assessment'}
+          {submitting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <TranslatedText text="Submit Self-Assessment" />}
         </Button>
       </form>
 
       {reviews.length === 0 ? (
         <div className="bg-white rounded-3xl border border-slate-200/80 p-10 text-center space-y-2 text-slate-500">
           <Award className="h-10 w-10 text-slate-300 mx-auto" />
-          <p className="font-semibold text-slate-700">No performance review cycles recorded yet.</p>
+          <p className="font-semibold text-slate-700"><TranslatedText text="No performance review cycles recorded yet." /></p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -137,18 +140,18 @@ export default function EmployeePerformanceClient({
                     <span className="font-bold text-slate-900">{rev.employeeName}</span>
                   </div>
                   <span className="rounded-full bg-slate-100 text-slate-800 px-3 py-0.5 text-xs font-bold uppercase">
-                    {rev.status.replace('_', ' ')}
+                    <TranslatedText text={rev.status.replace('_', ' ')} />
                   </span>
                 </div>
                 <div className="text-sm space-y-2 text-slate-700">
-                  <p><strong>Goals:</strong> {rev.goalsSummary}</p>
-                  <p><strong>Self-Assessment:</strong> {rev.selfAssessment}</p>
+                  <p><strong><TranslatedText text="Goals:" /></strong> {rev.goalsSummary}</p>
+                  <p><strong><TranslatedText text="Self-Assessment:" /></strong> {rev.selfAssessment}</p>
                 </div>
 
                 {rev.status === 'reviewed' ? (
                   <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-sm space-y-1">
                     <div className="flex items-center justify-between font-bold text-emerald-900">
-                      <span>Evaluated by {rev.reviewerName}</span>
+                      <span><TranslatedText text="Evaluated by" /> {rev.reviewerName}</span>
                       <span className="inline-flex items-center gap-1">
                         <Star className="h-4 w-4 fill-amber-400 text-amber-500" /> {rev.rating}/5
                       </span>
@@ -157,7 +160,7 @@ export default function EmployeePerformanceClient({
                   </div>
                 ) : canGrade ? (
                   <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-4 space-y-3">
-                    <p className="text-xs font-bold uppercase text-amber-900">Manager / HR Evaluation</p>
+                    <p className="text-xs font-bold uppercase text-amber-900"><TranslatedText text="Manager / HR Evaluation" /></p>
                     <div className="flex flex-wrap gap-3">
                       <select
                         value={draft.rating}
@@ -171,7 +174,7 @@ export default function EmployeePerformanceClient({
                       >
                         {[5, 4, 3, 2, 1].map((n) => (
                           <option key={n} value={n}>
-                            Rating: {n}/5
+                            {tr('Rating:')} {n}/5
                           </option>
                         ))}
                       </select>
@@ -183,11 +186,11 @@ export default function EmployeePerformanceClient({
                             [rev._id]: { ...draft, feedback: e.target.value },
                           })
                         }
-                        placeholder="Manager constructive review..."
+                        placeholder={tr('Manager constructive review...')}
                         className="flex-1 min-w-[200px] bg-white"
                       />
                       <Button size="sm" onClick={() => handleGrade(rev._id)} className="bg-[#004e7c] text-white rounded-xl">
-                        Save Review
+                        <TranslatedText text="Save Review" />
                       </Button>
                     </div>
                   </div>

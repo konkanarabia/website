@@ -3,6 +3,7 @@ import EmployeeTask from '@/lib/models/EmployeeTask';
 import User from '@/lib/models/User';
 import { requirePortalRoles } from '@/lib/portal-auth';
 import EmployeeTasksClient from '@/components/employee/EmployeeTasksClient';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default async function EmployeeTasksPage() {
   const user = await requirePortalRoles(['employee', 'manager', 'hr', 'admin']);
@@ -25,10 +26,10 @@ export default async function EmployeeTasksPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
-          Task Management
+          <TranslatedText text="Task Management" />
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Track workflow assignments across travel packaging, fleet dispatch, and hospitality operations.
+          <TranslatedText text="Track workflow assignments across travel packaging, fleet dispatch, and hospitality operations." />
         </p>
       </div>
       <EmployeeTasksClient

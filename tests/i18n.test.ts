@@ -117,5 +117,12 @@ describe('i18n configuration & dictionary integrity', () => {
     expect(lookupStaticTranslation('Conversion Rate', 'de')).toBe('Konversionsrate');
     expect(lookupStaticTranslation('Partner Performance Reports', 'ar')).toBe('تقارير أداء الشريك');
     expect(lookupStaticTranslation('Publish Partner Service / Inventory', 'he')).toBe('פרסם שירות / מלאי שותף');
+    // Employee Portal (Wave 5) phrases
+    expect(lookupStaticTranslation('Attendance Management', 'es')).toBe('Gestión de asistencia');
+    expect(lookupStaticTranslation('Leave Management & Approvals', 'hi')).toBe('अवकाश प्रबंधन और स्वीकृतियाँ');
+    expect(lookupStaticTranslation('Payroll & Payslips', 'fr')).toBe('Paie & Fiches');
+    expect(lookupStaticTranslation('Company Announcements', 'de')).toBe('Unternehmensankündigungen');
+    expect(lookupStaticTranslation('Task Management', 'ar')).toBe('إدارة المهام');
+    expect(lookupStaticTranslation('Internal Employee Directory', 'ru')).toBe('Внутренний справочник сотрудников');
   });
 });
