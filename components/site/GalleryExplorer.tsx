@@ -18,10 +18,10 @@ export default function GalleryExplorer({
 }: {
   extraPhotos?: GalleryPhoto[];
 }) {
-  const allPhotos = useMemo(
-    () => [...extraPhotos, ...VERIFIED_GALLERY_PHOTOS],
-    [extraPhotos],
-  );
+  const allPhotos = useMemo(() => {
+    const dbSrcs = new Set(extraPhotos.map((p) => p.src));
+    return [...extraPhotos, ...VERIFIED_GALLERY_PHOTOS.filter((p) => !dbSrcs.has(p.src))];
+  }, [extraPhotos]);
 
   return (
     <div className="space-y-10">

@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import Header from '@/app/components/header';
 import Footer from '@/app/components/footer';
 import TravelChat from '@/components/TravelChat';
+import type { PublicSiteSettings } from '@/lib/site-settings';
 
 const WORKSPACE_PREFIXES = ['/admin', '/portal', '/employee', '/partner'];
 
@@ -14,7 +15,13 @@ export function isWorkspacePathname(pathname: string | null): boolean {
   );
 }
 
-export default function PublicShell({ children }: { children: React.ReactNode }) {
+export default function PublicShell({
+  children,
+  siteSettings,
+}: {
+  children: React.ReactNode;
+  siteSettings?: PublicSiteSettings;
+}) {
   const pathname = usePathname();
   const isWorkspace = isWorkspacePathname(pathname);
 
@@ -24,9 +31,9 @@ export default function PublicShell({ children }: { children: React.ReactNode })
 
   return (
     <>
-      <Header />
+      <Header siteSettings={siteSettings} />
       <main id="main-content">{children}</main>
-      <Footer />
+      <Footer siteSettings={siteSettings} />
       <TravelChat />
     </>
   );

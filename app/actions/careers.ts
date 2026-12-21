@@ -194,6 +194,49 @@ export async function deleteJobPosting(slug: string) {
   return { success: true };
 }
 
+export async function importDefaultJobsAdmin() {
+  await requireAdmin();
+  await dbConnect();
+
+  let imported = 0;
+  for (const job of SAMPLE_CAREER_TEMPLATES) {
+    const res = await JobPosting.updateOne(
+      { slug: job.slug },
+      {
+        $setOnInsert: {
+          slug: job.slug,
+          title: job.title,
+          department: job.department,
+          location: job.location,
+          employmentType: job.employmentType,
+          experienceLevel: job.experienceLevel,
+          description: job.description,
+          requirements: job.requirements,
+          responsibilities: job.responsibilities,
+          salaryRange: job.salaryRange || '',
+          isInternship: job.isInternship,
+          status: job.status,
+          isVerifiedLive: job.isVerifiedLive,
+        },
+      },
+      { upsert: true },
+    );
+    if (res.upsertedCount > 0) imported += 1;
+  }
+
+  await recordAuditLog({
+    actorRole: 'admin',
+    action: 'IMPORT_DEFAULT_JOBS',
+    resourceType: 'JobPosting',
+    resourceId: 'defaults',
+    summary: `Imported ${imported} default career template(s) into MongoDB`,
+  });
+
+  revalidatePath('/careers');
+  revalidatePath('/admin/careers');
+  return { success: true, imported };
+}
+
 export async function getJobApplicationsAdmin() {
   await requireAdmin();
   if (!isMongoConfigured()) return [];

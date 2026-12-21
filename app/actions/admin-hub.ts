@@ -20,6 +20,7 @@ import GalleryPhotoRecord from '@/lib/models/GalleryPhotoRecord';
 import CustomerFeedback from '@/lib/models/CustomerFeedback';
 import SiteSettings from '@/lib/models/SiteSettings';
 import AuditLog from '@/lib/models/AuditLog';
+import { DEFAULT_CONTENT_POSTS, DEFAULT_GALLERY_PHOTO_RECORDS } from '@/lib/blog-defaults';
 
 // ---- Overview & Reports ----
 
@@ -483,6 +484,7 @@ export async function deleteContentPostAdmin(slug: string) {
   await requireAdmin();
   await dbConnect();
   await ContentPost.findOneAndDelete({ slug });
+  revalidatePath('/blog');
   revalidatePath('/admin/cms');
   return { success: true };
 }
@@ -496,10 +498,102 @@ export async function addGalleryPhotoAdmin(payload: {
 }) {
   await requireAdmin();
   await dbConnect();
-  await GalleryPhotoRecord.create({ ...payload, isActive: true });
+  const created = await GalleryPhotoRecord.create({ ...payload, isActive: true });
   revalidatePath('/gallery');
   revalidatePath('/admin/cms');
-  return { success: true };
+  return { success: true, item: JSON.parse(JSON.stringify(created)) };
+}
+
+export async function updateGalleryPhotoAdmin(
+  id: string,
+  payload: {
+    title: string;
+    category: 'Hospitality' | 'Holidays' | 'PedneCar Fleet' | 'Food & Franchise' | 'Global Alliances';
+    location: string;
+    imageUrl: string;
+    caption: string;
+    isActive?: boolean;
+  },
+) {
+  await requireAdmin();
+  await dbConnect();
+  const updated = await GalleryPhotoRecord.findByIdAndUpdate(
+    id,
+    {
+      title: payload.title.trim(),
+      category: payload.category,
+      location: payload.location.trim(),
+      imageUrl: payload.imageUrl.trim(),
+      caption: payload.caption.trim(),
+      ...(typeof payload.isActive === 'boolean' ? { isActive: payload.isActive } : {}),
+    },
+    { new: true },
+  ).lean();
+  await recordAuditLog({
+    actorRole: 'admin',
+    action: 'UPDATE_GALLERY_PHOTO',
+    resourceType: 'GalleryPhotoRecord',
+    resourceId: id,
+    summary: `Updated gallery photo "${payload.title}"`,
+  });
+  revalidatePath('/gallery');
+  revalidatePath('/admin/cms');
+  return { success: true, item: updated ? JSON.parse(JSON.stringify(updated)) : null };
+}
+
+export async function importDefaultCmsAdmin() {
+  await requireAdmin();
+  await dbConnect();
+
+  let postsImported = 0;
+  for (const post of DEFAULT_CONTENT_POSTS) {
+    const res = await ContentPost.updateOne(
+      { slug: post.slug },
+      {
+        $setOnInsert: {
+          slug: post.slug,
+          postType: post.postType,
+          category: post.category,
+          title: post.title,
+          excerpt: post.excerpt,
+          contentHtml: sanitizeRichHtml(post.contentHtml) || post.contentHtml,
+          imageUrl: post.imageUrl,
+          isPublished: post.isPublished,
+        },
+      },
+      { upsert: true },
+    );
+    if (res.upsertedCount > 0) postsImported += 1;
+  }
+
+  let photosImported = 0;
+  for (const photo of DEFAULT_GALLERY_PHOTO_RECORDS) {
+    const existing = await GalleryPhotoRecord.findOne({ imageUrl: photo.imageUrl }).select('_id').lean();
+    if (!existing) {
+      await GalleryPhotoRecord.create({
+        title: photo.title,
+        category: photo.category,
+        location: photo.location,
+        imageUrl: photo.imageUrl,
+        caption: photo.caption,
+        isActive: photo.isActive,
+      });
+      photosImported += 1;
+    }
+  }
+
+  await recordAuditLog({
+    actorRole: 'admin',
+    action: 'IMPORT_DEFAULT_CMS',
+    resourceType: 'ContentPost',
+    resourceId: 'defaults',
+    summary: `Imported ${postsImported} post(s) and ${photosImported} gallery photo(s)`,
+  });
+
+  revalidatePath('/blog');
+  revalidatePath('/gallery');
+  revalidatePath('/admin/cms');
+  return { success: true, postsImported, photosImported };
 }
 
 export async function deleteGalleryPhotoAdmin(id: string) {
@@ -602,6 +696,7 @@ export async function updateSiteSettingsAdmin(payload: {
     resourceId: 'global',
     summary: 'Updated global website configuration settings',
   });
+  revalidatePath('/', 'layout');
   revalidatePath('/admin/settings');
   return { success: true };
 }

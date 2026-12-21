@@ -69,6 +69,10 @@ export default function AdminSettingsClient({
           <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Top Announcement Banner Text" /></label>
           <Input value={formData.announcementBanner} onChange={(e) => setFormData({ ...formData, announcementBanner: e.target.value })} placeholder={tr('Optional public banner text')} />
         </div>
+        <div className="space-y-1 sm:col-span-2">
+          <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Maintenance Notice (Optional)" /></label>
+          <Input value={formData.maintenanceNotice} onChange={(e) => setFormData({ ...formData, maintenanceNotice: e.target.value })} placeholder={tr('Optional maintenance notice shown above header')} />
+        </div>
       </div>
 
       <div className="space-y-2 text-sm text-gray-700">

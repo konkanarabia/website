@@ -71,8 +71,8 @@ export async function getPublicTeamMembers(): Promise<{
       return {
         slug,
         name: String(d.name),
-        designation: publicRole?.designation ?? String(d.designation),
-        department: publicRole?.department ?? String(d.department),
+        designation: String(d.designation || publicRole?.designation || ''),
+        department: String(d.department || publicRole?.department || ''),
         category: d.category || 'team',
         bio: String(d.bio || staticMatch?.bio || ''),
         extendedBio: staticMatch?.extendedBio,
@@ -166,4 +166,49 @@ export async function deleteTeamMember(slug: string) {
   revalidatePath('/team');
   revalidatePath('/admin/team');
   return { success: true };
+}
+
+export async function importDefaultTeamMembersAdmin() {
+  await requireAdmin();
+  await dbConnect();
+
+  let imported = 0;
+  for (const member of VERIFIED_AND_PLACEHOLDER_TEAM) {
+    const res = await TeamMember.updateOne(
+      { slug: member.slug },
+      {
+        $setOnInsert: {
+          slug: member.slug,
+          name: member.name,
+          designation: member.designation,
+          department: member.department,
+          category: member.category,
+          bio: member.bio,
+          qualifications: member.qualifications || '',
+          location: member.location,
+          photoUrl: member.photoUrl,
+          email: member.email || '',
+          linkedinUrl: member.linkedinUrl || '',
+          isPlaceholder: member.isPlaceholder,
+          showInPublicDirectory: member.showInPublicDirectory,
+          sortOrder: member.sortOrder,
+          isActive: true,
+        },
+      },
+      { upsert: true },
+    );
+    if (res.upsertedCount > 0) imported += 1;
+  }
+
+  await recordAuditLog({
+    actorRole: 'admin',
+    action: 'IMPORT_DEFAULT_TEAM',
+    resourceType: 'TeamMember',
+    resourceId: 'defaults',
+    summary: `Imported ${imported} default team profile(s) into MongoDB`,
+  });
+
+  revalidatePath('/team');
+  revalidatePath('/admin/team');
+  return { success: true, imported };
 }

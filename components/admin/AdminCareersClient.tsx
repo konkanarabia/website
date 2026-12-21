@@ -17,9 +17,11 @@ import { useToast } from '@/components/ui/use-toast';
 import {
   upsertJobPosting,
   deleteJobPosting,
+  importDefaultJobsAdmin,
   updateJobApplicationStatus,
   deleteJobApplication,
 } from '@/app/actions/careers';
+import { SAMPLE_CAREER_TEMPLATES } from '@/lib/careers-defaults';
 import { TranslatedText } from '@/components/TranslatedText';
 import { useTranslate } from '@/hooks/use-translated-string';
 
@@ -71,6 +73,49 @@ export default function AdminCareersClient({
   const [jobs, setJobs] = useState<JobRecord[]>(initialJobs);
   const [applications, setApplications] = useState<ApplicationRecord[]>(initialApplications);
   const [saving, setSaving] = useState(false);
+  const [importing, setImporting] = useState(false);
+
+  const dbSlugs = new Set(jobs.map((j) => j.slug));
+  const defaultOnlyJobs: JobRecord[] = SAMPLE_CAREER_TEMPLATES.filter((t) => !dbSlugs.has(t.slug)).map(
+    (t) => ({
+      slug: t.slug,
+      title: t.title,
+      department: t.department,
+      location: t.location,
+      employmentType: t.employmentType,
+      experienceLevel: t.experienceLevel,
+      description: t.description,
+      requirements: t.requirements,
+      responsibilities: t.responsibilities,
+      salaryRange: t.salaryRange || '',
+      isInternship: t.isInternship,
+      status: t.status,
+      isVerifiedLive: t.isVerifiedLive,
+    }),
+  );
+  const allJobs: Array<JobRecord & { isDefaultOnly?: boolean }> = [
+    ...jobs,
+    ...defaultOnlyJobs.map((d) => ({ ...d, isDefaultOnly: true })),
+  ];
+
+  const handleImportDefaults = async () => {
+    setImporting(true);
+    try {
+      const res = await importDefaultJobsAdmin();
+      if (res.success) {
+        setJobs((prev) => {
+          const existing = new Set(prev.map((j) => j.slug));
+          return [...prev, ...defaultOnlyJobs.filter((d) => !existing.has(d.slug))];
+        });
+        toast({
+          title: tr('Default vacancies imported'),
+          description: `${res.imported} role(s) saved to MongoDB.`,
+        });
+      }
+    } finally {
+      setImporting(false);
+    }
+  };
 
   const [formState, setFormState] = useState({
     slug: '',
@@ -199,13 +244,19 @@ export default function AdminCareersClient({
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {defaultOnlyJobs.length > 0 && (
+            <Button type="button" variant="outline" disabled={importing} onClick={handleImportDefaults}>
+              {importing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Plus className="h-4 w-4 mr-2" />}
+              <TranslatedText text="Import Defaults into DB" /> ({defaultOnlyJobs.length})
+            </Button>
+          )}
           <Button
             type="button"
             variant={activeTab === 'jobs' ? 'default' : 'outline'}
             onClick={() => setActiveTab('jobs')}
           >
             <Briefcase className="h-4 w-4 mr-2" />
-            <TranslatedText text="Vacancies" /> ({jobs.length})
+            <TranslatedText text="Vacancies" /> ({allJobs.length})
           </Button>
           <Button
             type="button"
@@ -366,35 +417,40 @@ export default function AdminCareersClient({
           </form>
 
           <div className="lg:col-span-7 space-y-3">
-            {jobs.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500 text-sm">
-                <TranslatedText text="No database vacancies created yet. Default hospitality & operations positions are displayed on /careers until you publish custom roles here." />
-              </div>
-            ) : (
-              jobs.map((job) => (
-                <div
-                  key={job.slug}
-                  className="bg-white rounded-2xl border border-gray-200 p-5 flex items-start justify-between gap-4"
-                >
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold uppercase text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
-                        <TranslatedText text={job.status} />
+            {allJobs.map((job) => (
+              <div
+                key={job.slug}
+                className="bg-white rounded-2xl border border-gray-200 p-5 flex items-start justify-between gap-4"
+              >
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-bold uppercase text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
+                      <TranslatedText text={job.status} />
+                    </span>
+                    <span
+                      className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                        job.isDefaultOnly
+                          ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                          : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      }`}
+                    >
+                      <TranslatedText text={job.isDefaultOnly ? 'Default Template' : 'Saved in DB'} />
+                    </span>
+                    <span className="text-xs text-gray-500">{job.department} • {job.location}</span>
+                    {job.isVerifiedLive && (
+                      <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 font-semibold">
+                        <CheckCircle2 className="h-3 w-3" /> <TranslatedText text="SEO Live" />
                       </span>
-                      <span className="text-xs text-gray-500">{job.department} • {job.location}</span>
-                      {job.isVerifiedLive && (
-                        <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 font-semibold">
-                          <CheckCircle2 className="h-3 w-3" /> <TranslatedText text="SEO Live" />
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="font-bold text-gray-900">{job.title}</h3>
-                    <p className="text-xs text-gray-500 font-mono">/careers/{job.slug}</p>
+                    )}
                   </div>
-                  <div className="flex gap-2 shrink-0">
-                    <Button size="sm" variant="outline" onClick={() => handleEditJob(job)}>
-                      <TranslatedText text="Edit" />
-                    </Button>
+                  <h3 className="font-bold text-gray-900">{job.title}</h3>
+                  <p className="text-xs text-gray-500 font-mono">/careers/{job.slug}</p>
+                </div>
+                <div className="flex gap-2 shrink-0">
+                  <Button size="sm" variant="outline" onClick={() => handleEditJob(job)}>
+                    <TranslatedText text="Edit" />
+                  </Button>
+                  {!job.isDefaultOnly && (
                     <Button
                       size="sm"
                       variant="destructive"
@@ -402,10 +458,10 @@ export default function AdminCareersClient({
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
-                  </div>
+                  )}
                 </div>
-              ))
-            )}
+              </div>
+            ))}
           </div>
         </div>
       ) : (

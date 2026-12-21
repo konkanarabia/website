@@ -3,8 +3,14 @@ import { BrandName } from "@/components/BrandName";
 import TranslatedText from "@/components/TranslatedText";
 import { FacebookIcon, InstagramIcon, YoutubeIcon, WhatsAppIcon, LinkedInIcon, GoogleIcon } from "./social-icons";
 import { COMPANY_INFO, LEGAL_POLICIES, OFFICE_LOCATIONS } from "@/lib/corporate-data";
+import type { PublicSiteSettings } from "@/lib/site-settings";
 
-export default function Footer() {
+export default function Footer({ siteSettings }: { siteSettings?: PublicSiteSettings }) {
+  const primaryEmail = siteSettings?.primaryEmail || COMPANY_INFO.emails.primary;
+  const indiaPhone = siteSettings?.supportPhoneIndia || COMPANY_INFO.phones.indiaPrimary;
+  const goaPhone = siteSettings?.supportPhoneGoa || COMPANY_INFO.phones.pednecarGoa;
+  const uaePhone = siteSettings?.supportPhoneUAE || COMPANY_INFO.phones.uaePrimary;
+  const waDigits = indiaPhone.replace(/\D/g, "");
   return (
     <footer className="bg-slate-50 text-slate-800 pt-16 pb-24 sm:pb-10 border-t border-slate-200">
       <div className="container mx-auto px-4 max-w-[1440px]">
@@ -64,7 +70,7 @@ export default function Footer() {
                   <span>YouTube</span>
                 </Link>
                 <a
-                  href="https://wa.me/919370528517"
+                  href={`https://wa.me/${waDigits}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400/60 hover:shadow-sm px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all"
@@ -168,14 +174,14 @@ export default function Footer() {
             <div className="space-y-3 text-sm">
               <div>
                 <p className="font-bold text-slate-900"><TranslatedText text="Email" />:</p>
-                <p className="text-slate-600 break-all">{COMPANY_INFO.emails.primary}</p>
+                <p className="text-slate-600 break-all">{primaryEmail}</p>
                 <p className="text-slate-600 break-all">{COMPANY_INFO.emails.secondary}</p>
               </div>
               <div>
                 <p className="font-bold text-slate-900"><TranslatedText text="Helpline" />:</p>
-                <p className="text-slate-600">India: +91-9370528517 | 9326380922</p>
-                <p className="text-slate-600">PedneCar Goa: +91 86258 07465</p>
-                <p className="text-slate-600">UAE: +971-555995260 | 0557337618</p>
+                <p className="text-slate-600">India: {indiaPhone} | 9326380922</p>
+                <p className="text-slate-600">PedneCar Goa: {goaPhone}</p>
+                <p className="text-slate-600">UAE: {uaePhone} | 0557337618</p>
               </div>
               <div className="pt-2 border-t border-slate-200">
                 <p className="text-[#004e7c] font-bold"><TranslatedText text="Corporate HQ (Navi Mumbai)" />:</p>

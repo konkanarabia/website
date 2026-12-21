@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/components/ui/use-toast';
-import { upsertTeamMember, deleteTeamMember } from '@/app/actions/team';
+import { upsertTeamMember, deleteTeamMember, importDefaultTeamMembersAdmin } from '@/app/actions/team';
+import { VERIFIED_AND_PLACEHOLDER_TEAM } from '@/lib/careers-defaults';
 import { TranslatedText } from '@/components/TranslatedText';
 import { useTranslate } from '@/hooks/use-translated-string';
 
@@ -37,7 +38,53 @@ export default function AdminTeamClient({
   const tr = useTranslate();
   const [members, setMembers] = useState<TeamRecord[]>(initialMembers);
   const [saving, setSaving] = useState(false);
+  const [importing, setImporting] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+
+  const dbSlugs = new Set(members.map((m) => m.slug));
+  const defaultOnlyMembers: TeamRecord[] = VERIFIED_AND_PLACEHOLDER_TEAM.filter(
+    (d) => !dbSlugs.has(d.slug),
+  ).map((d) => ({
+    slug: d.slug,
+    name: d.name,
+    designation: d.designation,
+    department: d.department,
+    category: d.category,
+    bio: d.bio,
+    qualifications: d.qualifications || '',
+    location: d.location,
+    photoUrl: d.photoUrl,
+    email: d.email || '',
+    linkedinUrl: d.linkedinUrl || '',
+    isPlaceholder: d.isPlaceholder,
+    showInPublicDirectory: d.showInPublicDirectory,
+    sortOrder: d.sortOrder,
+    isActive: true,
+  }));
+  const allRows: Array<TeamRecord & { isDefaultOnly?: boolean }> = [
+    ...members,
+    ...defaultOnlyMembers.map((d) => ({ ...d, isDefaultOnly: true })),
+  ].sort((a, b) => (a.sortOrder ?? 100) - (b.sortOrder ?? 100));
+
+  const handleImportDefaults = async () => {
+    setImporting(true);
+    try {
+      const res = await importDefaultTeamMembersAdmin();
+      if (res.success) {
+        setMembers((prev) => {
+          const existing = new Set(prev.map((m) => m.slug));
+          const additions = defaultOnlyMembers.filter((d) => !existing.has(d.slug));
+          return [...prev, ...additions].sort((a, b) => (a.sortOrder ?? 100) - (b.sortOrder ?? 100));
+        });
+        toast({
+          title: tr('Default team imported'),
+          description: `${res.imported} profile(s) saved to MongoDB.`,
+        });
+      }
+    } finally {
+      setImporting(false);
+    }
+  };
 
   const [formState, setFormState] = useState<TeamRecord>({
     slug: '',
@@ -101,11 +148,19 @@ export default function AdminTeamClient({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-gray-200 pb-4">
-        <h1 className="text-2xl font-bold text-gray-900"><TranslatedText text="Team, Leadership & Board" /></h1>
-        <p className="text-sm text-gray-500">
-          <TranslatedText text="Manage verified Founder, Board of Directors, Department Head, and Team directory profiles." />
-        </p>
+      <div className="border-b border-gray-200 pb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900"><TranslatedText text="Team, Leadership & Board" /></h1>
+          <p className="text-sm text-gray-500">
+            <TranslatedText text="Manage verified Founder, Board of Directors, Department Head, and Team directory profiles." />
+          </p>
+        </div>
+        {defaultOnlyMembers.length > 0 && (
+          <Button type="button" variant="outline" disabled={importing} onClick={handleImportDefaults}>
+            {importing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Users className="h-4 w-4 mr-2" />}
+            <TranslatedText text="Import Defaults into DB" /> ({defaultOnlyMembers.length})
+          </Button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -298,35 +353,49 @@ export default function AdminTeamClient({
         </form>
 
         <div className="lg:col-span-7 space-y-3">
-          {members.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500 text-sm">
-              <Users className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-              <TranslatedText text="No custom TeamMember records in MongoDB yet. Default verified leadership and alliance profiles are rendered until you save entries here." />
-            </div>
-          ) : (
-            members.map((m) => (
-              <div
-                key={m.slug}
-                className="bg-white rounded-2xl border border-gray-200 p-5 flex items-start justify-between gap-4"
-              >
-                <div>
+          {allRows.map((m) => (
+            <div
+              key={m.slug}
+              className="bg-white rounded-2xl border border-gray-200 p-5 flex items-start justify-between gap-4"
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
                   <p className="text-xs font-bold uppercase text-blue-700">
                     <TranslatedText text={m.category} /> • {m.department}
                   </p>
-                  <h3 className="font-bold text-gray-900">{m.name}</h3>
-                  <p className="text-sm text-gray-600">{m.designation} • {m.location}</p>
+                  <span
+                    className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                      m.isDefaultOnly
+                        ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                        : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    }`}
+                  >
+                    <TranslatedText text={m.isDefaultOnly ? 'Default (Live)' : 'Saved in DB'} />
+                  </span>
                 </div>
-                <div className="flex gap-2 shrink-0">
-                  <Button size="sm" variant="outline" onClick={() => setFormState(m)}>
-                    <TranslatedText text="Edit" />
-                  </Button>
+                <h3 className="font-bold text-gray-900">{m.name}</h3>
+                <p className="text-sm text-gray-600">{m.designation} • {m.location}</p>
+              </div>
+              <div className="flex gap-2 shrink-0">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    const { isDefaultOnly: _unused, ...record } = m;
+                    void _unused;
+                    setFormState({ ...record, qualifications: record.qualifications || '', email: record.email || '', linkedinUrl: record.linkedinUrl || '' });
+                  }}
+                >
+                  <TranslatedText text="Edit" />
+                </Button>
+                {!m.isDefaultOnly && (
                   <Button size="sm" variant="destructive" onClick={() => handleDelete(m.slug)}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
-                </div>
+                )}
               </div>
-            ))
-          )}
+            </div>
+          ))}
         </div>
       </div>
     </div>

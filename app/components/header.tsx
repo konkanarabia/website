@@ -11,6 +11,7 @@ import { LocaleSwitcher } from "@/components/locale-switcher";
 import { BrandName } from "@/components/BrandName";
 import { useI18n } from "@/lib/i18n-provider";
 import { COMPANY_INFO } from "@/lib/corporate-data";
+import type { PublicSiteSettings } from "@/lib/site-settings";
 import { FacebookIcon, InstagramIcon, YoutubeIcon, LinkedInIcon, GoogleIcon } from "./social-icons";
 import { ease, spring } from "@/lib/motion";
 
@@ -28,7 +29,17 @@ interface NavGroup {
   subItems?: NavSubItem[];
 }
 
-export default function Header() {
+function toTelHref(phone: string) {
+  return `tel:${phone.replace(/[^+\d]/g, "")}`;
+}
+
+export default function Header({ siteSettings }: { siteSettings?: PublicSiteSettings }) {
+  const indiaPhone = siteSettings?.supportPhoneIndia || COMPANY_INFO.phones.indiaPrimary;
+  const goaPhone = siteSettings?.supportPhoneGoa || COMPANY_INFO.phones.pednecarGoa;
+  const uaePhone = siteSettings?.supportPhoneUAE || COMPANY_INFO.phones.uaePrimary;
+  const primaryEmail = siteSettings?.primaryEmail || COMPANY_INFO.emails.primary;
+  const bannerText = siteSettings?.showAnnouncementBanner ? siteSettings.announcementBanner.trim() : "";
+  const maintenanceText = siteSettings?.maintenanceNotice?.trim() || "";
   const { t } = useI18n();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -157,40 +168,50 @@ export default function Header() {
 
   return (
     <>
+      {maintenanceText ? (
+        <div className="bg-amber-500 text-slate-950 text-xs font-semibold px-4 py-2 text-center">
+          {maintenanceText}
+        </div>
+      ) : null}
+      {bannerText ? (
+        <div className="bg-[#0F274A] text-amber-200 text-xs font-semibold px-4 py-2 text-center border-b border-white/10">
+          {bannerText}
+        </div>
+      ) : null}
       {/* Top Concierge & Executive Action Bar */}
       <div className="hidden xl:block bg-[#003b5e] border-b border-white/10 text-white">
         <div className="w-full mx-auto px-4 max-w-[1536px] h-9 flex items-center justify-between gap-4 text-[11px] 2xl:text-[11.5px] whitespace-nowrap">
           {/* Left: Concierge Contact Links */}
           <div className="flex items-center gap-2 2xl:gap-2.5 min-w-0 font-medium text-white/90 shrink-0">
             <a
-              href="tel:+919370528517"
+              href={toTelHref(indiaPhone)}
               className="inline-flex items-center gap-1 hover:text-sky-200 transition-colors shrink-0"
             >
               <Phone className="h-3 w-3 text-sky-300 shrink-0" />
-              <span>+91 93705 28517</span>
+              <span>{indiaPhone}</span>
             </a>
             <span className="h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
             <a
-              href="tel:+918625807465"
+              href={toTelHref(goaPhone)}
               className="hover:text-sky-200 transition-colors shrink-0"
             >
-              PedneCar: +91 86258 07465
+              PedneCar: {goaPhone}
             </a>
             <span className="hidden 2xl:inline-block h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
             <a
-              href="tel:+971555995260"
+              href={toTelHref(uaePhone)}
               className="hidden 2xl:inline hover:text-sky-200 transition-colors shrink-0"
             >
-              +971 55 599 5260
+              {uaePhone}
             </a>
             <span className="h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
             <a
-              href="mailto:bookings@konkanarabiahospitalitygroup.com"
+              href={`mailto:${primaryEmail}`}
               className="inline-flex items-center gap-1 hover:text-sky-200 transition-colors shrink-0"
-              title="bookings@konkanarabiahospitalitygroup.com"
+              title={primaryEmail}
             >
               <Mail className="h-3 w-3 text-sky-300 shrink-0" />
-              <span>bookings@konkanarabiahospitalitygroup.com</span>
+              <span>{primaryEmail}</span>
             </a>
           </div>
 
@@ -682,8 +703,8 @@ export default function Header() {
                       </div>
                     </div>
                     <div className="text-center text-xs text-slate-500 space-y-1 pt-1">
-                      <p className="font-semibold text-slate-700">+91-9370528517 | Goa: +91 86258 07465 | +971-555995260</p>
-                      <p className="text-[11px] text-slate-400">bookings@konkanarabiahospitalitygroup.com</p>
+                      <p className="font-semibold text-slate-700">{indiaPhone} | Goa: {goaPhone} | {uaePhone}</p>
+                      <p className="text-[11px] text-slate-400">{primaryEmail}</p>
                     </div>
                   </li>
                 </ul>

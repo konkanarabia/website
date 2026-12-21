@@ -9,6 +9,7 @@ import PublicShell from '@/components/PublicShell'
 import ScrollToTop from '@/components/ScrollToTop'
 import { getOrganizationSchema, getWebSiteSchema } from '@/lib/structured-data'
 import { jsonLd } from '@/lib/json-ld';
+import { getPublicSiteSettings } from '@/lib/site-settings';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-serif' })
@@ -61,11 +62,13 @@ export const metadata = {
   }
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
-}) {  return (
+}) {
+  const siteSettings = await getPublicSiteSettings();
+  return (
     <html lang="en" suppressHydrationWarning={true} data-scroll-behavior="smooth">
       <head>
         {/* Google tag (gtag.js) */}
@@ -103,7 +106,7 @@ export default function RootLayout({
           <ScrollToTop />
           <ExchangeRatesInitializer />
           <AnalyticsTracker />
-          <PublicShell>{children}</PublicShell>
+          <PublicShell siteSettings={siteSettings}>{children}</PublicShell>
           <Toaster />
         </I18nProvider>
       </body>
