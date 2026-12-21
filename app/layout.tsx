@@ -10,6 +10,8 @@ import ScrollToTop from '@/components/ScrollToTop'
 import { getOrganizationSchema, getWebSiteSchema } from '@/lib/structured-data'
 import { jsonLd } from '@/lib/json-ld';
 import { getPublicSiteSettings } from '@/lib/site-settings';
+import { getSiteContentSection } from '@/lib/site-content';
+import type { CompanySocialsData, OfficeLocationData } from '@/lib/site-content-defaults';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-serif' })
@@ -67,7 +69,11 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const siteSettings = await getPublicSiteSettings();
+  const [siteSettings, socials, offices] = await Promise.all([
+    getPublicSiteSettings(),
+    getSiteContentSection<CompanySocialsData>('socials'),
+    getSiteContentSection<OfficeLocationData[]>('offices'),
+  ]);
   return (
     <html lang="en" suppressHydrationWarning={true} data-scroll-behavior="smooth">
       <head>
@@ -106,7 +112,7 @@ export default async function RootLayout({
           <ScrollToTop />
           <ExchangeRatesInitializer />
           <AnalyticsTracker />
-          <PublicShell siteSettings={siteSettings}>{children}</PublicShell>
+          <PublicShell siteSettings={siteSettings} socials={socials} offices={offices}>{children}</PublicShell>
           <Toaster />
         </I18nProvider>
       </body>

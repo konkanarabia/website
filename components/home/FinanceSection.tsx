@@ -4,32 +4,41 @@ import { ArrowRight, CreditCard, Landmark } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PartnerLogoImage } from '@/components/shared/PartnerLogoImage';
 import TranslatedText from '@/components/TranslatedText';
-import { FINANCE_GOVERNANCE } from '@/lib/corporate-data';
 import { PAYMENT_OPTIONS } from '@/lib/payment-methods';
+import { DEFAULT_FINANCE_GOVERNANCE, type FinanceGovernanceData } from '@/lib/site-content-defaults';
 
-const GOVERNANCE_HIGHLIGHTS = [
-  {
-    key: 'auditors',
-    logo: FINANCE_GOVERNANCE.auditors.logo,
-    logoAlt: FINANCE_GOVERNANCE.auditors.logoAlt,
-    title: FINANCE_GOVERNANCE.auditors.firmName,
-    compactMeta: `Statutory Auditors · ${FINANCE_GOVERNANCE.auditors.location}`,
-    fullMeta: `${FINANCE_GOVERNANCE.auditors.roles} · ${FINANCE_GOVERNANCE.auditors.location}`,
-  },
-  {
-    key: 'bankers',
-    logo: FINANCE_GOVERNANCE.bankers.logo,
-    logoAlt: FINANCE_GOVERNANCE.bankers.logoAlt,
-    title: `Our Bankers — ${FINANCE_GOVERNANCE.bankers.name}`,
-    compactMeta: FINANCE_GOVERNANCE.bankers.regions,
-    fullMeta: `Official Corporate Banking (${FINANCE_GOVERNANCE.bankers.regions})`,
-  },
-] as const;
+function buildHighlights(governance: FinanceGovernanceData) {
+  return [
+    {
+      key: 'auditors',
+      logo: governance.auditors.logo,
+      logoAlt: governance.auditors.logoAlt,
+      title: governance.auditors.firmName,
+      compactMeta: `Statutory Auditors · ${governance.auditors.location}`,
+      fullMeta: `${governance.auditors.roles} · ${governance.auditors.location}`,
+    },
+    {
+      key: 'bankers',
+      logo: governance.bankers.logo,
+      logoAlt: governance.bankers.logoAlt,
+      title: `Our Bankers — ${governance.bankers.name}`,
+      compactMeta: governance.bankers.regions,
+      fullMeta: `Official Corporate Banking (${governance.bankers.regions})`,
+    },
+  ] as const;
+}
 
-function GovernanceCards({ compact = false }: { compact?: boolean }) {
+function GovernanceCards({
+  compact = false,
+  governance,
+}: {
+  compact?: boolean;
+  governance: FinanceGovernanceData;
+}) {
+  const highlights = buildHighlights(governance);
   return (
     <div className={compact ? 'grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1' : 'grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm'}>
-      {GOVERNANCE_HIGHLIGHTS.map((item) => (
+      {highlights.map((item) => (
         <div
           key={item.key}
           className={
@@ -70,7 +79,14 @@ function GovernanceCards({ compact = false }: { compact?: boolean }) {
 /**
  * Homepage & /finance Section: Payment Options & (in full mode) Bank & Finance Advisors.
  */
-export default function FinanceSection({ compact = false }: { compact?: boolean }) {
+export default function FinanceSection({
+  compact = false,
+  governance,
+}: {
+  compact?: boolean;
+  governance?: FinanceGovernanceData;
+}) {
+  const gov = governance ?? DEFAULT_FINANCE_GOVERNANCE;
   if (compact) {
     return (
       <section
@@ -91,7 +107,7 @@ export default function FinanceSection({ compact = false }: { compact?: boolean 
                 Encrypted Razorpay links supporting Mastercard, Visa, Diners Club, American Express,
                 Credit Card EMI options, and GST billing.
               </p>
-              <GovernanceCards compact />
+              <GovernanceCards compact governance={gov} />
             </div>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 shrink-0">
@@ -225,10 +241,10 @@ export default function FinanceSection({ compact = false }: { compact?: boolean 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 Statutory tax compliance (CIN: U55101PN2023PTC225460 · GSTIN: 27AAKCK6182G1Z7 ·
                 PAN: AAKCK6182G), audited financial governance, and official banking across{' '}
-                {FINANCE_GOVERNANCE.bankers.regions}.
+                {gov.bankers.regions}.
               </p>
 
-              <GovernanceCards />
+              <GovernanceCards governance={gov} />
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">

@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageBanner from '@/components/site/PageBanner';
 import FaqExplorer from '@/components/site/FaqExplorer';
-import { FAQ_ENTRIES } from '@/lib/corporate-data';
+import { getSiteContentSection } from '@/lib/site-content';
+import type { FaqItemData } from '@/lib/site-content-defaults';
 import { jsonLd } from '@/lib/json-ld';
 import { Button } from '@/components/ui/button';
 
@@ -13,11 +14,12 @@ export const metadata: Metadata = {
   alternates: { canonical: '/faqs' },
 };
 
-export default function FaqsPage() {
+export default async function FaqsPage() {
+  const faqEntries = await getSiteContentSection<FaqItemData[]>('faqs');
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: FAQ_ENTRIES.map((faq) => ({
+    mainEntity: faqEntries.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: {
@@ -49,7 +51,7 @@ export default function FaqsPage() {
       />
 
       <div className="container mx-auto px-4 sm:px-6 max-w-4xl py-14 space-y-12">
-        <FaqExplorer />
+        <FaqExplorer entries={faqEntries} />
 
         <div className="bg-[#004e7c] text-white rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5">

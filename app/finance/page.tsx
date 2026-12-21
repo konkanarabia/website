@@ -13,8 +13,9 @@ import {
 import PageBanner from '@/components/site/PageBanner';
 import { PartnerLogoImage } from '@/components/shared/PartnerLogoImage';
 import { Button } from '@/components/ui/button';
-import { FINANCE_GOVERNANCE, STATUTORY_REGISTRATIONS } from '@/lib/corporate-data';
 import { PAYMENT_OPTIONS } from '@/lib/payment-methods';
+import { getSiteContentSection } from '@/lib/site-content';
+import type { FinanceGovernanceData, StatutoryRegData } from '@/lib/site-content-defaults';
 
 export const metadata: Metadata = {
   title: 'Finance, Payment Options, Auditors & Bankers',
@@ -23,40 +24,44 @@ export const metadata: Metadata = {
   alternates: { canonical: '/finance' },
 };
 
-const FINANCE_STATUTORY = STATUTORY_REGISTRATIONS.filter((item) =>
-  ['Corporate Identification Number (CIN)', 'Permanent Account Number (PAN)', 'Tax Deduction Account Number (TAN)', 'GSTIN'].includes(
-    item.label,
-  ),
-);
+export default async function FinancePage() {
+  const [governance, allRegs] = await Promise.all([
+    getSiteContentSection<FinanceGovernanceData>('financeGovernance'),
+    getSiteContentSection<StatutoryRegData[]>('statutoryRegistrations'),
+  ]);
 
-const FINANCE_DESKS = [
-  {
-    role: FINANCE_GOVERNANCE.auditors.firmName,
-    subtitle: FINANCE_GOVERNANCE.auditors.roles,
-    scope: FINANCE_GOVERNANCE.auditors.summary,
-    status: FINANCE_GOVERNANCE.auditors.location,
-    logo: FINANCE_GOVERNANCE.auditors.logo,
-    logoAlt: FINANCE_GOVERNANCE.auditors.logoAlt,
-  },
-  {
-    role: `Our Bankers — ${FINANCE_GOVERNANCE.bankers.name}`,
-    subtitle: `Official Corporate Banking (${FINANCE_GOVERNANCE.bankers.regions})`,
-    scope: FINANCE_GOVERNANCE.bankers.summary,
-    status: `${FINANCE_GOVERNANCE.bankers.regions} · Verified beneficiary details issued directly on official proforma invoices.`,
-    logo: FINANCE_GOVERNANCE.bankers.logo,
-    logoAlt: FINANCE_GOVERNANCE.bankers.logoAlt,
-  },
-  {
-    role: 'Franchise & Expansion Finance Desk',
-    subtitle: 'Business Development & Capital Structuring',
-    scope: 'Unit economics review, franchisee capital structuring, and cross-border joint-venture coordination.',
-    status: 'Coordinated via Navi Mumbai HQ Finance & Business Development Desk.',
-    logo: null,
-    logoAlt: '',
-  },
-] as const;
+  const FINANCE_STATUTORY = allRegs.filter((item) =>
+    ['Corporate Identification Number (CIN)', 'Permanent Account Number (PAN)', 'Tax Deduction Account Number (TAN)', 'GSTIN'].includes(
+      item.label,
+    ),
+  );
 
-export default function FinancePage() {
+  const FINANCE_DESKS = [
+    {
+      role: governance.auditors.firmName,
+      subtitle: governance.auditors.roles,
+      scope: governance.auditors.summary,
+      status: governance.auditors.location,
+      logo: governance.auditors.logo,
+      logoAlt: governance.auditors.logoAlt,
+    },
+    {
+      role: `Our Bankers — ${governance.bankers.name}`,
+      subtitle: `Official Corporate Banking (${governance.bankers.regions})`,
+      scope: governance.bankers.summary,
+      status: `${governance.bankers.regions} · Verified beneficiary details issued directly on official proforma invoices.`,
+      logo: governance.bankers.logo,
+      logoAlt: governance.bankers.logoAlt,
+    },
+    {
+      role: 'Franchise & Expansion Finance Desk',
+      subtitle: 'Business Development & Capital Structuring',
+      scope: 'Unit economics review, franchisee capital structuring, and cross-border joint-venture coordination.',
+      status: 'Coordinated via Navi Mumbai HQ Finance & Business Development Desk.',
+      logo: null,
+      logoAlt: '',
+    },
+  ] as const;
   return (
     <div className="min-h-screen bg-slate-50">
       <PageBanner

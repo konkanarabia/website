@@ -12,6 +12,12 @@ import CertificateShowcase from './components/certificate-showcase';
 import Testimonials from './components/testimonials';
 import { getHomeFAQSchema, getLocalBusinessSchema } from '@/lib/structured-data';
 import { jsonLd } from '@/lib/json-ld';
+import { getSiteContentSection } from '@/lib/site-content';
+import type {
+  FinanceGovernanceData,
+  HeroSlideData,
+  PartnerGroupsData,
+} from '@/lib/site-content-defaults';
 
 export const metadata: Metadata = {
   title: {
@@ -39,7 +45,13 @@ export const metadata: Metadata = {
   },
 }
 
-export default function Home() {
+export default async function Home() {
+  const [heroSlides, partners, financeGovernance] = await Promise.all([
+    getSiteContentSection<HeroSlideData[]>('heroSlides'),
+    getSiteContentSection<PartnerGroupsData>('partners'),
+    getSiteContentSection<FinanceGovernanceData>('financeGovernance'),
+  ]);
+
   return (
     <div className="min-h-screen">
       {/* Schema.org FAQ and LocalBusiness structured data */}
@@ -55,15 +67,15 @@ export default function Home() {
           __html: jsonLd(getLocalBusinessSchema()),
         }}
       />
-      <Hero />
+      <Hero slides={heroSlides} />
       <ServiceMarquee />
       <FeaturedDestinations />
       <VehicleRentalSection />
       <SpecializedServices />
       <UpcomingProject />
       <LocalSeoSection />
-      <Partners />
-      <FinanceSection compact />
+      <Partners data={partners} />
+      <FinanceSection compact governance={financeGovernance} />
       <CertificateShowcase />
       <Testimonials />
     </div>

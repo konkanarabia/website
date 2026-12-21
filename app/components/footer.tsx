@@ -2,10 +2,24 @@ import Link from "next/link";
 import { BrandName } from "@/components/BrandName";
 import TranslatedText from "@/components/TranslatedText";
 import { FacebookIcon, InstagramIcon, YoutubeIcon, WhatsAppIcon, LinkedInIcon, GoogleIcon } from "./social-icons";
-import { COMPANY_INFO, LEGAL_POLICIES, OFFICE_LOCATIONS } from "@/lib/corporate-data";
+import { COMPANY_INFO, LEGAL_POLICIES } from "@/lib/corporate-data";
 import type { PublicSiteSettings } from "@/lib/site-settings";
+import { DEFAULT_OFFICES, type CompanySocialsData, type OfficeLocationData } from "@/lib/site-content-defaults";
 
-export default function Footer({ siteSettings }: { siteSettings?: PublicSiteSettings }) {
+export default function Footer({
+  siteSettings,
+  socials,
+  offices,
+}: {
+  siteSettings?: PublicSiteSettings;
+  socials?: CompanySocialsData;
+  offices?: OfficeLocationData[];
+}) {
+  const socialLinks = socials ?? COMPANY_INFO.socials;
+  const officeList: OfficeLocationData[] = offices && offices.length > 0 ? offices : DEFAULT_OFFICES;
+  const hqOffice = officeList.find((o) => o.id === "vashi-hq") ?? officeList[0];
+  const goaOffice = officeList.find((o) => o.id === "goa-pednecar") ?? officeList[2] ?? officeList[0];
+  const dubaiOffice = officeList.find((o) => o.id === "dubai-uae") ?? officeList[3] ?? officeList[0];
   const primaryEmail = siteSettings?.primaryEmail || COMPANY_INFO.emails.primary;
   const indiaPhone = siteSettings?.supportPhoneIndia || COMPANY_INFO.phones.indiaPrimary;
   const goaPhone = siteSettings?.supportPhoneGoa || COMPANY_INFO.phones.pednecarGoa;
@@ -40,7 +54,7 @@ export default function Footer({ siteSettings }: { siteSettings?: PublicSiteSett
               </p>
               <div className="flex flex-wrap gap-2 items-center">
                 <Link
-                  href={COMPANY_INFO.socials.facebook}
+                  href={socialLinks.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#1877F2]/50 hover:shadow-sm px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all"
@@ -50,7 +64,7 @@ export default function Footer({ siteSettings }: { siteSettings?: PublicSiteSett
                   <span>Facebook</span>
                 </Link>
                 <Link
-                  href={COMPANY_INFO.socials.instagram}
+                  href={socialLinks.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-pink-400/60 hover:shadow-sm px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all"
@@ -60,7 +74,7 @@ export default function Footer({ siteSettings }: { siteSettings?: PublicSiteSett
                   <span>Instagram</span>
                 </Link>
                 <Link
-                  href={COMPANY_INFO.socials.youtube}
+                  href={socialLinks.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-red-400/60 hover:shadow-sm px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all"
@@ -80,7 +94,7 @@ export default function Footer({ siteSettings }: { siteSettings?: PublicSiteSett
                   <span>WhatsApp</span>
                 </a>
                 <Link
-                  href={COMPANY_INFO.socials.linkedin}
+                  href={socialLinks.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#0A66C2]/60 hover:shadow-sm px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all"
@@ -90,7 +104,7 @@ export default function Footer({ siteSettings }: { siteSettings?: PublicSiteSett
                   <span>LinkedIn</span>
                 </Link>
                 <Link
-                  href={COMPANY_INFO.socials.google}
+                  href={socialLinks.google}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#4285F4]/60 hover:shadow-sm px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-all"
@@ -186,35 +200,39 @@ export default function Footer({ siteSettings }: { siteSettings?: PublicSiteSett
               <div className="pt-2 border-t border-slate-200">
                 <p className="text-[#004e7c] font-bold"><TranslatedText text="Corporate HQ (Navi Mumbai)" />:</p>
                 <p className="text-slate-600 text-xs leading-relaxed">
-                  Office No:S-144, 2nd Floor, Haware Fantasia Business Park, Sector 30A, Vashi, Navi Mumbai 400703
+                  {hqOffice.address}
                 </p>
-                <a
-                  href={OFFICE_LOCATIONS[0].mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block text-[11px] font-bold text-[#0066a1] hover:underline mt-1"
-                >
-                  <TranslatedText text="Open Google Location →" />
-                </a>
+                {hqOffice.mapUrl ? (
+                  <a
+                    href={hqOffice.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block text-[11px] font-bold text-[#0066a1] hover:underline mt-1"
+                  >
+                    <TranslatedText text="Open Google Location →" />
+                  </a>
+                ) : null}
               </div>
               <div className="pt-2 border-t border-slate-200">
                 <p className="text-slate-800 font-bold"><TranslatedText text="Goa Fleet Desk (PedneCar)" />:</p>
                 <p className="text-slate-600 text-xs leading-relaxed">
-                  Flat No.203, Magic Marvel, Peddem, Mapusa, Goa 403507
+                  {goaOffice.address}
                 </p>
-                <a
-                  href={OFFICE_LOCATIONS[2].mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block text-[11px] font-bold text-[#0066a1] hover:underline mt-1"
-                >
-                  <TranslatedText text="View Goa Desk on Google →" />
-                </a>
+                {goaOffice.mapUrl ? (
+                  <a
+                    href={goaOffice.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block text-[11px] font-bold text-[#0066a1] hover:underline mt-1"
+                  >
+                    <TranslatedText text="View Goa Desk on Google →" />
+                  </a>
+                ) : null}
               </div>
               <div className="pt-2 border-t border-slate-200">
-                <p className="text-[#004e7c] font-bold">Dubai: KonkanArabia Tourism LLC</p>
+                <p className="text-[#004e7c] font-bold">Dubai: {dubaiOffice.title}</p>
                 <p className="text-slate-600 text-xs leading-relaxed">
-                  507, Binshama 2, Al Barsha 1, Opp. Armada Residence, Dubai, UAE
+                  {dubaiOffice.address}
                 </p>
               </div>
             </div>

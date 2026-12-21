@@ -5,6 +5,8 @@ import { Card } from "@/components/ui/card";
 import CertificateShowcase from "../components/certificate-showcase";
 import { Globe, Heart, Anchor, Utensils, Hotel, Compass, Quote, Award } from "lucide-react";
 import TranslatedText from "@/components/TranslatedText";
+import { getSiteContentSection } from "@/lib/site-content";
+import type { AboutPageContentData } from "@/lib/site-content-defaults";
 
 export const metadata: Metadata = {
   title: 'About Us — Connecting Konkan with Arabian Hospitality',
@@ -13,7 +15,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/about' },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const about = await getSiteContentSection<AboutPageContentData>('aboutContent');
   return (
     <div className="bg-white">
       {/* Refined About Hero Section */}
@@ -30,10 +33,10 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900/60 via-slate-900/40 to-slate-900"></div>
         <div className="relative z-10 text-center px-4">
           <h1 className="text-5xl md:text-7xl font-serif font-bold text-white mb-4 tracking-tight">
-            <TranslatedText text="Our Story" />
+            <TranslatedText text={about.heroTitle} />
           </h1>
           <p className="text-xl text-slate-200 font-serif italic max-w-2xl mx-auto drop-shadow-sm">
-            <TranslatedText text='"A journey between two unique regions, connecting nations through hospitality."' />
+            <TranslatedText text={about.heroQuote} />
           </p>
         </div>
       </section>
@@ -65,7 +68,7 @@ export default function AboutPage() {
             
             <div className="space-y-6 text-lg text-slate-600 leading-relaxed font-light">
               <p className="text-slate-900 font-medium text-xl font-serif">
-                <TranslatedText text="KonkanArabia Hospitality & Holiday Mgmt. Pvt. Ltd. was born from a simple yet powerful idea: to bridge two unique worlds." />
+                <TranslatedText text={about.storyIntro} />
               </p>
               
               <div className="grid gap-8 pt-4">
@@ -75,10 +78,10 @@ export default function AboutPage() {
                     </div>
                     <div>
                         <h4 className="font-bold text-slate-900 text-xl mb-2 font-serif">
-                          <TranslatedText text="The Konkan Essence" />
+                          <TranslatedText text={about.konkanTitle} />
                         </h4>
                         <p className="text-slate-600">
-                          <TranslatedText text="India’s untouched coastline—rich with coconut groves, turquoise waters, Malvani spices, and a tradition of heartfelt warmth." />
+                          <TranslatedText text={about.konkanDescription} />
                         </p>
                     </div>
                 </div>
@@ -89,17 +92,17 @@ export default function AboutPage() {
                     </div>
                     <div>
                         <h4 className="font-bold text-slate-900 text-xl mb-2 font-serif">
-                          <TranslatedText text="The Arabian Spirit" />
+                          <TranslatedText text={about.arabianTitle} />
                         </h4>
                         <p className="text-slate-600">
-                          <TranslatedText text="The visionary ambition of Dubai and the UAE—known for refined luxury, world-class service, and the royal art of welcoming the world." />
+                          <TranslatedText text={about.arabianDescription} />
                         </p>
                     </div>
                 </div>
               </div>
 
               <p className="pt-6 border-t border-slate-100 italic">
-                <TranslatedText text="Beyond service, we offer a responsibility. We bring the authenticity of Konkan together with the global mindset of Dubai to create something truly exceptional." />
+                <TranslatedText text={about.closingNote} />
               </p>
             </div>
           </div>
@@ -308,13 +311,13 @@ export default function AboutPage() {
               </div>
               <div className="md:w-2/3 text-center md:text-left text-white">
                 <h3 className="text-sm font-bold tracking-[0.3em] uppercase mb-6 opacity-80">
-                  <TranslatedText text="The Vision" />
+                  <TranslatedText text={about.visionLabel} />
                 </h3>
                 <h4 className="text-3xl md:text-5xl font-serif font-bold leading-tight mb-8">
-                  <TranslatedText text='Positioning Konkan on the <span className="opacity-70 italic">world stage</span>' isHtml />
+                  <TranslatedText text={about.visionHeadline} />
                 </h4>
                 <p className="text-xl md:text-2xl font-light leading-relaxed opacity-90">
-                  <TranslatedText text="Our goal is to transform the Konkan coast into a globally admired destination, powered by the operational excellence and international outlook of Dubai." />
+                  <TranslatedText text={about.visionDescription} />
                 </p>
               </div>
             </div>

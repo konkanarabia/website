@@ -15,6 +15,7 @@ import {
   Hotel,
   Inbox,
   LayoutDashboard,
+  LayoutTemplate,
   LogOut,
   Map,
   MessageSquare,
@@ -130,6 +131,10 @@ export default function AdminSidebarNav({ setMobileMenuOpen }: AdminSidebarNavPr
           <Link href="/admin/cms" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/cms') || false)}>
             <FileText className="w-5 h-5 mr-3 shrink-0" />
             <TranslatedText text="Content, Gallery & Alerts" />
+          </Link>
+          <Link href="/admin/pages" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/pages') || false)}>
+            <LayoutTemplate className="w-5 h-5 mr-3 shrink-0" />
+            <TranslatedText text="Pages & Site Content" />
           </Link>
           <Link href="/admin/translations" onClick={closeMobile} className={navClass(pathname === '/admin/translations')}>
             <Globe className="w-5 h-5 mr-3 shrink-0" />

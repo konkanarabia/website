@@ -2,15 +2,16 @@
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { FAQ_ENTRIES } from '@/lib/corporate-data';
+import { DEFAULT_FAQS, type FaqItemData } from '@/lib/site-content-defaults';
 import { TranslatedText } from '@/components/TranslatedText';
 
-export default function FaqExplorer() {
-  const [openId, setOpenId] = useState<string | null>(FAQ_ENTRIES[0]?.id ?? null);
+export default function FaqExplorer({ entries }: { entries?: FaqItemData[] } = {}) {
+  const faqList = entries && entries.length > 0 ? entries : DEFAULT_FAQS;
+  const [openId, setOpenId] = useState<string | null>(faqList[0]?.id ?? null);
 
   return (
     <div className="space-y-3">
-      {FAQ_ENTRIES.map((faq) => {
+      {faqList.map((faq) => {
         const isOpen = openId === faq.id;
         return (
           <div

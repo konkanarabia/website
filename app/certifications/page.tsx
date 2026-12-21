@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { FileCheck2, ExternalLink, Download, ShieldCheck } from 'lucide-react';
 import PageBanner from '@/components/site/PageBanner';
 import CertificateShowcase from '@/app/components/certificate-showcase';
-import { COMPANY_INFO, STATUTORY_REGISTRATIONS } from '@/lib/corporate-data';
+import { COMPANY_INFO } from '@/lib/corporate-data';
+import { getSiteContentSection } from '@/lib/site-content';
+import type { StatutoryRegData } from '@/lib/site-content-defaults';
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
@@ -13,7 +15,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/certifications' },
 };
 
-export default function CertificationsPage() {
+export default async function CertificationsPage() {
+  const registrations = await getSiteContentSection<StatutoryRegData[]>('statutoryRegistrations');
   return (
     <div className="min-h-screen bg-slate-50">
       <PageBanner
@@ -64,7 +67,7 @@ export default function CertificationsPage() {
           </div>
 
           <div className="divide-y divide-slate-100">
-            {STATUTORY_REGISTRATIONS.map((reg) => (
+            {registrations.map((reg) => (
               <div
                 key={reg.label}
                 className="px-6 sm:px-8 py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-center hover:bg-slate-50/70 transition-colors"

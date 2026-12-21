@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Partners from "../components/partners";
 import DivisionEnquiryBox from "@/components/site/DivisionEnquiryBox";
+import { getSiteContentSection } from "@/lib/site-content";
+import type { PartnerGroupsData } from "@/lib/site-content-defaults";
 
 export const metadata: Metadata = {
   title: "Global Travel, B2B & Hospitality Partners",
@@ -8,10 +10,12 @@ export const metadata: Metadata = {
   alternates: { canonical: '/partners' },
 };
 
-export default function PartnersPage() {
+export default async function PartnersPage() {
+  const partnersData = await getSiteContentSection<PartnerGroupsData>('partners');
+
   return (
     <div className="pt-20 bg-slate-50">
-      <Partners headingTag="h1" />
+      <Partners headingTag="h1" data={partnersData} />
       <section id="b2b-enquiry" className="container mx-auto px-4 max-w-4xl pb-20 scroll-mt-24">
         <DivisionEnquiryBox
           travelType="B2B Partnership"

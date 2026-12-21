@@ -12,192 +12,13 @@ import { Button } from "@/components/ui/button"
 import { BrandName } from "@/components/BrandName"
 import TranslatedText from "@/components/TranslatedText"
 import { ease, spring } from "@/lib/motion"
+import { DEFAULT_HERO_SLIDES, type HeroSlideData } from "@/lib/site-content-defaults"
 
 // Import Swiper styles
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/effect-fade'
-
-interface HeroSlide {
-  id: number;
-  location: string;
-  title: string;
-  subtitle: string;
-  image: string;
-  cta: string;
-  link: string;
-  badge: string;
-  priority: boolean;
-  isBanner?: boolean;
-  objectPosition?: string;
-}
-
-const heroSlides: HeroSlide[] = [
-  // ── Flagship Brand Welcome ─────────────────────────
-  {
-    id: 1,
-    location: "Konkan & Arabia",
-    title: "Welcome to KonkanArabia Hospitality Group",
-    subtitle: "Hospitality is our Passion & Culture — Hotels · Food & Beverages · Holidays · Events",
-    image: "/hero/hero-konkanarabia-welcome.webp",
-    cta: "Explore Packages",
-    link: "/destinations",
-    badge: "One Brand · Many Experiences",
-    priority: true,
-    isBanner: true,
-  },
-  // ── International ──────────────────────────────────
-  {
-    id: 2,
-    location: "Dubai, UAE",
-    title: "Experience the Peak of Luxury",
-    subtitle: "Burj Khalifa · Desert Safaris · World-Class Shopping",
-    image: "/hero/hero-dubai.webp?v=4",
-    cta: "Explore Dubai Tours",
-    link: "/destinations",
-    badge: "Signature International Experience",
-    priority: false,
-  },
-  {
-    id: 3,
-    location: "Europe",
-    title: "Discover Bespoke European Journeys",
-    subtitle: "Spain · France · Italy · Switzerland · Curated Luxury Itineraries",
-    image: "/hero/hero-europe.webp",
-    cta: "Explore Europe JV",
-    link: "/europe-joint-venture",
-    badge: "KonkanArabia × Travel Studio",
-    priority: false,
-    objectPosition: "object-[center_45%]",
-  },
-  {
-    id: 4,
-    location: "Vietnam",
-    title: "Timeless Beauty of Vietnam",
-    subtitle: "Ha Long Bay · Hoi An · Mekong Delta",
-    image: "/hero/hero-vietnam.webp?v=4",
-    cta: "Discover Vietnam",
-    link: "/destinations",
-    badge: "Trending Exotic Getaway",
-    priority: false,
-  },
-  // ── Konkan, Goa & Signature Hospitality ────────────
-  {
-    id: 5,
-    location: "Konkan Coast, India",
-    title: "Serene Beauty of the Konkan Coast",
-    subtitle: "Misty Sahyadris · Historic Sea Forts · Untouched Coastal Charm",
-    image: "/destinations/domestic/Konkan.webp",
-    cta: "Explore Konkan Tours",
-    link: "/destinations",
-    badge: "Our Coastal Heritage",
-    priority: false,
-  },
-  {
-    id: 6,
-    location: "Goa, India",
-    title: "Coastal Journeys with PedneCar",
-    subtitle: "24/7 MOPA & Dabolim Transfers · Toyota Rumion 7-Seaters · Verified Chauffeurs",
-    image: "/vehicles/pednecar-hero-banner.jpg",
-    cta: "Book PedneCar Taxi",
-    link: "/pednecar",
-    badge: "Signature Goa Tourist Fleet",
-    priority: false,
-    objectPosition: "object-[center_80%]",
-  },
-  {
-    id: 7,
-    location: "Goa Beaches, India",
-    title: "Sun-Kissed Shores of Goa",
-    subtitle: "Palm-Lined Coves · Boutique Beach Huts · Unforgettable Sunsets",
-    image: "/destinations/domestic/Goa.webp",
-    cta: "Explore Goa Packages",
-    link: "/destinations",
-    badge: "Coastal Paradise",
-    priority: false,
-  },
-  {
-    id: 8,
-    location: "Konkan Hospitality",
-    title: "Luxury Stays in Red Laterite",
-    subtitle: "Beachfront Villas · Poolside Retreats · Authentic Konkan Hospitality",
-    image: "/hero/hero-konkan-resort.webp",
-    cta: "Explore Luxury Stays",
-    link: "/hospitality",
-    badge: "KonkanArabia Resorts",
-    priority: false,
-    objectPosition: "object-[center_60%]",
-  },
-  {
-    id: 9,
-    location: "Mumbai to Malabar",
-    title: "Authentic Flavors of Konkan",
-    subtitle: "Mumbai to Malabar Food Express · Coastal Gastronomy · Franchise Models",
-    image: "/hero/hero-coastal-dining.webp",
-    cta: "View Dining & Franchise",
-    link: "/franchise",
-    badge: "Food, Dining & Franchise",
-    priority: false,
-    objectPosition: "object-[center_65%]",
-  },
-  // ── Domestic Heritage & Mountains ──────────────────
-  {
-    id: 10,
-    location: "Delhi & Agra, India",
-    title: "A Monument to Eternal Love",
-    subtitle: "Taj Mahal · Red Fort · Qutub Minar · Fatehpur Sikri",
-    image: "/hero/hero-delhi-agra.webp?v=4",
-    cta: "Explore Delhi & Agra",
-    link: "/destinations",
-    badge: "Golden Triangle Heritage",
-    priority: false,
-  },
-  {
-    id: 11,
-    location: "Rajasthan, India",
-    title: "The Land of Maharajas",
-    subtitle: "Amer Fort · Jaisalmer · City Palace · Thar Desert",
-    image: "/hero/hero-rajasthan.webp?v=4",
-    cta: "Explore Rajasthan",
-    link: "/destinations",
-    badge: "Royal Palaces & Forts",
-    priority: false,
-  },
-  {
-    id: 12,
-    location: "Kashmir, India",
-    title: "Paradise on Earth",
-    subtitle: "Dal Lake Houseboats · Gulmarg Meadows · Snow-Capped Peaks",
-    image: "/destinations/domestic/Kashmir.webp",
-    cta: "Explore Kashmir",
-    link: "/destinations",
-    badge: "Himalayan Escapes",
-    priority: false,
-  },
-  {
-    id: 13,
-    location: "Bangalore & Mysore, India",
-    title: "Royal Heritage of the South",
-    subtitle: "Mysore Palace · Brindavan Gardens · Coorg Coffee Estates",
-    image: "/hero/hero-mysore.webp?v=4",
-    cta: "Discover South India",
-    link: "/destinations",
-    badge: "Coffee Hills & Heritage",
-    priority: false,
-  },
-  {
-    id: 14,
-    location: "Kerala, India",
-    title: "God's Own Country",
-    subtitle: "Alleppey Backwaters · Munnar Tea Gardens · Kovalam Beach",
-    image: "/hero/hero-kerala.webp?v=4",
-    cta: "Explore Kerala",
-    link: "/destinations",
-    badge: "Backwaters & Green Hills",
-    priority: false,
-  },
-]
 
 /** Floating chip orbiting the hero, adapted from freshcart-landing motion system. */
 function HeroFloatChip({
@@ -234,7 +55,8 @@ function HeroFloatChip({
   );
 }
 
-export default function Hero() {
+export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
+  const heroSlides = slides && slides.length > 0 ? slides : DEFAULT_HERO_SLIDES;
   const swiperRef = useRef<SwiperRef>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const reduce = useReducedMotion();
@@ -253,7 +75,7 @@ export default function Hero() {
     }
   };
 
-  const activeSlide = heroSlides[activeIndex];
+  const activeSlide = heroSlides[activeIndex] ?? heroSlides[0];
 
   return (
     <section className="relative h-[480px] sm:h-[530px] md:h-[620px] lg:h-[600px] overflow-hidden bg-[#002238]">

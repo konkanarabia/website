@@ -12,6 +12,7 @@ import { BrandName } from "@/components/BrandName";
 import { useI18n } from "@/lib/i18n-provider";
 import { COMPANY_INFO } from "@/lib/corporate-data";
 import type { PublicSiteSettings } from "@/lib/site-settings";
+import type { CompanySocialsData } from "@/lib/site-content-defaults";
 import { FacebookIcon, InstagramIcon, YoutubeIcon, LinkedInIcon, GoogleIcon } from "./social-icons";
 import { ease, spring } from "@/lib/motion";
 
@@ -33,7 +34,14 @@ function toTelHref(phone: string) {
   return `tel:${phone.replace(/[^+\d]/g, "")}`;
 }
 
-export default function Header({ siteSettings }: { siteSettings?: PublicSiteSettings }) {
+export default function Header({
+  siteSettings,
+  socials,
+}: {
+  siteSettings?: PublicSiteSettings;
+  socials?: CompanySocialsData;
+}) {
+  const socialLinks = socials ?? COMPANY_INFO.socials;
   const indiaPhone = siteSettings?.supportPhoneIndia || COMPANY_INFO.phones.indiaPrimary;
   const goaPhone = siteSettings?.supportPhoneGoa || COMPANY_INFO.phones.pednecarGoa;
   const uaePhone = siteSettings?.supportPhoneUAE || COMPANY_INFO.phones.uaePrimary;
@@ -252,7 +260,7 @@ export default function Header({ siteSettings }: { siteSettings?: PublicSiteSett
             <div className="flex items-center gap-1.5">
               <LocaleSwitcher className="h-7 w-7 rounded-md text-white/85 hover:text-white hover:bg-white/15" />
               <Link
-                href={COMPANY_INFO.socials.facebook}
+                href={socialLinks.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-white/80 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
@@ -262,7 +270,7 @@ export default function Header({ siteSettings }: { siteSettings?: PublicSiteSett
                 <FacebookIcon size={20} className="w-5 h-5" />
               </Link>
               <Link
-                href={COMPANY_INFO.socials.instagram}
+                href={socialLinks.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-white/80 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
@@ -272,7 +280,7 @@ export default function Header({ siteSettings }: { siteSettings?: PublicSiteSett
                 <InstagramIcon size={20} className="w-5 h-5" />
               </Link>
               <Link
-                href={COMPANY_INFO.socials.youtube}
+                href={socialLinks.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-white/80 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
@@ -282,7 +290,7 @@ export default function Header({ siteSettings }: { siteSettings?: PublicSiteSett
                 <YoutubeIcon size={20} className="w-5 h-5" />
               </Link>
               <Link
-                href={COMPANY_INFO.socials.linkedin}
+                href={socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-white/80 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
@@ -292,7 +300,7 @@ export default function Header({ siteSettings }: { siteSettings?: PublicSiteSett
                 <LinkedInIcon size={20} className="w-5 h-5" />
               </Link>
               <Link
-                href={COMPANY_INFO.socials.google}
+                href={socialLinks.google}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-6 w-6 rounded-md ring-1 ring-white/25 hover:ring-white/80 hover:scale-110 transition-all flex items-center justify-center shadow-xs"
@@ -661,7 +669,7 @@ export default function Header({ siteSettings }: { siteSettings?: PublicSiteSett
                       />
                       <div className="flex items-center gap-3">
                         <Link
-                          href={COMPANY_INFO.socials.facebook}
+                          href={socialLinks.facebook}
                           target="_blank"
                           rel="noopener noreferrer"
                           title="Facebook"
@@ -669,7 +677,7 @@ export default function Header({ siteSettings }: { siteSettings?: PublicSiteSett
                           <FacebookIcon size={24} className="w-6 h-6" />
                         </Link>
                         <Link
-                          href={COMPANY_INFO.socials.instagram}
+                          href={socialLinks.instagram}
                           target="_blank"
                           rel="noopener noreferrer"
                           title="Instagram"
@@ -677,7 +685,7 @@ export default function Header({ siteSettings }: { siteSettings?: PublicSiteSett
                           <InstagramIcon size={24} className="w-6 h-6" />
                         </Link>
                         <Link
-                          href={COMPANY_INFO.socials.youtube}
+                          href={socialLinks.youtube}
                           target="_blank"
                           rel="noopener noreferrer"
                           title="YouTube"
@@ -685,7 +693,7 @@ export default function Header({ siteSettings }: { siteSettings?: PublicSiteSett
                           <YoutubeIcon size={24} className="w-6 h-6" />
                         </Link>
                         <Link
-                          href={COMPANY_INFO.socials.linkedin}
+                          href={socialLinks.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
                           title="LinkedIn"
@@ -693,7 +701,7 @@ export default function Header({ siteSettings }: { siteSettings?: PublicSiteSett
                           <LinkedInIcon size={24} className="w-6 h-6" />
                         </Link>
                         <Link
-                          href={COMPANY_INFO.socials.google}
+                          href={socialLinks.google}
                           target="_blank"
                           rel="noopener noreferrer"
                           title="Google Profile"
