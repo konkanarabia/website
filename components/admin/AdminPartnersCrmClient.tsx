@@ -10,6 +10,8 @@ import {
   assignPartnerEnquiryAdmin,
   replySupportTicketAdmin,
 } from '@/app/actions/admin-hub';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function AdminPartnersCrmClient({
   initialPartners,
@@ -21,6 +23,7 @@ export default function AdminPartnersCrmClient({
   initialTickets: any[];
 }) {
   const { toast } = useToast();
+  const tr = useTranslate();
   const [partners, setPartners] = useState(initialPartners);
   const [tickets, setTickets] = useState(initialTickets);
   const [ticketReplyMap, setTicketReplyMap] = useState<Record<string, string>>({});
@@ -44,7 +47,7 @@ export default function AdminPartnersCrmClient({
       setPartners((prev) =>
         prev.map((p) => (p._id === partnerId ? { ...p, applicationStatus: decision } : p)),
       );
-      toast({ title: `Partner Application ${decision}` });
+      toast({ title: `${tr('Partner Application')} ${tr(decision.replace('_', ' '))}` });
     }
   };
 
@@ -53,7 +56,7 @@ export default function AdminPartnersCrmClient({
     if (!assignForm.partnerUserId) return;
     const res = await assignPartnerEnquiryAdmin(assignForm);
     if (res.success) {
-      toast({ title: 'Enquiry Routed to Partner', description: res.enquiryRef });
+      toast({ title: tr('Enquiry Routed to Partner'), description: res.enquiryRef });
       setAssignForm({
         ...assignForm,
         customerName: '',
@@ -73,7 +76,7 @@ export default function AdminPartnersCrmClient({
     if (res.success) {
       setTickets((prev) => prev.map((t) => (t._id === ticketId ? { ...t, status } : t)));
       setTicketReplyMap({ ...ticketReplyMap, [ticketId]: '' });
-      toast({ title: 'Ticket updated' });
+      toast({ title: tr('Ticket updated') });
     }
   };
 
@@ -81,21 +84,21 @@ export default function AdminPartnersCrmClient({
     <div className="space-y-10">
       <div className="border-b border-gray-200 pb-4">
         <h1 className="text-2xl font-bold text-gray-900">
-          Partners, KYC Review &amp; Customer Support CRM
+          <TranslatedText text="Partners, KYC Review & Customer Support CRM" />
         </h1>
         <p className="text-sm text-gray-500">
-          Verify partner onboarding applications, assign B2B enquiries, and resolve support tickets.
+          <TranslatedText text="Verify partner onboarding applications, assign B2B enquiries, and resolve support tickets." />
         </p>
       </div>
 
       {/* Partner Review Queue */}
       <section className="space-y-4">
         <h2 className="text-lg font-bold text-gray-900">
-          Partner Applications ({partners.length})
+          <TranslatedText text="Partner Applications" /> ({partners.length})
         </h2>
         {partners.length === 0 ? (
           <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-sm text-gray-500">
-            No partner applications submitted yet.
+            <TranslatedText text="No partner applications submitted yet." />
           </div>
         ) : (
           partners.map((p) => {
@@ -106,23 +109,23 @@ export default function AdminPartnersCrmClient({
                   <div>
                     <div className="flex items-center gap-2 text-xs">
                       <span className="font-mono font-bold text-blue-700">{p.partnerRef}</span>
-                      <span className="rounded-full bg-gray-100 px-2.5 py-0.5 font-semibold">{p.partnerType}</span>
+                      <span className="rounded-full bg-gray-100 px-2.5 py-0.5 font-semibold"><TranslatedText text={p.partnerType} /></span>
                       <span className="rounded-full bg-amber-50 text-amber-800 px-2.5 py-0.5 font-bold uppercase">
-                        {p.applicationStatus}
+                        <TranslatedText text={String(p.applicationStatus).replace('_', ' ')} />
                       </span>
                     </div>
                     <h3 className="font-bold text-gray-900 text-lg mt-1">{p.companyName}</h3>
                     <p className="text-xs text-gray-600">
-                      Contact: {p.contactName} ({p.email} • {p.phone}) • {p.city}, {p.country}
+                      <TranslatedText text="Contact:" /> {p.contactName} ({p.email} • {p.phone}) • {p.city}, {p.country}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap gap-2">
                     <Button size="sm" onClick={() => handleReviewPartner(p._id, 'approved')} className="bg-emerald-600 hover:bg-emerald-700 text-white">
-                      <CheckCircle2 className="h-4 w-4 mr-1" /> Approve Partner
+                      <CheckCircle2 className="h-4 w-4 mr-1" /> <TranslatedText text="Approve Partner" />
                     </Button>
                     <Button size="sm" variant="destructive" onClick={() => handleReviewPartner(p._id, 'rejected')}>
-                      <XCircle className="h-4 w-4 mr-1" /> Reject
+                      <XCircle className="h-4 w-4 mr-1" /> <TranslatedText text="Reject" />
                     </Button>
                   </div>
                 </div>
@@ -147,7 +150,7 @@ export default function AdminPartnersCrmClient({
       {/* Route Enquiry to Partner */}
       {partners.length > 0 && (
         <form onSubmit={handleAssignEnquiry} className="bg-white rounded-2xl border border-gray-200 p-6 space-y-4">
-          <h2 className="text-lg font-bold text-gray-900">Assign Booking / Lead to Partner</h2>
+          <h2 className="text-lg font-bold text-gray-900"><TranslatedText text="Assign Booking / Lead to Partner" /></h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <select
               value={assignForm.partnerUserId}
@@ -156,26 +159,26 @@ export default function AdminPartnersCrmClient({
             >
               {partners.map((p) => (
                 <option key={p.userId} value={p.userId}>
-                  {p.companyName} ({p.partnerType})
+                  {p.companyName} ({tr(p.partnerType)})
                 </option>
               ))}
             </select>
             <Input
               value={assignForm.customerName}
               onChange={(e) => setAssignForm({ ...assignForm, customerName: e.target.value })}
-              placeholder="Guest Name *"
+              placeholder={tr('Guest Name *')}
               required
             />
             <Input
               value={assignForm.customerContact}
               onChange={(e) => setAssignForm({ ...assignForm, customerContact: e.target.value })}
-              placeholder="Guest Phone/Email *"
+              placeholder={tr('Guest Phone/Email *')}
               required
             />
             <Input
               value={assignForm.serviceTitle}
               onChange={(e) => setAssignForm({ ...assignForm, serviceTitle: e.target.value })}
-              placeholder="Requested Service *"
+              placeholder={tr('Requested Service *')}
               required
             />
             <Input
@@ -184,7 +187,7 @@ export default function AdminPartnersCrmClient({
               onChange={(e) => setAssignForm({ ...assignForm, requestedDate: e.target.value })}
               required
             />
-            <Button type="submit">Assign to Partner</Button>
+            <Button type="submit"><TranslatedText text="Assign to Partner" /></Button>
           </div>
         </form>
       )}
@@ -192,11 +195,11 @@ export default function AdminPartnersCrmClient({
       {/* Customer Support Tickets CRM */}
       <section className="space-y-4">
         <h2 className="text-lg font-bold text-gray-900">
-          Customer Support Tickets ({tickets.length})
+          <TranslatedText text="Customer Support Tickets" /> ({tickets.length})
         </h2>
         {tickets.length === 0 ? (
           <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-sm text-gray-500">
-            No open customer support tickets.
+            <TranslatedText text="No open customer support tickets." />
           </div>
         ) : (
           tickets.map((t) => (
@@ -208,21 +211,21 @@ export default function AdminPartnersCrmClient({
                   <p className="text-xs text-gray-500">{t.userName} ({t.userEmail}) • {t.category}</p>
                 </div>
                 <span className="rounded-full bg-gray-100 px-3 py-0.5 text-xs font-bold uppercase">
-                  {t.status}
+                  <TranslatedText text={String(t.status).replace('_', ' ')} />
                 </span>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Input
                   value={ticketReplyMap[t._id] || ''}
                   onChange={(e) => setTicketReplyMap({ ...ticketReplyMap, [t._id]: e.target.value })}
-                  placeholder="Write official support reply..."
+                  placeholder={tr('Write official support reply...')}
                   className="flex-1 min-w-[200px]"
                 />
                 <Button size="sm" onClick={() => handleTicketReply(t._id, 'in_progress')}>
-                  <Send className="h-3.5 w-3.5 mr-1" /> Reply
+                  <Send className="h-3.5 w-3.5 mr-1" /> <TranslatedText text="Reply" />
                 </Button>
                 <Button size="sm" variant="outline" onClick={() => handleTicketReply(t._id, 'resolved')}>
-                  Mark Resolved
+                  <TranslatedText text="Mark Resolved" />
                 </Button>
               </div>
             </div>

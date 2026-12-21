@@ -4,20 +4,22 @@ import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { deleteVehicle } from "@/app/actions/vehicles";
 import { toast } from "sonner";
+import { useTranslate } from "@/hooks/use-translated-string";
 
 export default function VehicleDeleteButton({ id }: { id: number }) {
+  const tr = useTranslate();
   const [isDeleting, setIsDeleting] = useState(false);
 
   const handleDelete = async () => {
-    if (!confirm("Are you sure you want to delete this vehicle?")) return;
+    if (!confirm(tr("Are you sure you want to delete this vehicle?"))) return;
     
     setIsDeleting(true);
     const result = await deleteVehicle(id);
     
     if (result.success) {
-      toast("Vehicle deleted successfully");
+      toast(tr("Vehicle deleted successfully"));
     } else {
-      toast("Failed to delete vehicle", { description: result.error });
+      toast(tr("Failed to delete vehicle"), { description: result.error });
       setIsDeleting(false);
     }
   };
@@ -31,7 +33,7 @@ export default function VehicleDeleteButton({ id }: { id: number }) {
           ? "bg-gray-100 text-gray-400 cursor-not-allowed" 
           : "bg-red-100 text-red-600 hover:bg-red-200"
       }`}
-      title="Delete vehicle"
+      title={tr("Delete vehicle")}
     >
       <Trash2 className="w-4 h-4" />
     </button>

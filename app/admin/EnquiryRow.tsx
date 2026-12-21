@@ -18,8 +18,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function EnquiryRow({ enq }: { enq: any }) {
+  const tr = useTranslate();
   const [loading, setLoading] = useState(false);
   const [drafting, setDrafting] = useState(false);
   const [auditing, setAuditing] = useState(false);
@@ -42,26 +45,26 @@ export default function EnquiryRow({ enq }: { enq: any }) {
     setLoading(true);
     const res = await updateEnquiryStatus(enq._id, newStatus);
     if (res.success) {
-      toast.success('Status updated');
+      toast.success(tr('Status updated'));
     } else {
-      toast.error('Failed to update status');
+      toast.error(tr('Failed to update status'));
     }
     setLoading(false);
   };
 
   const handleAiSpamAudit = async () => {
     setAuditing(true);
-    toast.info('AI Spam Agent is analyzing this lead...');
+    toast.info(tr('AI Spam Agent is analyzing this lead...'));
     const res = await auditEnquirySpam(enq._id);
     setAuditing(false);
     if (res.success && res.analysis) {
       if (res.analysis.isSpam) {
-        toast.warning(`Flagged as Spam (${res.analysis.category}): ${res.analysis.reason}`);
+        toast.warning(`${tr('Flagged as Spam')} (${res.analysis.category}): ${res.analysis.reason}`);
       } else {
-        toast.success(`Verified Clean: ${res.analysis.reason}`);
+        toast.success(`${tr('Verified Clean')}: ${res.analysis.reason}`);
       }
     } else {
-      toast.error('Spam audit failed');
+      toast.error(tr('Spam audit failed'));
     }
   };
 
@@ -71,9 +74,9 @@ export default function EnquiryRow({ enq }: { enq: any }) {
     setDrafting(false);
     if (res.success && res.text) {
       setBody(res.text);
-      toast.success('Draft ready — review and send');
+      toast.success(tr('Draft ready — review and send'));
     } else {
-      toast.error('Could not generate draft');
+      toast.error(tr('Could not generate draft'));
     }
   };
 
@@ -87,7 +90,7 @@ export default function EnquiryRow({ enq }: { enq: any }) {
 
   const handleSendResend = async () => {
     if (!subject.trim() || !body.trim()) {
-      toast.error('Add a subject and message before sending');
+      toast.error(tr('Add a subject and message before sending'));
       return;
     }
     setSending(true);
@@ -100,10 +103,10 @@ export default function EnquiryRow({ enq }: { enq: any }) {
     });
     setSending(false);
     if (res.success) {
-      toast.success('Email sent with Resend');
+      toast.success(tr('Email sent with Resend'));
       setDialogOpen(false);
     } else {
-      toast.error(res.error || 'Send failed');
+      toast.error(res.error || tr('Send failed'));
     }
   };
 
@@ -116,7 +119,7 @@ export default function EnquiryRow({ enq }: { enq: any }) {
       const b = encodeURIComponent(res.text);
       window.location.href = `mailto:${enq.email}?subject=${sub}&body=${b}`;
     } else {
-      toast.error('Failed to generate draft');
+      toast.error(tr('Failed to generate draft'));
     }
   };
 
@@ -125,14 +128,14 @@ export default function EnquiryRow({ enq }: { enq: any }) {
       <tr className={`transition-colors group ${enq.isSpam || enq.status === 'Spam' ? 'bg-red-50/30 hover:bg-red-50/50' : 'hover:bg-blue-50/20'}`}>
         <td className="px-6 py-4">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-gray-800">{enq.name || enq.fname || 'Enquiry Lead'}</span>
+            <span className="font-bold text-gray-800">{enq.name || enq.fname || <TranslatedText text="Enquiry Lead" />}</span>
             {(enq.isSpam || enq.status === 'Spam') && (
               <span 
-                title={enq.spamReason || 'Flagged by AI Spam Agent'} 
+                title={enq.spamReason || tr('Flagged by AI Spam Agent')} 
                 className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-700 border border-red-200"
               >
                 <ShieldAlert className="w-3 h-3 text-red-600" />
-                Spam {enq.spamScore ? `(${Math.round(enq.spamScore * 100)}%)` : ''}
+                <TranslatedText text="Spam" /> {enq.spamScore ? `(${Math.round(enq.spamScore * 100)}%)` : ''}
               </span>
             )}
           </div>
@@ -140,13 +143,13 @@ export default function EnquiryRow({ enq }: { enq: any }) {
           {enq.phone && <div className="text-[10px] text-gray-400">{enq.phone}</div>}
           {enq.spamReason && (
             <div className="text-[10px] text-red-600 italic mt-0.5 max-w-xs truncate" title={enq.spamReason}>
-              Reason: {enq.spamReason}
+              <TranslatedText text="Reason:" /> {enq.spamReason}
             </div>
           )}
         </td>
         <td className="px-6 py-4">
           <div className="text-sm font-medium text-gray-700">
-            {enq.destination || (enq.travelType ? enq.travelType : 'General Inquiry')}
+            {enq.destination || (enq.travelType ? enq.travelType : <TranslatedText text="General Inquiry" />)}
           </div>
           {enq.travelType && enq.destination && (
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">
@@ -171,11 +174,11 @@ export default function EnquiryRow({ enq }: { enq: any }) {
                       : 'text-gray-600 bg-gray-100'
             }`}
           >
-            <option value="New">New</option>
-            <option value="Contacted">Contacted</option>
-            <option value="Booked">Booked</option>
-            <option value="Cancelled">Cancelled</option>
-            <option value="Spam">Spam</option>
+            <option value="New">{tr('New')}</option>
+            <option value="Contacted">{tr('Contacted')}</option>
+            <option value="Booked">{tr('Booked')}</option>
+            <option value="Cancelled">{tr('Cancelled')}</option>
+            <option value="Spam">{tr('Spam')}</option>
           </select>
         </td>
         <td className="px-6 py-4 text-right">
@@ -184,7 +187,7 @@ export default function EnquiryRow({ enq }: { enq: any }) {
               type="button"
               onClick={handleAiSpamAudit}
               disabled={auditing}
-              title="Audit with AI Spam Agent"
+              title={tr('Audit with AI Spam Agent')}
               className="p-2 bg-amber-100 text-amber-700 rounded-lg hover:bg-amber-200 transition-colors"
             >
               {auditing ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldAlert className="w-4 h-4" />}
@@ -192,7 +195,7 @@ export default function EnquiryRow({ enq }: { enq: any }) {
             <button
               type="button"
               onClick={openEmailDialog}
-              title="Send email (Resend)"
+              title={tr('Send email (Resend)')}
               className="p-2 bg-emerald-100 text-emerald-700 rounded-lg hover:bg-emerald-200 transition-colors"
             >
               <Send className="w-4 h-4" />
@@ -201,7 +204,7 @@ export default function EnquiryRow({ enq }: { enq: any }) {
               type="button"
               onClick={openEmailDialogWithAi}
               disabled={drafting || sending}
-              title="Reply with Resend (AI draft)"
+              title={tr('Reply with Resend (AI draft)')}
               className="p-2 bg-purple-100 text-purple-600 rounded-lg hover:bg-purple-200 transition-colors"
             >
               {drafting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
@@ -210,7 +213,7 @@ export default function EnquiryRow({ enq }: { enq: any }) {
               type="button"
               onClick={handleMailtoDraft}
               disabled={drafting}
-              title="Open mail app with AI draft"
+              title={tr('Open mail app with AI draft')}
               className="p-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition-colors"
             >
               <Mail className="w-4 h-4" />
@@ -225,28 +228,28 @@ export default function EnquiryRow({ enq }: { enq: any }) {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-w-lg sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>Email {enq.name}</DialogTitle>
+            <DialogTitle><TranslatedText text="Email" /> {enq.name}</DialogTitle>
             <DialogDescription>
-              Sends from your Resend domain (<span className="font-mono text-xs">EMAIL_FROM</span>) to{' '}
+              <TranslatedText text="Sends from your Resend domain" /> (<span className="font-mono text-xs">EMAIL_FROM</span>) →{' '}
               <span className="font-medium text-foreground">{enq.email}</span>.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-2">
             <div className="space-y-2">
-              <Label htmlFor={`sub-${enq._id}`}>Subject</Label>
+              <Label htmlFor={`sub-${enq._id}`}><TranslatedText text="Subject" /></Label>
               <Input
                 id={`sub-${enq._id}`}
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder="Subject line"
+                placeholder={tr('Subject line')}
               />
             </div>
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <Label htmlFor={`body-${enq._id}`}>Message</Label>
+                <Label htmlFor={`body-${enq._id}`}><TranslatedText text="Message" /></Label>
                 <Button type="button" variant="outline" size="sm" onClick={loadAiDraftIntoBody} disabled={drafting}>
                   {drafting ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
-                  Insert AI draft
+                  <TranslatedText text="Insert AI draft" />
                 </Button>
               </div>
               <Textarea
@@ -254,7 +257,7 @@ export default function EnquiryRow({ enq }: { enq: any }) {
                 rows={10}
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
-                placeholder="Write your reply…"
+                placeholder={tr('Write your reply...')}
                 className="resize-y min-h-[180px]"
               />
             </div>
@@ -265,12 +268,12 @@ export default function EnquiryRow({ enq }: { enq: any }) {
                 onChange={(e) => setMarkContacted(e.target.checked)}
                 className="rounded border-gray-300"
               />
-              Mark enquiry as Contacted after send
+              <TranslatedText text="Mark enquiry as Contacted after send" />
             </label>
           </div>
           <DialogFooter className="gap-2 sm:gap-0">
             <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
-              Cancel
+              <TranslatedText text="Cancel" />
             </Button>
             <Button type="button" onClick={handleSendResend} disabled={sending} className="bg-emerald-600 hover:bg-emerald-700">
               {sending ? (
@@ -278,7 +281,7 @@ export default function EnquiryRow({ enq }: { enq: any }) {
               ) : (
                 <>
                   <Send className="h-4 w-4 mr-2" />
-                  Send with Resend
+                  <TranslatedText text="Send with Resend" />
                 </>
               )}
             </Button>

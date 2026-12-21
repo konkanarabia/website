@@ -20,6 +20,8 @@ import {
   updateJobApplicationStatus,
   deleteJobApplication,
 } from '@/app/actions/careers';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 interface JobRecord {
   _id?: string;
@@ -64,6 +66,7 @@ export default function AdminCareersClient({
   initialApplications: ApplicationRecord[];
 }) {
   const { toast } = useToast();
+  const tr = useTranslate();
   const [activeTab, setActiveTab] = useState<'jobs' | 'applications'>('jobs');
   const [jobs, setJobs] = useState<JobRecord[]>(initialJobs);
   const [applications, setApplications] = useState<ApplicationRecord[]>(initialApplications);
@@ -120,7 +123,7 @@ export default function AdminCareersClient({
         const without = prev.filter((j) => j.slug !== payload.slug);
         return [payload, ...without];
       });
-      toast({ title: 'Vacancy saved', description: `Published ${payload.title}` });
+      toast({ title: tr('Vacancy saved'), description: `${tr('Published')} ${payload.title}` });
       setFormState((prev) => ({
         ...prev,
         slug: '',
@@ -132,8 +135,8 @@ export default function AdminCareersClient({
       }));
     } catch (err: any) {
       toast({
-        title: 'Save Failed',
-        description: err?.message || 'Error saving job posting',
+        title: tr('Save Failed'),
+        description: err?.message || tr('Error saving job posting'),
         variant: 'destructive',
       });
     } finally {
@@ -164,7 +167,7 @@ export default function AdminCareersClient({
     const res = await deleteJobPosting(slug);
     if (res.success) {
       setJobs((prev) => prev.filter((j) => j.slug !== slug));
-      toast({ title: 'Vacancy removed', description: slug });
+      toast({ title: tr('Vacancy removed'), description: slug });
     }
   };
 
@@ -174,7 +177,7 @@ export default function AdminCareersClient({
       setApplications((prev) =>
         prev.map((a) => (a._id === id ? { ...a, status } : a)),
       );
-      toast({ title: 'Application updated', description: `Marked as ${status}` });
+      toast({ title: tr('Application updated'), description: `${tr('Marked as')} ${tr(status)}` });
     }
   };
 
@@ -182,7 +185,7 @@ export default function AdminCareersClient({
     const res = await deleteJobApplication(id);
     if (res.success) {
       setApplications((prev) => prev.filter((a) => a._id !== id));
-      toast({ title: 'Application deleted' });
+      toast({ title: tr('Application deleted') });
     }
   };
 
@@ -190,9 +193,9 @@ export default function AdminCareersClient({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 pb-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Careers &amp; Recruitment</h1>
+          <h1 className="text-2xl font-bold text-gray-900"><TranslatedText text="Careers & Recruitment" /></h1>
           <p className="text-sm text-gray-500">
-            Manage verified live vacancies, internships, and applicant resume submissions.
+            <TranslatedText text="Manage verified live vacancies, internships, and applicant resume submissions." />
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -202,7 +205,7 @@ export default function AdminCareersClient({
             onClick={() => setActiveTab('jobs')}
           >
             <Briefcase className="h-4 w-4 mr-2" />
-            Vacancies ({jobs.length})
+            <TranslatedText text="Vacancies" /> ({jobs.length})
           </Button>
           <Button
             type="button"
@@ -210,7 +213,7 @@ export default function AdminCareersClient({
             onClick={() => setActiveTab('applications')}
           >
             <FileText className="h-4 w-4 mr-2" />
-            Applications ({applications.length})
+            <TranslatedText text="Applications" /> ({applications.length})
           </Button>
         </div>
       </div>
@@ -223,10 +226,10 @@ export default function AdminCareersClient({
           >
             <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
               <Plus className="h-4 w-4 text-blue-600" />
-              Create or Update Vacancy
+              <TranslatedText text="Create or Update Vacancy" />
             </h2>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">URL Slug *</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="URL Slug *" /></label>
               <Input
                 value={formState.slug}
                 onChange={(e) => setFormState({ ...formState, slug: e.target.value })}
@@ -235,17 +238,17 @@ export default function AdminCareersClient({
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">Job Title *</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Job Title *" /></label>
               <Input
                 value={formState.title}
                 onChange={(e) => setFormState({ ...formState, title: e.target.value })}
-                placeholder="Senior Holiday Consultant"
+                placeholder={tr('Senior Holiday Consultant')}
                 required
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-gray-500">Department</label>
+                <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Department" /></label>
                 <Input
                   value={formState.department}
                   onChange={(e) => setFormState({ ...formState, department: e.target.value })}
@@ -253,7 +256,7 @@ export default function AdminCareersClient({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-gray-500">Location</label>
+                <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Location" /></label>
                 <Input
                   value={formState.location}
                   onChange={(e) => setFormState({ ...formState, location: e.target.value })}
@@ -263,7 +266,7 @@ export default function AdminCareersClient({
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-gray-500">Employment Type</label>
+                <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Employment Type" /></label>
                 <select
                   value={formState.employmentType}
                   onChange={(e) =>
@@ -274,14 +277,14 @@ export default function AdminCareersClient({
                   }
                   className="w-full h-10 rounded-md border border-gray-300 px-3 text-sm bg-white"
                 >
-                  <option value="Full-Time">Full-Time</option>
-                  <option value="Part-Time">Part-Time</option>
-                  <option value="Internship">Internship</option>
-                  <option value="Contract">Contract</option>
+                  <option value="Full-Time">{tr('Full-Time')}</option>
+                  <option value="Part-Time">{tr('Part-Time')}</option>
+                  <option value="Internship">{tr('Internship')}</option>
+                  <option value="Contract">{tr('Contract')}</option>
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold uppercase text-gray-500">Status</label>
+                <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Status" /></label>
                 <select
                   value={formState.status}
                   onChange={(e) =>
@@ -292,15 +295,15 @@ export default function AdminCareersClient({
                   }
                   className="w-full h-10 rounded-md border border-gray-300 px-3 text-sm bg-white"
                 >
-                  <option value="open">Open</option>
-                  <option value="paused">Paused</option>
-                  <option value="closed">Closed</option>
-                  <option value="draft">Draft</option>
+                  <option value="open">{tr('Open')}</option>
+                  <option value="paused">{tr('Paused')}</option>
+                  <option value="closed">{tr('Closed')}</option>
+                  <option value="draft">{tr('Draft')}</option>
                 </select>
               </div>
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">Experience Level</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Experience Level" /></label>
               <Input
                 value={formState.experienceLevel}
                 onChange={(e) => setFormState({ ...formState, experienceLevel: e.target.value })}
@@ -308,15 +311,15 @@ export default function AdminCareersClient({
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">Compensation Range (Optional)</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Compensation Range (Optional)" /></label>
               <Input
                 value={formState.salaryRange}
                 onChange={(e) => setFormState({ ...formState, salaryRange: e.target.value })}
-                placeholder="Commensurate with experience"
+                placeholder={tr('Commensurate with experience')}
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">Description *</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Description *" /></label>
               <Textarea
                 rows={4}
                 value={formState.description}
@@ -325,7 +328,7 @@ export default function AdminCareersClient({
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">Responsibilities (one per line)</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Responsibilities (one per line)" /></label>
               <Textarea
                 rows={3}
                 value={formState.responsibilitiesText}
@@ -335,7 +338,7 @@ export default function AdminCareersClient({
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">Requirements (one per line)</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Requirements (one per line)" /></label>
               <Textarea
                 rows={3}
                 value={formState.requirementsText}
@@ -348,16 +351,16 @@ export default function AdminCareersClient({
                 checked={formState.isVerifiedLive}
                 onChange={(e) => setFormState({ ...formState, isVerifiedLive: e.target.checked })}
               />
-              <span>Emit Schema.org JobPosting structured data (verified live hiring)</span>
+              <span><TranslatedText text="Emit Schema.org JobPosting structured data (verified live hiring)" /></span>
             </label>
             <Button type="submit" disabled={saving} className="w-full">
               {saving ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Saving...
+                  <TranslatedText text="Saving..." />
                 </>
               ) : (
-                'Save Vacancy'
+                <TranslatedText text="Save Vacancy" />
               )}
             </Button>
           </form>
@@ -365,7 +368,7 @@ export default function AdminCareersClient({
           <div className="lg:col-span-7 space-y-3">
             {jobs.length === 0 ? (
               <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500 text-sm">
-                No database vacancies created yet. Default hospitality &amp; operations positions are displayed on /careers until you publish custom roles here.
+                <TranslatedText text="No database vacancies created yet. Default hospitality & operations positions are displayed on /careers until you publish custom roles here." />
               </div>
             ) : (
               jobs.map((job) => (
@@ -376,12 +379,12 @@ export default function AdminCareersClient({
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold uppercase text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
-                        {job.status}
+                        <TranslatedText text={job.status} />
                       </span>
                       <span className="text-xs text-gray-500">{job.department} • {job.location}</span>
                       {job.isVerifiedLive && (
                         <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 font-semibold">
-                          <CheckCircle2 className="h-3 w-3" /> SEO Live
+                          <CheckCircle2 className="h-3 w-3" /> <TranslatedText text="SEO Live" />
                         </span>
                       )}
                     </div>
@@ -390,7 +393,7 @@ export default function AdminCareersClient({
                   </div>
                   <div className="flex gap-2 shrink-0">
                     <Button size="sm" variant="outline" onClick={() => handleEditJob(job)}>
-                      Edit
+                      <TranslatedText text="Edit" />
                     </Button>
                     <Button
                       size="sm"
@@ -409,7 +412,7 @@ export default function AdminCareersClient({
         <div className="space-y-4">
           {applications.length === 0 ? (
             <div className="bg-white rounded-2xl border border-gray-200 p-10 text-center text-gray-500 text-sm">
-              No candidate applications submitted yet.
+              <TranslatedText text="No candidate applications submitted yet." />
             </div>
           ) : (
             applications.map((app) => (
@@ -432,17 +435,17 @@ export default function AdminCareersClient({
 
                   <div className="flex flex-wrap items-center gap-2">
                     <select
-                      aria-label={`Status for ${app.applicantName}`}
+                      aria-label={`${tr('Status for')} ${app.applicantName}`}
                       value={app.status}
                       onChange={(e) => handleStatusChange(app._id, e.target.value)}
                       className="h-9 rounded-lg border border-gray-300 px-2.5 text-xs font-semibold bg-white"
                     >
-                      <option value="submitted">Submitted</option>
-                      <option value="shortlisted">Shortlisted</option>
-                      <option value="interview">Interview</option>
-                      <option value="offered">Offered</option>
-                      <option value="rejected">Rejected</option>
-                      <option value="withdrawn">Withdrawn</option>
+                      <option value="submitted">{tr('Submitted')}</option>
+                      <option value="shortlisted">{tr('Shortlisted')}</option>
+                      <option value="interview">{tr('Interview')}</option>
+                      <option value="offered">{tr('Offered')}</option>
+                      <option value="rejected">{tr('Rejected')}</option>
+                      <option value="withdrawn">{tr('Withdrawn')}</option>
                     </select>
                     <a
                       href={`/api/admin/applications/${app._id}/resume`}
@@ -451,7 +454,7 @@ export default function AdminCareersClient({
                     >
                       <Button size="sm" variant="outline">
                         <Download className="h-3.5 w-3.5 mr-1.5" />
-                        Resume ({Math.round((app.resumeSizeBytes || 0) / 1024)} KB)
+                        <TranslatedText text="Resume" /> ({Math.round((app.resumeSizeBytes || 0) / 1024)} KB)
                       </Button>
                     </a>
                     <Button

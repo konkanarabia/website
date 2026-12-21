@@ -4,20 +4,22 @@ import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { deleteVisa } from "@/app/actions/visas";
 import { toast } from "sonner";
+import { useTranslate } from "@/hooks/use-translated-string";
 
 export default function VisaDeleteButton({ id }: { id: number }) {
+  const tr = useTranslate();
   const [isDeleting, setIsDeleting] = useState(false);
 
   const handleDelete = async () => {
-    if (!confirm("Are you sure you want to delete this visa?")) return;
+    if (!confirm(tr("Are you sure you want to delete this visa?"))) return;
     
     setIsDeleting(true);
     const result = await deleteVisa(id);
     
     if (result.success) {
-      toast("Visa deleted successfully");
+      toast(tr("Visa deleted successfully"));
     } else {
-      toast("Failed to delete visa", { description: result.error });
+      toast(tr("Failed to delete visa"), { description: result.error });
       setIsDeleting(false);
     }
   };
@@ -31,7 +33,7 @@ export default function VisaDeleteButton({ id }: { id: number }) {
           ? "bg-gray-100 text-gray-400 cursor-not-allowed" 
           : "bg-red-100 text-red-600 hover:bg-red-200"
       }`}
-      title="Delete visa"
+      title={tr("Delete visa")}
     >
       <Trash2 className="w-4 h-4" />
     </button>

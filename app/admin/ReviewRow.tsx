@@ -4,8 +4,11 @@ import React, { useState } from 'react';
 import { Star, Trash2, Loader2 } from 'lucide-react';
 import { deleteReview } from '@/app/actions/reviews';
 import { toast } from 'sonner';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function ReviewRow({ rev }: { rev: any }) {
+  const tr = useTranslate();
   const [deleting, setDeleting] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
@@ -13,10 +16,10 @@ export default function ReviewRow({ rev }: { rev: any }) {
     setDeleting(true);
     const res = await deleteReview(rev._id);
     if (res.success) {
-      toast.success('Review deleted');
+      toast.success(tr('Review deleted'));
       window.location.reload();
     } else {
-      toast.error('Failed to delete');
+      toast.error(tr('Failed to delete'));
     }
     setDeleting(false);
   };
@@ -25,7 +28,7 @@ export default function ReviewRow({ rev }: { rev: any }) {
     <tr className="hover:bg-gray-50 transition-colors">
       <td className="px-6 py-4">
         <div className="font-bold text-gray-800 text-sm">{rev.userName}</div>
-        <div className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Verified Traveler</div>
+        <div className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-0.5"><TranslatedText text="Verified Traveler" /></div>
       </td>
       <td className="px-6 py-4">
         <div className="flex gap-0.5 mb-1">
@@ -38,13 +41,13 @@ export default function ReviewRow({ rev }: { rev: any }) {
       <td className="px-6 py-4 text-right">
         {showConfirm ? (
             <div className="flex items-center justify-end gap-2">
-                <button onClick={() => setShowConfirm(false)} className="text-xs font-bold text-slate-400 hover:text-slate-600">Cancel</button>
+                <button onClick={() => setShowConfirm(false)} className="text-xs font-bold text-slate-400 hover:text-slate-600"><TranslatedText text="Cancel" /></button>
                 <button 
                     disabled={deleting}
                     onClick={handleDelete}
                     className="bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-red-700 transition-all"
                 >
-                    {deleting ? <Loader2 className="w-3 h-4 animate-spin" /> : 'Confirm Delete'}
+                    {deleting ? <Loader2 className="w-3 h-4 animate-spin" /> : <TranslatedText text="Confirm Delete" />}
                 </button>
             </div>
         ) : (

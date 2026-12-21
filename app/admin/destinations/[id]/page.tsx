@@ -12,9 +12,12 @@ import 'react-day-picker/dist/style.css';
 import { format } from 'date-fns';
 import Link from 'next/link';
 import Image from 'next/image';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function EditDestinationAdmin({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter();
+  const tr = useTranslate();
   const { id } = use(params);
   
   const [isSaving, setIsSaving] = useState(false);
@@ -69,21 +72,21 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
           setItinerary(d.itinerary?.length ? d.itinerary : [{ day: '1', title: '', description: '' }]);
           setCurrentImageUrl(d.image);
         } else {
-          toast.error('Destination not found');
+          toast.error(tr('Destination not found'));
           router.push('/admin');
         }
       } catch (error) {
-        toast.error('Failed to load destination data');
+        toast.error(tr('Failed to load destination data'));
       } finally {
         setIsLoading(false);
       }
     }
     fetchData();
-  }, [id, router]);
+  }, [id, router, tr]);
 
   const handleGenerateImage = async () => {
     if (!formData.name) {
-      toast.error('Please enter a destination name first');
+      toast.error(tr('Please enter a destination name first'));
       return;
     }
     setIsGeneratingImage(true);
@@ -93,9 +96,9 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
     if (result.success && result.url) {
       setAiImageUrl(result.url);
       setImage(null);
-      toast.success('Generated new AI cover image!');
+      toast.success(tr('Generated new AI cover image!'));
     } else {
-      toast.error('Failed to generate image');
+      toast.error(tr('Failed to generate image'));
     }
   };
 
@@ -120,13 +123,13 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
       const result = await updateDestination(id, fd);
       
       if (result.success) {
-        toast.success('Destination updated successfully!');
+        toast.success(tr('Destination updated successfully!'));
         router.push('/admin');
       } else {
-        toast.error('Failed to update');
+        toast.error(tr('Failed to update'));
       }
     } catch (e: any) {
-      toast.error('Error: ' + e.message);
+      toast.error(`${tr('Error:')} ${e.message}`);
     } finally {
       setIsSaving(false);
     }
@@ -138,15 +141,15 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
     <div className="max-w-5xl mx-auto p-6 md:my-10 bg-white rounded-xl shadow-lg border border-gray-100">
       <div className="flex items-center justify-between mb-8">
         <Link href="/admin" className="text-gray-500 hover:text-gray-800 flex items-center gap-2 font-medium">
-          <ArrowLeft className="w-4 h-4" /> Back to Dashboard
+          <ArrowLeft className="w-4 h-4" /> <TranslatedText text="Back to Dashboard" />
         </Link>
-        <h1 className="text-2xl font-bold text-gray-800">Edit Destination</h1>
+        <h1 className="text-2xl font-bold text-gray-800"><TranslatedText text="Edit Destination" /></h1>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
         <div className="space-y-5">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1.5">Destination Name</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-1.5"><TranslatedText text="Destination Name" /></label>
             <input 
               type="text" 
               className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -155,7 +158,7 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1.5">Short Description</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-1.5"><TranslatedText text="Short Description" /></label>
             <input 
               type="text" 
               className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -165,7 +168,7 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
           </div>
           <div className="flex gap-4">
             <div className="flex-1">
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Duration</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5"><TranslatedText text="Duration" /></label>
               <input 
                 type="text" 
                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -174,7 +177,7 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
               />
             </div>
             <div className="flex-1">
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Best Time</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5"><TranslatedText text="Best Time" /></label>
               <input 
                 type="text" 
                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -185,15 +188,15 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
           </div>
           <div>
             <div className="flex justify-between items-center mb-1.5">
-               <label className="block text-sm font-semibold text-gray-700">Image</label>
+               <label className="block text-sm font-semibold text-gray-700"><TranslatedText text="Image" /></label>
                <button type="button" onClick={handleGenerateImage} disabled={isGeneratingImage} className="text-xs text-blue-600 font-bold flex items-center gap-1">
                  {isGeneratingImage ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-                 Regenerate AI Image
+                 <TranslatedText text="Regenerate AI Image" />
                </button>
             </div>
             {(aiImageUrl || currentImageUrl) && (
               <div className="relative w-full h-32 rounded-lg overflow-hidden border border-gray-200 mb-3 shadow-sm">
-                <Image src={aiImageUrl || currentImageUrl || ''} alt="Preview" fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
+                <Image src={aiImageUrl || currentImageUrl || ''} alt={tr('Preview')} fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
               </div>
             )}
             <input 
@@ -206,7 +209,7 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
         </div>
 
         <div className="flex flex-col">
-          <label className="block text-sm font-semibold text-gray-700 mb-1.5">Detailed Description</label>
+          <label className="block text-sm font-semibold text-gray-700 mb-1.5"><TranslatedText text="Detailed Description" /></label>
           <TiptapEditor 
             content={formData.details} 
             onChange={(val) => setFormData({...formData, details: val})}
@@ -217,7 +220,7 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
       {/* Date Management */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
         <div className="bg-green-50/30 p-6 rounded-xl border border-green-100 flex flex-col items-center">
-          <h3 className="font-bold text-green-800 mb-4 flex items-center gap-2">Available Dates</h3>
+          <h3 className="font-bold text-green-800 mb-4 flex items-center gap-2"><TranslatedText text="Available Dates" /></h3>
           <DayPicker
             mode="multiple"
             selected={lists.availableDates}
@@ -227,7 +230,7 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
           />
         </div>
         <div className="bg-red-50/30 p-6 rounded-xl border border-red-100 flex flex-col items-center">
-          <h3 className="font-bold text-red-800 mb-4 flex items-center gap-2">Blackout Dates</h3>
+          <h3 className="font-bold text-red-800 mb-4 flex items-center gap-2"><TranslatedText text="Blackout Dates" /></h3>
           <DayPicker
             mode="multiple"
             selected={lists.blackoutDates}
@@ -245,7 +248,7 @@ export default function EditDestinationAdmin({ params }: { params: Promise<{ id:
           className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-bold flex items-center shadow-lg transition-all"
         >
           {isSaving && <Loader2 className="w-5 h-5 mr-2 animate-spin" />}
-          Update Destination
+          <TranslatedText text="Update Destination" />
         </button>
       </div>
     </div>

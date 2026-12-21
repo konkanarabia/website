@@ -4,38 +4,41 @@ import React, { useState } from 'react';
 import { ShieldCheck, ShieldAlert, Trash2, Loader2, Sparkles } from 'lucide-react';
 import { bulkScanSpamEnquiries, purgeSpamEnquiries } from '@/app/actions/enquiries';
 import { toast } from 'sonner';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function SpamTriageBar() {
+  const tr = useTranslate();
   const [scanning, setScanning] = useState(false);
   const [purging, setPurging] = useState(false);
 
   const handleBulkScan = async () => {
     setScanning(true);
-    toast.info('AI Spam Agent is scanning recent inquiries...');
+    toast.info(tr('AI Spam Agent is scanning recent inquiries...'));
     const res = await bulkScanSpamEnquiries(100);
     setScanning(false);
     if (res.success) {
       if (res.spamCount && res.spamCount > 0) {
-        toast.warning(`AI Scan Complete: Found and flagged ${res.spamCount} spam lead(s) out of ${res.scannedCount} scanned.`);
+        toast.warning(`${tr('AI Scan Complete:')} ${res.spamCount} / ${res.scannedCount}`);
       } else {
-        toast.success(`AI Scan Complete: All ${res.scannedCount} scanned inquiries are clean!`);
+        toast.success(`${tr('AI Scan Complete: All clean')} (${res.scannedCount})`);
       }
     } else {
-      toast.error('AI Spam scan failed. Check Gemini API configuration.');
+      toast.error(tr('AI Spam scan failed. Check Gemini API configuration.'));
     }
   };
 
   const handlePurgeSpam = async () => {
-    if (!window.confirm('Are you sure you want to delete all flagged spam enquiries?')) {
+    if (!window.confirm(tr('Are you sure you want to delete all flagged spam enquiries?'))) {
       return;
     }
     setPurging(true);
     const res = await purgeSpamEnquiries();
     setPurging(false);
     if (res.success) {
-      toast.success(`Purged ${res.deletedCount || 0} spam enquiries.`);
+      toast.success(`${tr('Purged spam enquiries')}: ${res.deletedCount || 0}`);
     } else {
-      toast.error('Failed to purge spam enquiries.');
+      toast.error(tr('Failed to purge spam enquiries.'));
     }
   };
 
@@ -45,7 +48,7 @@ export default function SpamTriageBar() {
         type="button"
         onClick={handleBulkScan}
         disabled={scanning || purging}
-        title="Analyze recent leads with AI Spam Agent"
+        title={tr('Analyze recent leads with AI Spam Agent')}
         className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition-colors disabled:opacity-50"
       >
         {scanning ? (
@@ -53,14 +56,14 @@ export default function SpamTriageBar() {
         ) : (
           <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
         )}
-        <span>AI Spam Scan</span>
+        <span><TranslatedText text="AI Spam Scan" /></span>
       </button>
 
       <button
         type="button"
         onClick={handlePurgeSpam}
         disabled={scanning || purging}
-        title="Delete all inquiries marked as spam"
+        title={tr('Delete all inquiries marked as spam')}
         className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 transition-colors disabled:opacity-50"
       >
         {purging ? (
@@ -68,7 +71,7 @@ export default function SpamTriageBar() {
         ) : (
           <Trash2 className="w-3.5 h-3.5 text-red-600" />
         )}
-        <span>Purge Spam</span>
+        <span><TranslatedText text="Purge Spam" /></span>
       </button>
     </div>
   );

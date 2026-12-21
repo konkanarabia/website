@@ -18,11 +18,13 @@ import {
 import { SUPPORTED_LOCALES } from '@/lib/i18n-config';
 import { TRANSLATIONS } from '@/lib/translations';
 import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 import { toast } from 'sonner';
 
 const TARGET_LOCALES = SUPPORTED_LOCALES.filter((l) => l.lang !== 'en');
 
 export default function TranslationsAdminPage() {
+  const tr = useTranslate();
   const [stats, setStats] = useState<{ count: number; byLocale: Record<string, number> } | null>(null);
   const [loadingStats, setLoadingStats] = useState(true);
   const [selectedLocale, setSelectedLocale] = useState<string>(TARGET_LOCALES[0].code);
@@ -35,13 +37,13 @@ export default function TranslationsAdminPage() {
       if (res.success) {
         setStats({ count: res.count, byLocale: res.byLocale || {} });
       } else {
-        toast.error('Failed to load translation stats: ' + res.error);
+        toast.error(`${tr('Failed to load translation stats:')} ${res.error}`);
       }
     } catch {
-      toast.error('Failed to load translation stats. Please log in again.');
+      toast.error(tr('Failed to load translation stats. Please log in again.'));
     }
     setLoadingStats(false);
-  }, []);
+  }, [tr]);
 
   useEffect(() => {
     void loadStats();
@@ -80,22 +82,22 @@ export default function TranslationsAdminPage() {
   };
 
   const handleClearCache = async () => {
-    if (!confirm('Clear the entire MongoDB translation cache? Static dictionary translations stay active.')) {
+    if (!confirm(tr('Clear the entire MongoDB translation cache? Static dictionary translations stay active.'))) {
       return;
     }
 
     try {
       const res = await clearTranslationCache();
       if (res.success) {
-        toast.success('Translation cache cleared successfully.');
-        setRunMessage('Translations cleared.');
+        toast.success(tr('Translation cache cleared successfully.'));
+        setRunMessage(tr('Translations cleared.'));
         fetchStats();
       } else {
-        toast.error('Failed to clear translations: ' + res.error);
+        toast.error(`${tr('Failed to clear translations:')} ${res.error}`);
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Error';
-      toast.error('Error: ' + msg);
+      const msg = err instanceof Error ? err.message : tr('Error');
+      toast.error(`${tr('Error:')} ${msg}`);
     }
   };
 
@@ -136,8 +138,8 @@ export default function TranslationsAdminPage() {
             onClick={fetchStats}
             disabled={loadingStats}
             className="p-2 text-gray-400 hover:text-gray-600 disabled:opacity-50 hover:bg-gray-100 rounded-lg transition-colors"
-            title="Refresh stats"
-            aria-label="Refresh translation stats"
+            title={tr('Refresh stats')}
+            aria-label={tr('Refresh translation stats')}
           >
             <RefreshCw className={`w-5 h-5 ${loadingStats ? 'animate-spin' : ''}`} />
           </button>
@@ -226,19 +228,22 @@ export default function TranslationsAdminPage() {
           <li className="flex items-start gap-2.5">
             <span className="font-bold text-blue-600 shrink-0">1.</span>
             <span>
-              <strong>Instant Static Lookup:</strong> Navigation, footer, portal labels, and core UI strings resolve synchronously on the client with zero server calls.
+              <strong><TranslatedText text="Instant Static Lookup:" /></strong>{' '}
+              <TranslatedText text="Navigation, footer, portal labels, and core UI strings resolve synchronously on the client with zero server calls." />
             </span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="font-bold text-blue-600 shrink-0">2.</span>
             <span>
-              <strong>MongoDB Cache:</strong> Dynamic tour, hotel, vehicle, visa, event, and restaurant copy is looked up in MongoDB after admin seeding via Gemini above.
+              <strong><TranslatedText text="MongoDB Cache:" /></strong>{' '}
+              <TranslatedText text="Dynamic tour, hotel, vehicle, visa, event, and restaurant copy is looked up in MongoDB after admin seeding via Gemini above." />
             </span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="font-bold text-blue-600 shrink-0">3.</span>
             <span>
-              <strong>RTL &amp; Lang Sync:</strong> Switching to Arabic (ar-AE) or Hebrew (he-IL) automatically updates document language and right-to-left layout direction.
+              <strong><TranslatedText text="RTL & Lang Sync:" /></strong>{' '}
+              <TranslatedText text="Switching to Arabic (ar-AE) or Hebrew (he-IL) automatically updates document language and right-to-left layout direction." />
             </span>
           </li>
         </ul>

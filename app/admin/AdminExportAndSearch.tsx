@@ -6,10 +6,13 @@ import { Search, Download, Loader2, X } from 'lucide-react';
 import { exportEnquiriesCsv } from '@/app/actions/enquiries';
 import { toast } from 'sonner';
 import { toCsv } from '@/lib/csv';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function AdminExportAndSearch() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const tr = useTranslate();
   const currentSearch = searchParams.get('q') || '';
   const currentFilter = searchParams.get('filter') || 'all';
 
@@ -39,12 +42,12 @@ export default function AdminExportAndSearch() {
 
   const handleExportCsv = async () => {
     setExporting(true);
-    toast.info('Preparing leads export...');
+    toast.info(tr('Preparing leads export...'));
     const res = await exportEnquiriesCsv(currentFilter, currentSearch);
     setExporting(false);
 
     if (!res.success || !res.data || res.data.length === 0) {
-      toast.warning('No enquiries found to export.');
+      toast.warning(tr('No enquiries found to export.'));
       return;
     }
 
@@ -72,7 +75,7 @@ export default function AdminExportAndSearch() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    toast.success(`Exported ${res.data.length} leads successfully!`);
+    toast.success(`${tr('Exported leads')}: ${res.data.length}`);
   };
 
   return (
@@ -84,7 +87,7 @@ export default function AdminExportAndSearch() {
           type="text"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Search name, phone, email..."
+          placeholder={tr('Search name, phone, email...')}
           className="w-full pl-9 pr-8 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
         />
         {searchTerm && (
@@ -103,7 +106,7 @@ export default function AdminExportAndSearch() {
         type="button"
         onClick={handleExportCsv}
         disabled={exporting}
-        title="Download filtered leads as CSV spreadsheet"
+        title={tr('Download filtered leads as CSV spreadsheet')}
         className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition-colors disabled:opacity-50 shrink-0"
       >
         {exporting ? (
@@ -111,7 +114,7 @@ export default function AdminExportAndSearch() {
         ) : (
           <Download className="w-3.5 h-3.5 text-emerald-600" />
         )}
-        <span>Export CSV</span>
+        <span><TranslatedText text="Export CSV" /></span>
       </button>
     </div>
   );

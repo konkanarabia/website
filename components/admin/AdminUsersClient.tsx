@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { createOrUpdateUserAdmin, deleteUserAdmin } from '@/app/actions/admin-hub';
 import type { UserRole, AccountStatus } from '@/lib/models/User';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 interface UserRecord {
   _id: string;
@@ -23,6 +25,7 @@ interface UserRecord {
 
 export default function AdminUsersClient({ initialUsers }: { initialUsers: UserRecord[] }) {
   const { toast } = useToast();
+  const tr = useTranslate();
   const [users, setUsers] = useState<UserRecord[]>(initialUsers);
   const [filterRole, setFilterRole] = useState<string>('All');
   const [saving, setSaving] = useState(false);
@@ -49,8 +52,8 @@ export default function AdminUsersClient({ initialUsers }: { initialUsers: UserR
       if (!res.success) throw new Error(res.error || 'Could not save user');
 
       toast({
-        title: editingId ? 'Account Updated' : 'Account Created',
-        description: `${formData.email} (${formData.role})`,
+        title: editingId ? tr('Account Updated') : tr('Account Created'),
+        description: `${formData.email} (${tr(formData.role)})`,
       });
 
       if (editingId) {
@@ -81,7 +84,7 @@ export default function AdminUsersClient({ initialUsers }: { initialUsers: UserR
         employeeCode: '',
       });
     } catch (err: any) {
-      toast({ title: 'Error', description: err?.message, variant: 'destructive' });
+      toast({ title: tr('Error'), description: err?.message, variant: 'destructive' });
     } finally {
       setSaving(false);
     }
@@ -107,7 +110,7 @@ export default function AdminUsersClient({ initialUsers }: { initialUsers: UserR
     const res = await deleteUserAdmin(id);
     if (res.success) {
       setUsers((prev) => prev.filter((u) => u._id !== id));
-      toast({ title: 'Account deleted' });
+      toast({ title: tr('Account deleted') });
     }
   };
 
@@ -119,10 +122,10 @@ export default function AdminUsersClient({ initialUsers }: { initialUsers: UserR
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 pb-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">
-            Users, Employees &amp; Role Management
+            <TranslatedText text="Users, Employees & Role Management" />
           </h1>
           <p className="text-sm text-gray-500">
-            Provision Staff / Manager / HR / Customer / Partner accounts and assign RBAC privileges.
+            <TranslatedText text="Provision Staff / Manager / HR / Customer / Partner accounts and assign RBAC privileges." />
           </p>
         </div>
         <select
@@ -130,20 +133,20 @@ export default function AdminUsersClient({ initialUsers }: { initialUsers: UserR
           onChange={(e) => setFilterRole(e.target.value)}
           className="h-10 rounded-xl border border-gray-300 px-3 text-sm font-medium bg-white"
         >
-          <option value="All">All Roles ({users.length})</option>
-          <option value="customer">Customers</option>
-          <option value="employee">Employees</option>
-          <option value="manager">Managers</option>
-          <option value="hr">HR</option>
-          <option value="partner">Partners</option>
-          <option value="admin">Administrators</option>
+          <option value="All">{tr('All Roles')} ({users.length})</option>
+          <option value="customer">{tr('Customers')}</option>
+          <option value="employee">{tr('Employees')}</option>
+          <option value="manager">{tr('Managers')}</option>
+          <option value="hr">{tr('HR')}</option>
+          <option value="partner">{tr('Partners')}</option>
+          <option value="admin">{tr('Administrators')}</option>
         </select>
       </div>
 
       <div className="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 flex items-start gap-3 text-xs text-blue-950">
         <ShieldCheck className="h-5 w-5 text-blue-700 shrink-0 mt-0.5" />
         <p>
-          <strong>RBAC Enforcement Summary:</strong> <code>customer</code> (Portal bookings/docs/invoices), <code>employee</code> (Attendance/Leaves/Own Tasks/Payslips), <code>manager</code> (+Leave Approval, Team Tasks &amp; Performance Grading), <code>hr</code> (+Payroll Issuance, Departments, Staff Docs &amp; Announcements), <code>partner</code> (Vendor Services &amp; Assigned Enquiries), <code>admin</code> (Centralized Control).
+          <strong><TranslatedText text="RBAC Enforcement Summary:" /></strong> <code>customer</code> (<TranslatedText text="Portal bookings/docs/invoices" />), <code>employee</code> (<TranslatedText text="Attendance/Leaves/Own Tasks/Payslips" />), <code>manager</code> (<TranslatedText text="+Leave Approval, Team Tasks & Performance Grading" />), <code>hr</code> (<TranslatedText text="+Payroll Issuance, Departments, Staff Docs & Announcements" />), <code>partner</code> (<TranslatedText text="Vendor Services & Assigned Enquiries" />), <code>admin</code> (<TranslatedText text="Centralized Control" />).
         </p>
       </div>
 
@@ -151,14 +154,14 @@ export default function AdminUsersClient({ initialUsers }: { initialUsers: UserR
         <form onSubmit={handleSave} className="lg:col-span-5 bg-white rounded-2xl border border-gray-200 p-6 space-y-3">
           <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
             <Plus className="h-4 w-4 text-blue-600" />
-            {editingId ? 'Edit Portal Account' : 'Create User / Staff Account'}
+            <TranslatedText text={editingId ? 'Edit Portal Account' : 'Create User / Staff Account'} />
           </h2>
-          <Input value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Full Name *" required />
+          <Input value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder={tr('Full Name *')} required />
           <Input
             type="email"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            placeholder="Email Address *"
+            placeholder={tr('Email Address *')}
             disabled={Boolean(editingId)}
             required
           />
@@ -166,7 +169,7 @@ export default function AdminUsersClient({ initialUsers }: { initialUsers: UserR
             type="password"
             value={formData.password}
             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-            placeholder={editingId ? 'New Password (leave blank to keep)' : 'Password (min 8 chars) *'}
+            placeholder={editingId ? tr('New Password (leave blank to keep)') : tr('Password (min 8 chars) *')}
             required={!editingId}
           />
           <div className="grid grid-cols-2 gap-3">
@@ -175,34 +178,34 @@ export default function AdminUsersClient({ initialUsers }: { initialUsers: UserR
               onChange={(e) => setFormData({ ...formData, role: e.target.value as UserRole })}
               className="h-10 rounded-md border border-gray-300 px-3 text-sm bg-white font-semibold"
             >
-              <option value="customer">Role: Customer</option>
-              <option value="employee">Role: Employee</option>
-              <option value="manager">Role: Manager</option>
-              <option value="hr">Role: HR</option>
-              <option value="partner">Role: Partner</option>
-              <option value="admin">Role: Admin</option>
+              <option value="customer">{tr('Role: Customer')}</option>
+              <option value="employee">{tr('Role: Employee')}</option>
+              <option value="manager">{tr('Role: Manager')}</option>
+              <option value="hr">{tr('Role: HR')}</option>
+              <option value="partner">{tr('Role: Partner')}</option>
+              <option value="admin">{tr('Role: Admin')}</option>
             </select>
             <select
               value={formData.status}
               onChange={(e) => setFormData({ ...formData, status: e.target.value as AccountStatus })}
               className="h-10 rounded-md border border-gray-300 px-3 text-sm bg-white font-semibold"
             >
-              <option value="active">Status: Active</option>
-              <option value="pending">Status: Pending</option>
-              <option value="suspended">Status: Suspended</option>
+              <option value="active">{tr('Status: Active')}</option>
+              <option value="pending">{tr('Status: Pending')}</option>
+              <option value="suspended">{tr('Status: Suspended')}</option>
             </select>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <Input value={formData.department} onChange={(e) => setFormData({ ...formData, department: e.target.value })} placeholder="Department (e.g. Tours)" />
-            <Input value={formData.designation} onChange={(e) => setFormData({ ...formData, designation: e.target.value })} placeholder="Designation" />
+            <Input value={formData.department} onChange={(e) => setFormData({ ...formData, department: e.target.value })} placeholder={tr('Department (e.g. Tours)')} />
+            <Input value={formData.designation} onChange={(e) => setFormData({ ...formData, designation: e.target.value })} placeholder={tr('Designation')} />
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <Input value={formData.employeeCode} onChange={(e) => setFormData({ ...formData, employeeCode: e.target.value })} placeholder="Staff Code (optional)" />
-            <Input value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="Phone (optional)" />
+            <Input value={formData.employeeCode} onChange={(e) => setFormData({ ...formData, employeeCode: e.target.value })} placeholder={tr('Staff Code (optional)')} />
+            <Input value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder={tr('Phone (optional)')} />
           </div>
           <div className="flex gap-2 pt-1">
             <Button type="submit" disabled={saving} className="flex-1">
-              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : editingId ? 'Update Account' : 'Create Account'}
+              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <TranslatedText text={editingId ? 'Update Account' : 'Create Account'} />}
             </Button>
             {editingId && (
               <Button
@@ -224,7 +227,7 @@ export default function AdminUsersClient({ initialUsers }: { initialUsers: UserR
                   });
                 }}
               >
-                Cancel
+                <TranslatedText text="Cancel" />
               </Button>
             )}
           </div>
@@ -234,7 +237,7 @@ export default function AdminUsersClient({ initialUsers }: { initialUsers: UserR
           {filtered.length === 0 ? (
             <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500 text-sm">
               <Users className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-              No portal user accounts matching this filter.
+              <TranslatedText text="No portal user accounts matching this filter." />
             </div>
           ) : (
             filtered.map((u) => (
@@ -242,10 +245,10 @@ export default function AdminUsersClient({ initialUsers }: { initialUsers: UserR
                 <div>
                   <div className="flex items-center gap-2 text-xs">
                     <span className="rounded-full bg-blue-50 text-blue-700 px-2.5 py-0.5 font-bold uppercase">
-                      {u.role}
+                      <TranslatedText text={u.role} />
                     </span>
                     <span className={`rounded-full px-2.5 py-0.5 font-bold uppercase ${u.status === 'active' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}`}>
-                      {u.status}
+                      <TranslatedText text={u.status} />
                     </span>
                     {u.employeeCode && <span className="font-mono text-gray-400">{u.employeeCode}</span>}
                   </div>
@@ -254,7 +257,7 @@ export default function AdminUsersClient({ initialUsers }: { initialUsers: UserR
                 </div>
                 <div className="flex gap-2">
                   <Button size="sm" variant="outline" onClick={() => handleEdit(u)}>
-                    Edit
+                    <TranslatedText text="Edit" />
                   </Button>
                   <Button size="sm" variant="destructive" onClick={() => handleDelete(u._id)}>
                     <Trash2 className="h-4 w-4" />

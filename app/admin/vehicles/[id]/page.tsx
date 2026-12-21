@@ -9,9 +9,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import TiptapEditor from '@/components/TiptapEditor';
 import { isPlaceholderImage } from '@/lib/images';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function EditVehicleAdmin({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter();
+  const tr = useTranslate();
   const { id } = use(params);
   
   const [isSaving, setIsSaving] = useState(false);
@@ -65,17 +68,17 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
           setPricing(s.pricing?.length ? s.pricing : [{ type: '', price: '' }]);
           setCurrentImageUrl(s.image);
         } else {
-          toast.error('Vehicle not found');
+          toast.error(tr('Vehicle not found'));
           router.push('/admin?tab=vehicles');
         }
       } catch (error) {
-        toast.error('Failed to load vehicle data');
+        toast.error(tr('Failed to load vehicle data'));
       } finally {
         setIsLoading(false);
       }
     }
     fetchData();
-  }, [id, router]);
+  }, [id, router, tr]);
 
   const handleListChange = (type: 'features', index: number, value: string) => {
     const newLists = { ...lists };
@@ -96,9 +99,9 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
   };
 
   const handleSave = async () => {
-    if (!formData.name) return toast.error('Vehicle Name is required');
-    if (!formData.description) return toast.error('Description is required');
-    if (!formData.isCustomLink && !formData.details) return toast.error('Details is required for non-custom links');
+    if (!formData.name) return toast.error(tr('Vehicle Name is required'));
+    if (!formData.description) return toast.error(tr('Description is required'));
+    if (!formData.isCustomLink && !formData.details) return toast.error(tr('Details is required for non-custom links'));
     
     setIsSaving(true);
     try {
@@ -119,13 +122,13 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
       const result = await updateVehicle(id, fd);
       
       if (result.success) {
-        toast.success('Vehicle updated successfully!');
+        toast.success(tr('Vehicle updated successfully!'));
         router.push('/admin?tab=vehicles');
       } else {
-        toast.error(result.error || 'Failed to update');
+        toast.error(result.error || tr('Failed to update'));
       }
     } catch (e: any) {
-      toast.error('Error updating: ' + e.message);
+      toast.error(`${tr('Error updating:')} ${e.message}`);
     } finally {
       setIsSaving(false);
     }
@@ -137,15 +140,15 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
     <div className="max-w-5xl mx-auto p-6 md:my-10 bg-white rounded-xl shadow-lg border border-gray-100 font-sans">
       <div className="flex items-center justify-between mb-8">
         <Link href="/admin?tab=vehicles" className="text-gray-500 hover:text-gray-800 flex items-center gap-2 font-medium">
-          <ArrowLeft className="w-4 h-4" /> Back to Vehicles
+          <ArrowLeft className="w-4 h-4" /> <TranslatedText text="Back to Vehicles" />
         </Link>
-        <h1 className="text-2xl font-bold text-gray-800">Edit Vehicle</h1>
+        <h1 className="text-2xl font-bold text-gray-800"><TranslatedText text="Edit Vehicle" /></h1>
       </div>
       
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
         <div className="space-y-5">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1.5">Vehicle Name <span className="text-red-500">*</span></label>
+            <label className="block text-sm font-semibold text-gray-700 mb-1.5"><TranslatedText text="Vehicle Name" /> <span className="text-red-500">*</span></label>
             <input 
               type="text" 
               className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -154,7 +157,7 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1.5">Short Description <span className="text-red-500">*</span></label>
+            <label className="block text-sm font-semibold text-gray-700 mb-1.5"><TranslatedText text="Short Description" /> <span className="text-red-500">*</span></label>
             <input 
               type="text" 
               className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -165,22 +168,22 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">List Icon</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5"><TranslatedText text="List Icon" /></label>
               <select 
                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white"
                 value={formData.listIcon}
                 onChange={(e) => setFormData({...formData, listIcon: e.target.value})}
               >
-                <option value="Globe">Globe</option>
-                <option value="Car">Car</option>
-                <option value="Plane">Plane</option>
-                <option value="HeartHandshake">Handshake</option>
-                <option value="Utensils">Utensils</option>
-                <option value="Sparkles">Sparkles</option>
+                <option value="Globe">{tr('Globe')}</option>
+                <option value="Car">{tr('Car')}</option>
+                <option value="Plane">{tr('Plane')}</option>
+                <option value="HeartHandshake">{tr('Handshake')}</option>
+                <option value="Utensils">{tr('Utensils')}</option>
+                <option value="Sparkles">{tr('Sparkles')}</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">List Color (Tailwind classes)</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5"><TranslatedText text="List Color (Tailwind classes)" /></label>
               <input 
                 type="text" 
                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -198,12 +201,12 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
               checked={formData.isCustomLink}
               onChange={(e) => setFormData({...formData, isCustomLink: e.target.checked})}
             />
-            <label htmlFor="isCustomLink" className="font-semibold text-gray-700">Is this a Custom External Link?</label>
+            <label htmlFor="isCustomLink" className="font-semibold text-gray-700"><TranslatedText text="Is this a Custom External Link?" /></label>
           </div>
 
           {formData.isCustomLink && (
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Custom Link URL <span className="text-red-500">*</span></label>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5"><TranslatedText text="Custom Link URL" /> <span className="text-red-500">*</span></label>
               <input 
                 type="text" 
                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -215,10 +218,10 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
 
           {!formData.isCustomLink && (
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Cover Image</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5"><TranslatedText text="Cover Image" /></label>
               {currentImageUrl && !isPlaceholderImage(currentImageUrl) && (
                 <div className="relative w-full h-32 rounded-lg overflow-hidden border border-gray-200 mb-3 shadow-sm">
-                  <Image src={currentImageUrl} alt="Preview" fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
+                  <Image src={currentImageUrl} alt={tr('Preview')} fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
                 </div>
               )}
               <input 
@@ -234,7 +237,7 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
         
         {!formData.isCustomLink && (
           <div className="flex flex-col">
-            <label className="block text-sm font-semibold text-gray-700 mb-1.5">Detailed Description (Rich Text) <span className="text-red-500">*</span></label>
+            <label className="block text-sm font-semibold text-gray-700 mb-1.5"><TranslatedText text="Detailed Description (Rich Text)" /> <span className="text-red-500">*</span></label>
             <TiptapEditor 
               content={formData.details} 
               onChange={(val) => setFormData({...formData, details: val})}
@@ -247,7 +250,7 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
             <div className="border border-gray-200 p-5 rounded-xl bg-gray-50/50">
-              <h3 className="font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200">Features</h3>
+              <h3 className="font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200"><TranslatedText text="Features" /></h3>
               <div className="space-y-3">
                 {lists.features.map((item, idx) => (
                   <div key={idx} className="flex gap-2 items-center">
@@ -255,7 +258,7 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
                     <input 
                       type="text" 
                       className="flex-1 px-3 py-2 rounded-md border border-gray-300 text-sm focus:ring-1 focus:ring-blue-500 outline-none bg-white"
-                      placeholder="Add Feature"
+                      placeholder={tr('Add Feature')}
                       value={item}
                       onChange={(e) => handleListChange('features', idx, e.target.value)}
                     />
@@ -272,19 +275,19 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
                 onClick={() => addListItem('features')}
                 className="mt-4 text-sm text-blue-600 font-semibold flex items-center hover:text-blue-800 transition-colors bg-blue-50 px-3 py-1.5 rounded-md"
               >
-                <Plus className="w-4 h-4 mr-1" /> Add Feature
+                <Plus className="w-4 h-4 mr-1" /> <TranslatedText text="Add Feature" />
               </button>
             </div>
 
             <div className="border border-gray-200 p-5 rounded-xl bg-gray-50/50">
-              <h3 className="font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200">Pricing Packages</h3>
+              <h3 className="font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200"><TranslatedText text="Pricing Packages" /></h3>
               <div className="space-y-3">
                 {pricing.map((item, idx) => (
                   <div key={idx} className="flex gap-2 items-center bg-white p-2 rounded border border-gray-200 shadow-sm">
                     <input 
                       type="text" 
                       className="w-1/2 px-3 py-2 rounded border border-gray-300 text-sm focus:ring-1 focus:ring-blue-500 outline-none"
-                      placeholder="Type (e.g. Economy)"
+                      placeholder={tr('Type (e.g. Economy)')}
                       value={item.type}
                       onChange={(e) => {
                         const newPricing = [...pricing];
@@ -295,7 +298,7 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
                     <input 
                       type="text" 
                       className="w-1/2 px-3 py-2 rounded border border-gray-300 text-sm focus:ring-1 focus:ring-blue-500 outline-none"
-                      placeholder="Price (e.g. ₹5,000/day)"
+                      placeholder={tr('Price (e.g. ₹5,000/day)')}
                       value={item.price}
                       onChange={(e) => {
                         const newPricing = [...pricing];
@@ -316,13 +319,13 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
                 onClick={() => setPricing([...pricing, { type: '', price: '' }])}
                 className="mt-4 text-sm text-blue-600 font-semibold flex items-center hover:text-blue-800 bg-blue-50 px-3 py-1.5 rounded-md"
               >
-                <Plus className="w-4 h-4 mr-1" /> Add Pricing
+                <Plus className="w-4 h-4 mr-1" /> <TranslatedText text="Add Pricing" />
               </button>
             </div>
           </div>
 
           <div className="mb-10">
-            <h3 className="text-xl font-bold text-gray-800 border-b border-gray-200 pb-2 mb-4">Why Choose Us</h3>
+            <h3 className="text-xl font-bold text-gray-800 border-b border-gray-200 pb-2 mb-4"><TranslatedText text="Why Choose Us" /></h3>
             <div className="space-y-4">
               {whyChooseUs.map((item, idx) => (
                 <div key={idx} className="border border-gray-200 p-4 rounded bg-gray-5 flex flex-col md:flex-row gap-4 shadow-sm relative">
@@ -333,7 +336,7 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
                     <Trash2 className="w-4 h-4" />
                   </button>
                   <div className="w-full md:w-1/4">
-                    <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Icon Type</label>
+                    <label className="block text-xs font-bold text-gray-600 uppercase mb-1"><TranslatedText text="Icon Type" /></label>
                     <select 
                       className="w-full px-3 py-2 rounded border border-gray-300 text-sm outline-none bg-white"
                       value={item.iconType}
@@ -343,18 +346,18 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
                         setWhyChooseUs(newWhy);
                       }}
                     >
-                      <option value="ShieldCheck">Shield Check</option>
-                      <option value="Clock">Clock</option>
-                      <option value="Sparkles">Sparkles</option>
-                      <option value="Shield">Shield</option>
+                      <option value="ShieldCheck">{tr('Shield Check')}</option>
+                      <option value="Clock">{tr('Clock')}</option>
+                      <option value="Sparkles">{tr('Sparkles')}</option>
+                      <option value="Shield">{tr('Shield')}</option>
                     </select>
                   </div>
                   <div className="w-full md:w-1/4">
-                    <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Title</label>
+                    <label className="block text-xs font-bold text-gray-600 uppercase mb-1"><TranslatedText text="Title" /></label>
                     <input 
                       type="text" 
                       className="w-full px-3 py-2 rounded border border-gray-300 text-sm outline-none bg-white"
-                      placeholder="e.g. 24/7 Support"
+                      placeholder={tr('e.g. 24/7 Support')}
                       value={item.title}
                       onChange={(e) => {
                         const newWhy = [...whyChooseUs];
@@ -364,11 +367,11 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
                     />
                   </div>
                   <div className="w-full md:w-1/2">
-                    <label className="block text-xs font-bold text-gray-600 uppercase mb-1">Description</label>
+                    <label className="block text-xs font-bold text-gray-600 uppercase mb-1"><TranslatedText text="Description" /></label>
                     <input 
                       type="text" 
                       className="w-full px-3 py-2 rounded border border-gray-300 text-sm outline-none bg-white"
-                      placeholder="Detailed explanation..."
+                      placeholder={tr('Detailed explanation...')}
                       value={item.description}
                       onChange={(e) => {
                         const newWhy = [...whyChooseUs];
@@ -383,7 +386,7 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
                 onClick={() => setWhyChooseUs([...whyChooseUs, { iconType: 'Shield', title: '', description: '' }])}
                 className="w-full py-4 border-2 border-dashed border-gray-300 hover:border-blue-400 rounded-xl font-semibold text-gray-500 hover:text-blue-600 flex items-center justify-center transition-colors bg-gray-50 hover:bg-blue-50"
               >
-                <Plus className="w-5 h-5 mr-2" /> Add Reason
+                <Plus className="w-5 h-5 mr-2" /> <TranslatedText text="Add Reason" />
               </button>
             </div>
           </div>
@@ -397,7 +400,7 @@ export default function EditVehicleAdmin({ params }: { params: Promise<{ id: str
           className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-bold flex items-center shadow-lg transition-all"
         >
           {isSaving && <Loader2 className="w-5 h-5 mr-2 animate-spin" />}
-          Update Vehicle
+          <TranslatedText text="Update Vehicle" />
         </button>
       </div>
     </div>

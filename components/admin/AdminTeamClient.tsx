@@ -7,6 +7,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/components/ui/use-toast';
 import { upsertTeamMember, deleteTeamMember } from '@/app/actions/team';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 interface TeamRecord {
   slug: string;
@@ -32,6 +34,7 @@ export default function AdminTeamClient({
   initialMembers: TeamRecord[];
 }) {
   const { toast } = useToast();
+  const tr = useTranslate();
   const [members, setMembers] = useState<TeamRecord[]>(initialMembers);
   const [saving, setSaving] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
@@ -66,7 +69,7 @@ export default function AdminTeamClient({
         const clean = prev.filter((m) => m.slug !== formState.slug.trim().toLowerCase());
         return [{ ...formState, slug: formState.slug.trim().toLowerCase() }, ...clean];
       });
-      toast({ title: 'Team profile saved', description: formState.name });
+      toast({ title: tr('Team profile saved'), description: formState.name });
       setFormState((prev) => ({
         ...prev,
         slug: '',
@@ -79,8 +82,8 @@ export default function AdminTeamClient({
       }));
     } catch (err: any) {
       toast({
-        title: 'Save Failed',
-        description: err?.message || 'Error saving team member',
+        title: tr('Save Failed'),
+        description: err?.message || tr('Error saving team member'),
         variant: 'destructive',
       });
     } finally {
@@ -92,16 +95,16 @@ export default function AdminTeamClient({
     const res = await deleteTeamMember(slug);
     if (res.success) {
       setMembers((prev) => prev.filter((m) => m.slug !== slug));
-      toast({ title: 'Team profile removed', description: slug });
+      toast({ title: tr('Team profile removed'), description: slug });
     }
   };
 
   return (
     <div className="space-y-6">
       <div className="border-b border-gray-200 pb-4">
-        <h1 className="text-2xl font-bold text-gray-900">Team, Leadership &amp; Board</h1>
+        <h1 className="text-2xl font-bold text-gray-900"><TranslatedText text="Team, Leadership & Board" /></h1>
         <p className="text-sm text-gray-500">
-          Manage verified Founder, Board of Directors, Department Head, and Team directory profiles.
+          <TranslatedText text="Manage verified Founder, Board of Directors, Department Head, and Team directory profiles." />
         </p>
       </div>
 
@@ -112,10 +115,10 @@ export default function AdminTeamClient({
         >
           <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
             <Plus className="h-4 w-4 text-blue-600" />
-            Add / Update Member Profile
+            <TranslatedText text="Add / Update Member Profile" />
           </h2>
           <div className="space-y-1">
-            <label className="text-xs font-bold uppercase text-gray-500">Slug *</label>
+            <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Slug *" /></label>
             <Input
               value={formState.slug}
               onChange={(e) => setFormState({ ...formState, slug: e.target.value })}
@@ -124,7 +127,7 @@ export default function AdminTeamClient({
             />
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-bold uppercase text-gray-500">Full Name *</label>
+            <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Full Name *" /></label>
             <Input
               value={formState.name}
               onChange={(e) => setFormState({ ...formState, name: e.target.value })}
@@ -133,7 +136,7 @@ export default function AdminTeamClient({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">Designation *</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Designation *" /></label>
               <Input
                 value={formState.designation}
                 onChange={(e) => setFormState({ ...formState, designation: e.target.value })}
@@ -141,7 +144,7 @@ export default function AdminTeamClient({
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">Category *</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Category *" /></label>
               <select
                 value={formState.category}
                 onChange={(e) =>
@@ -152,17 +155,17 @@ export default function AdminTeamClient({
                 }
                 className="w-full h-10 rounded-md border border-gray-300 px-3 text-sm bg-white"
               >
-                <option value="founder">Founder</option>
-                <option value="board">Board of Directors</option>
-                <option value="leadership">Leadership</option>
-                <option value="department-head">Department Head</option>
-                <option value="team">Team Member</option>
+                <option value="founder">{tr('Founder')}</option>
+                <option value="board">{tr('Board of Directors')}</option>
+                <option value="leadership">{tr('Leadership')}</option>
+                <option value="department-head">{tr('Department Head')}</option>
+                <option value="team">{tr('Team Member')}</option>
               </select>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">Department *</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Department *" /></label>
               <Input
                 value={formState.department}
                 onChange={(e) => setFormState({ ...formState, department: e.target.value })}
@@ -170,7 +173,7 @@ export default function AdminTeamClient({
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">Office Location</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Office Location" /></label>
               <Input
                 value={formState.location}
                 onChange={(e) => setFormState({ ...formState, location: e.target.value })}
@@ -180,13 +183,13 @@ export default function AdminTeamClient({
           </div>
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase text-gray-500">
-              Portrait Photo (URL or Upload PNG / JPG / WebP)
+              <TranslatedText text="Portrait Photo (URL or Upload PNG / JPG / WebP)" />
             </label>
             <div className="flex items-center gap-2">
               <Input
                 value={formState.photoUrl}
                 onChange={(e) => setFormState({ ...formState, photoUrl: e.target.value })}
-                placeholder="/team/member.webp or https://..."
+                placeholder="/team/member.webp"
               />
               <label className="inline-flex items-center gap-1.5 shrink-0 px-3 py-2 rounded-md border border-gray-300 bg-gray-50 hover:bg-gray-100 text-xs font-semibold text-gray-700 cursor-pointer">
                 {uploadingPhoto ? (
@@ -194,7 +197,7 @@ export default function AdminTeamClient({
                 ) : (
                   <ImagePlus className="h-3.5 w-3.5" />
                 )}
-                <span>{uploadingPhoto ? 'Uploading...' : 'Upload'}</span>
+                <span><TranslatedText text={uploadingPhoto ? 'Uploading...' : 'Upload'} /></span>
                 <input
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
@@ -217,11 +220,11 @@ export default function AdminTeamClient({
                         throw new Error(json.error || 'Upload failed');
                       }
                       setFormState((prev) => ({ ...prev, photoUrl: json.url }));
-                      toast({ title: 'Portrait uploaded', description: json.url });
+                      toast({ title: tr('Portrait uploaded'), description: json.url });
                     } catch (err: any) {
                       toast({
-                        title: 'Upload Failed',
-                        description: err?.message || 'Could not upload portrait',
+                        title: tr('Upload Failed'),
+                        description: err?.message || tr('Could not upload portrait'),
                         variant: 'destructive',
                       });
                     } finally {
@@ -235,7 +238,7 @@ export default function AdminTeamClient({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">Work Email</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Work Email" /></label>
               <Input
                 type="email"
                 value={formState.email}
@@ -243,7 +246,7 @@ export default function AdminTeamClient({
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase text-gray-500">LinkedIn URL</label>
+              <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="LinkedIn URL" /></label>
               <Input
                 value={formState.linkedinUrl}
                 onChange={(e) => setFormState({ ...formState, linkedinUrl: e.target.value })}
@@ -252,7 +255,7 @@ export default function AdminTeamClient({
             </div>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-bold uppercase text-gray-500">Biography *</label>
+            <label className="text-xs font-bold uppercase text-gray-500"><TranslatedText text="Biography *" /></label>
             <Textarea
               rows={3}
               value={formState.bio}
@@ -269,7 +272,7 @@ export default function AdminTeamClient({
                   setFormState({ ...formState, showInPublicDirectory: e.target.checked })
                 }
               />
-              <span>Show on /team Directory</span>
+              <span><TranslatedText text="Show on /team Directory" /></span>
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -279,17 +282,17 @@ export default function AdminTeamClient({
                   setFormState({ ...formState, isPlaceholder: e.target.checked })
                 }
               />
-              <span>Mark as Draft Profile</span>
+              <span><TranslatedText text="Mark as Draft Profile" /></span>
             </label>
           </div>
           <Button type="submit" disabled={saving} className="w-full">
             {saving ? (
               <>
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                Saving...
+                <TranslatedText text="Saving..." />
               </>
             ) : (
-              'Save Team Member'
+              <TranslatedText text="Save Team Member" />
             )}
           </Button>
         </form>
@@ -298,7 +301,7 @@ export default function AdminTeamClient({
           {members.length === 0 ? (
             <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500 text-sm">
               <Users className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-              No custom TeamMember records in MongoDB yet. Default verified leadership and alliance profiles are rendered until you save entries here.
+              <TranslatedText text="No custom TeamMember records in MongoDB yet. Default verified leadership and alliance profiles are rendered until you save entries here." />
             </div>
           ) : (
             members.map((m) => (
@@ -308,14 +311,14 @@ export default function AdminTeamClient({
               >
                 <div>
                   <p className="text-xs font-bold uppercase text-blue-700">
-                    {m.category} • {m.department}
+                    <TranslatedText text={m.category} /> • {m.department}
                   </p>
                   <h3 className="font-bold text-gray-900">{m.name}</h3>
                   <p className="text-sm text-gray-600">{m.designation} • {m.location}</p>
                 </div>
                 <div className="flex gap-2 shrink-0">
                   <Button size="sm" variant="outline" onClick={() => setFormState(m)}>
-                    Edit
+                    <TranslatedText text="Edit" />
                   </Button>
                   <Button size="sm" variant="destructive" onClick={() => handleDelete(m.slug)}>
                     <Trash2 className="h-4 w-4" />

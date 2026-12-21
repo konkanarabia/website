@@ -5,8 +5,10 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { LocaleSwitcher } from '@/components/locale-switcher';
 import TranslatedText from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function LoginPage() {
+  const tr = useTranslate();
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -18,7 +20,7 @@ export default function LoginPage() {
     setLoading(false);
     
     if (result.success) {
-      toast.success('Logged in successfully');
+      toast.success(tr('Logged in successfully'));
       router.push('/admin');
     } else {
       toast.error(result.error);

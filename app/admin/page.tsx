@@ -40,6 +40,7 @@ import EventDeleteButton from './EventDeleteButton';
 import HospitalityDeleteButton from './HospitalityDeleteButton';
 import RestaurantDeleteButton from './RestaurantDeleteButton';
 import { isPlaceholderImage } from '@/lib/images';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export const dynamic = 'force-dynamic';
 
@@ -170,14 +171,14 @@ export default async function AdminDashboard(props: {
     <div className="max-w-6xl mx-auto space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-800">Dashboard</h1>
-          <p className="text-gray-500 mt-1">Manage your website content and view insights.</p>
+          <h1 className="text-3xl font-bold text-gray-800"><TranslatedText text="Dashboard" /></h1>
+          <p className="text-gray-500 mt-1"><TranslatedText text="Manage your website content and view insights." /></p>
         </div>
         <Link
           href="/admin/destinations/new"
           className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-semibold transition-colors shadow-sm flex items-center justify-center shrink-0"
         >
-          <span className="mr-2">+</span> Add destination
+          <span className="mr-2">+</span> <TranslatedText text="Add destination" />
         </Link>
       </div>
 
@@ -187,7 +188,7 @@ export default async function AdminDashboard(props: {
             <Eye className="w-8 h-8 text-blue-600" />
           </div>
           <div>
-            <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">Unique Visitors</p>
+            <p className="text-xs font-bold text-gray-500 uppercase tracking-wide"><TranslatedText text="Unique Visitors" /></p>
             <h2 className="text-3xl font-black text-gray-800">{analytics.totalVisits}</h2>
           </div>
         </div>
@@ -196,7 +197,7 @@ export default async function AdminDashboard(props: {
             <Calendar className="w-8 h-8 text-green-600" />
           </div>
           <div>
-            <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">Visitors Today</p>
+            <p className="text-xs font-bold text-gray-500 uppercase tracking-wide"><TranslatedText text="Visitors Today" /></p>
             <h2 className="text-3xl font-black text-gray-800">{analytics.todayVisits}</h2>
           </div>
         </div>
@@ -205,13 +206,13 @@ export default async function AdminDashboard(props: {
             <Globe2 className="w-8 h-8 text-purple-600" />
           </div>
           <div>
-            <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">Active Destinations</p>
+            <p className="text-xs font-bold text-gray-500 uppercase tracking-wide"><TranslatedText text="Active Destinations" /></p>
             <h2 className="text-3xl font-black text-gray-800">{totalCount}</h2>
           </div>
         </div>
 
         <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-center">
-          <p className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Top Visited Pages</p>
+          <p className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2"><TranslatedText text="Top Visited Pages" /></p>
           <div className="space-y-1">
             {analytics.topPaths.length > 0 ? (
               analytics.topPaths.slice(0, 3).map((pathInfo: { _id: string; count: number }, i: number) => (
@@ -223,7 +224,7 @@ export default async function AdminDashboard(props: {
                 </div>
               ))
             ) : (
-              <span className="text-sm text-gray-400">No data yet</span>
+              <span className="text-sm text-gray-400"><TranslatedText text="No data yet" /></span>
             )}
           </div>
         </div>
@@ -235,49 +236,49 @@ export default async function AdminDashboard(props: {
           className={tabClass('destinations')}
         >
           <Map className="h-4 w-4 shrink-0" />
-          Destinations
+          <TranslatedText text="Destinations" />
         </Link>
         <Link
           href={adminHref('vehicles', tab === 'vehicles' && vehPage > 1 ? vehPage : undefined)}
           className={tabClass('vehicles')}
         >
           <Car className="h-4 w-4 shrink-0" />
-          Vehicles
+          <TranslatedText text="Vehicles" />
         </Link>
         <Link
           href={adminHref('visas', tab === 'visas' && visaPage > 1 ? visaPage : undefined)}
           className={tabClass('visas')}
         >
           <Plane className="h-4 w-4 shrink-0" />
-          Visas
+          <TranslatedText text="Visas" />
         </Link>
         <Link
           href={adminHref('events', tab === 'events' && eventPage > 1 ? eventPage : undefined)}
           className={tabClass('events')}
         >
           <HeartHandshake className="h-4 w-4 shrink-0" />
-          Events
+          <TranslatedText text="Events" />
         </Link>
         <Link
           href={adminHref('hospitality', tab === 'hospitality' && hospPage > 1 ? hospPage : undefined)}
           className={tabClass('hospitality')}
         >
           <Hotel className="h-4 w-4 shrink-0" />
-          Stays
+          <TranslatedText text="Stays" />
         </Link>
         <Link
           href={adminHref('restaurants', tab === 'restaurants' && resPage > 1 ? resPage : undefined)}
           className={tabClass('restaurants')}
         >
           <Utensils className="h-4 w-4 shrink-0" />
-          Dining
+          <TranslatedText text="Dining" />
         </Link>
         <Link
           href={adminHref('enquiries', tab === 'enquiries' && encPage > 1 ? encPage : undefined)}
           className={tabClass('enquiries')}
         >
           <Inbox className="h-4 w-4 shrink-0" />
-          Enquiries
+          <TranslatedText text="Enquiries" />
           {enquiryCount > 0 && (
             <span
               className={`ml-1 rounded-full px-2 py-0.5 text-xs font-bold ${
@@ -293,7 +294,7 @@ export default async function AdminDashboard(props: {
           className={tabClass('reviews')}
         >
           <MessageSquare className="h-4 w-4 shrink-0" />
-          Reviews
+          <TranslatedText text="Reviews" />
           {reviewCount > 0 && (
             <span
               className={`ml-1 rounded-full px-2 py-0.5 text-xs font-bold ${
@@ -309,19 +310,19 @@ export default async function AdminDashboard(props: {
       {tab === 'destinations' && (
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
           <div className="p-6 border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
-            <h2 className="text-xl font-bold text-gray-800">Destination master data</h2>
+            <h2 className="text-xl font-bold text-gray-800"><TranslatedText text="Destination master data" /></h2>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-200">
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Cover</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Name</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider hidden sm:table-cell">Duration</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider hidden md:table-cell">Best time</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Cover" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Name" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider hidden sm:table-cell"><TranslatedText text="Duration" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider hidden md:table-cell"><TranslatedText text="Best time" /></th>
                   <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">
-                    Actions
+                    <TranslatedText text="Actions" />
                   </th>
                 </tr>
               </thead>
@@ -330,13 +331,13 @@ export default async function AdminDashboard(props: {
                   <tr>
                     <td colSpan={5} className="px-6 py-12 text-center text-gray-500 bg-gray-50/50">
                       <Globe2 className="w-10 h-10 mx-auto text-gray-300 mb-3" />
-                      <p className="text-lg font-medium text-gray-900">No destinations found</p>
-                      <p className="text-gray-500 mb-4">Add packages from the button above.</p>
+                      <p className="text-lg font-medium text-gray-900"><TranslatedText text="No destinations found" /></p>
+                      <p className="text-gray-500 mb-4"><TranslatedText text="Add packages from the button above." /></p>
                       <Link
                         href="/admin/destinations/new"
                         className="text-blue-600 font-semibold hover:underline"
                       >
-                        Create a destination
+                        <TranslatedText text="Create a destination" />
                       </Link>
                     </td>
                   </tr>
@@ -387,7 +388,7 @@ export default async function AdminDashboard(props: {
           {totalPages > 1 && (
             <div className="p-4 border-t border-gray-200 flex justify-between items-center bg-gray-50">
               <span className="text-sm text-gray-500 font-medium">
-                Page {currentPage} of {totalPages}
+                <TranslatedText text="Page" /> {currentPage} / {totalPages}
               </span>
               <div className="flex space-x-2">
                 <Link href={currentPage > 1 ? adminHref('destinations', currentPage - 1) : '#'}>
@@ -395,7 +396,7 @@ export default async function AdminDashboard(props: {
                     disabled={currentPage <= 1}
                     className="h-9 px-3 sm:px-4 text-xs sm:text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 disabled:opacity-50 transition-all shadow-sm"
                   >
-                    Prev
+                    <TranslatedText text="Prev" />
                   </button>
                 </Link>
                 <Link href={currentPage < totalPages ? adminHref('destinations', currentPage + 1) : '#'}>
@@ -403,7 +404,7 @@ export default async function AdminDashboard(props: {
                     disabled={currentPage >= totalPages}
                     className="h-9 px-3 sm:px-4 text-xs sm:text-sm font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 disabled:opacity-50 transition-all shadow-sm"
                   >
-                    Next
+                    <TranslatedText text="Next" />
                   </button>
                 </Link>
               </div>
@@ -415,12 +416,12 @@ export default async function AdminDashboard(props: {
       {tab === 'vehicles' && (
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
           <div className="p-6 border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
-            <h2 className="text-xl font-bold text-gray-800">Vehicles master data</h2>
+            <h2 className="text-xl font-bold text-gray-800"><TranslatedText text="Vehicles master data" /></h2>
             <Link
               href="/admin/vehicles/new"
               className="text-sm bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
             >
-              Add Vehicle
+              <TranslatedText text="Add Vehicle" />
             </Link>
           </div>
 
@@ -428,11 +429,11 @@ export default async function AdminDashboard(props: {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-200">
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Icon/Image</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Name</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Type</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Icon/Image" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Name" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Type" /></th>
                   <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">
-                    Actions
+                    <TranslatedText text="Actions" />
                   </th>
                 </tr>
               </thead>
@@ -441,12 +442,12 @@ export default async function AdminDashboard(props: {
                   <tr>
                     <td colSpan={4} className="px-6 py-12 text-center text-gray-500 bg-gray-50/50">
                       <Car className="w-10 h-10 mx-auto text-gray-300 mb-3" />
-                      <p className="text-lg font-medium text-gray-900">No vehicles found</p>
+                      <p className="text-lg font-medium text-gray-900"><TranslatedText text="No vehicles found" /></p>
                       <Link
                         href="/admin/vehicles/new"
                         className="text-blue-600 font-semibold hover:underline"
                       >
-                        Create a vehicle
+                        <TranslatedText text="Create a vehicle" />
                       </Link>
                     </td>
                   </tr>
@@ -471,11 +472,11 @@ export default async function AdminDashboard(props: {
                     <td className="px-6 py-4">
                       {v.isCustomLink ? (
                         <span className="bg-purple-50 text-purple-700 px-3 py-1 rounded-full text-xs font-bold border border-purple-100">
-                          Custom Link
+                          <TranslatedText text="Custom Link" />
                         </span>
                       ) : (
                         <span className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-bold border border-blue-100">
-                          Detailed Service
+                          <TranslatedText text="Detailed Service" />
                         </span>
                       )}
                     </td>
@@ -528,12 +529,12 @@ export default async function AdminDashboard(props: {
       {tab === 'visas' && (
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
           <div className="p-6 border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
-            <h2 className="text-xl font-bold text-gray-800">Visas master data</h2>
+            <h2 className="text-xl font-bold text-gray-800"><TranslatedText text="Visas master data" /></h2>
             <Link
               href="/admin/visas/new"
               className="text-sm bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
             >
-              Add Visa
+              <TranslatedText text="Add Visa" />
             </Link>
           </div>
 
@@ -541,11 +542,11 @@ export default async function AdminDashboard(props: {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-200">
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Icon/Image</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Name</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Type</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Icon/Image" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Name" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Type" /></th>
                   <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">
-                    Actions
+                    <TranslatedText text="Actions" />
                   </th>
                 </tr>
               </thead>
@@ -554,12 +555,12 @@ export default async function AdminDashboard(props: {
                   <tr>
                     <td colSpan={4} className="px-6 py-12 text-center text-gray-500 bg-gray-50/50">
                       <Plane className="w-10 h-10 mx-auto text-gray-300 mb-3" />
-                      <p className="text-lg font-medium text-gray-900">No visas found</p>
+                      <p className="text-lg font-medium text-gray-900"><TranslatedText text="No visas found" /></p>
                       <Link
                         href="/admin/visas/new"
                         className="text-blue-600 font-semibold hover:underline"
                       >
-                        Create a visa
+                        <TranslatedText text="Create a visa" />
                       </Link>
                     </td>
                   </tr>
@@ -584,11 +585,11 @@ export default async function AdminDashboard(props: {
                     <td className="px-6 py-4">
                       {v.isCustomLink ? (
                         <span className="bg-purple-50 text-purple-700 px-3 py-1 rounded-full text-xs font-bold border border-purple-100">
-                          Custom Link
+                          <TranslatedText text="Custom Link" />
                         </span>
                       ) : (
                         <span className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-bold border border-blue-100">
-                          Detailed Service
+                          <TranslatedText text="Detailed Service" />
                         </span>
                       )}
                     </td>
@@ -641,12 +642,12 @@ export default async function AdminDashboard(props: {
       {tab === 'events' && (
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
           <div className="p-6 border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
-            <h2 className="text-xl font-bold text-gray-800">Events master data</h2>
+            <h2 className="text-xl font-bold text-gray-800"><TranslatedText text="Events master data" /></h2>
             <Link
               href="/admin/events/new"
               className="text-sm bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
             >
-              Add Event
+              <TranslatedText text="Add Event" />
             </Link>
           </div>
 
@@ -654,11 +655,11 @@ export default async function AdminDashboard(props: {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-200">
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Icon/Image</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Name</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Type</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Icon/Image" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Name" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Type" /></th>
                   <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">
-                    Actions
+                    <TranslatedText text="Actions" />
                   </th>
                 </tr>
               </thead>
@@ -667,12 +668,12 @@ export default async function AdminDashboard(props: {
                   <tr>
                     <td colSpan={4} className="px-6 py-12 text-center text-gray-500 bg-gray-50/50">
                       <HeartHandshake className="w-10 h-10 mx-auto text-gray-300 mb-3" />
-                      <p className="text-lg font-medium text-gray-900">No events found</p>
+                      <p className="text-lg font-medium text-gray-900"><TranslatedText text="No events found" /></p>
                       <Link
                         href="/admin/events/new"
                         className="text-blue-600 font-semibold hover:underline"
                       >
-                        Create an event
+                        <TranslatedText text="Create an event" />
                       </Link>
                     </td>
                   </tr>
@@ -697,11 +698,11 @@ export default async function AdminDashboard(props: {
                     <td className="px-6 py-4">
                       {e.isCustomLink ? (
                         <span className="bg-purple-50 text-purple-700 px-3 py-1 rounded-full text-xs font-bold border border-purple-100">
-                          Custom Link
+                          <TranslatedText text="Custom Link" />
                         </span>
                       ) : (
                         <span className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-bold border border-blue-100">
-                          Detailed Service
+                          <TranslatedText text="Detailed Service" />
                         </span>
                       )}
                     </td>
@@ -756,15 +757,15 @@ export default async function AdminDashboard(props: {
           <div className="p-6 border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
             <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
               <Hotel className="w-5 h-5 text-blue-600" />
-              Hospitality & Stays
+              <TranslatedText text="Hospitality & Stays" />
             </h2>
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded">PROPERTIES</span>
+              <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded"><TranslatedText text="PROPERTIES" /></span>
               <Link
                 href="/admin/hospitality/new"
                 className="text-sm bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
               >
-                Add Stay
+                <TranslatedText text="Add Stay" />
               </Link>
             </div>
           </div>
@@ -772,9 +773,9 @@ export default async function AdminDashboard(props: {
             <table className="w-full text-left border-collapse min-w-[640px]">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-200">
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Stay</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Category</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">Actions</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Stay" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Category" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right"><TranslatedText text="Actions" /></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -801,7 +802,7 @@ export default async function AdminDashboard(props: {
                       <td className="px-6 py-4">
                         <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">
                           <Hotel className="h-3 w-3" />
-                          Stay
+                          <TranslatedText text="Stay" />
                         </div>
                       </td>
                       <td className="px-6 py-4">
@@ -820,8 +821,8 @@ export default async function AdminDashboard(props: {
                 ) : (
                   <tr>
                     <td colSpan={3} className="px-6 py-12 text-center text-slate-500 font-medium">
-                      <p className="mb-2">No stays found.</p>
-                      <Link href="/admin/hospitality/new" className="text-blue-600 font-semibold hover:underline">Add a stay</Link>
+                      <p className="mb-2"><TranslatedText text="No stays found." /></p>
+                      <Link href="/admin/hospitality/new" className="text-blue-600 font-semibold hover:underline"><TranslatedText text="Add a stay" /></Link>
                     </td>
                   </tr>
                 )}
@@ -849,15 +850,15 @@ export default async function AdminDashboard(props: {
           <div className="p-6 border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
             <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
               <Utensils className="w-5 h-5 text-red-600" />
-              Dining & Restaurants
+              <TranslatedText text="Dining & Restaurants" />
             </h2>
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold text-red-600 bg-red-50 px-2 py-1 rounded">DINING</span>
+              <span className="text-xs font-bold text-red-600 bg-red-50 px-2 py-1 rounded"><TranslatedText text="DINING" /></span>
               <Link
                 href="/admin/restaurants/new"
                 className="text-sm bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
               >
-                Add Restaurant
+                <TranslatedText text="Add Restaurant" />
               </Link>
             </div>
           </div>
@@ -865,9 +866,9 @@ export default async function AdminDashboard(props: {
             <table className="w-full text-left border-collapse min-w-[640px]">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-200">
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Restaurant</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Category</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">Actions</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Restaurant" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Category" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right"><TranslatedText text="Actions" /></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -894,7 +895,7 @@ export default async function AdminDashboard(props: {
                       <td className="px-6 py-4">
                         <div className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-red-700">
                           <Utensils className="h-3 w-3" />
-                          Dining
+                          <TranslatedText text="Dining" />
                         </div>
                       </td>
                       <td className="px-6 py-4">
@@ -913,8 +914,8 @@ export default async function AdminDashboard(props: {
                 ) : (
                   <tr>
                     <td colSpan={3} className="px-6 py-12 text-center text-slate-500 font-medium">
-                      <p className="mb-2">No restaurants found.</p>
-                      <Link href="/admin/restaurants/new" className="text-blue-600 font-semibold hover:underline">Add a restaurant</Link>
+                      <p className="mb-2"><TranslatedText text="No restaurants found." /></p>
+                      <Link href="/admin/restaurants/new" className="text-blue-600 font-semibold hover:underline"><TranslatedText text="Add a restaurant" /></Link>
                     </td>
                   </tr>
                 )}
@@ -943,28 +944,28 @@ export default async function AdminDashboard(props: {
             <div>
               <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
                 <Inbox className="w-5 h-5 text-blue-600" />
-                Lead enquiries
+                <TranslatedText text="Lead enquiries" />
               </h2>
               {encSearch && (
                 <div className="text-xs text-blue-600 font-medium mt-1">
-                  Filtering by search: &ldquo;{encSearch}&rdquo;
+                  <TranslatedText text="Filtering by search:" /> &ldquo;{encSearch}&rdquo;
                 </div>
               )}
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <AdminExportAndSearch />
               <SpamTriageBar />
-              <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded">LEADS</span>
+              <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded"><TranslatedText text="LEADS" /></span>
             </div>
           </div>
 
           {/* Quick Filter Bar for All Forms & Spam Status */}
           <div className="px-6 py-3 bg-white border-b border-gray-100 flex items-center gap-2 overflow-x-auto text-xs">
-            <span className="text-gray-400 font-bold uppercase tracking-wider text-[10px] mr-1">Filter Forms:</span>
+            <span className="text-gray-400 font-bold uppercase tracking-wider text-[10px] mr-1"><TranslatedText text="Filter Forms:" /></span>
             {[
-              { id: 'all', label: `All (${enquiryStats.total})` },
-              { id: 'clean', label: `Clean (${enquiryStats.clean})` },
-              { id: 'spam', label: `Spam (${enquiryStats.spam})`, isSpamBadge: true },
+              { id: 'all', label: 'All', count: enquiryStats.total },
+              { id: 'clean', label: 'Clean', count: enquiryStats.clean },
+              { id: 'spam', label: 'Spam', count: enquiryStats.spam, isSpamBadge: true },
               { id: 'contact', label: 'Contact Us' },
               { id: 'franchise', label: 'Franchise' },
               { id: 'vehicle', label: 'Vehicles' },
@@ -987,7 +988,7 @@ export default async function AdminDashboard(props: {
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                   }`}
                 >
-                  {f.label}
+                  <TranslatedText text={f.label} />{typeof f.count === 'number' ? ` (${f.count})` : ''}
                 </Link>
               );
             })}
@@ -997,11 +998,11 @@ export default async function AdminDashboard(props: {
             <table className="w-full text-left border-collapse min-w-[640px]">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-200">
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Customer</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Trip / Form</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Customer" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Trip / Form" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Status" /></th>
                   <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">
-                    Actions
+                    <TranslatedText text="Actions" />
                   </th>
                 </tr>
               </thead>
@@ -1009,7 +1010,7 @@ export default async function AdminDashboard(props: {
                 {enquiries.length === 0 ? (
                   <tr>
                     <td colSpan={4} className="px-6 py-12 text-center text-gray-500">
-                      No enquiries match the current filter or search.
+                      <TranslatedText text="No enquiries match the current filter or search." />
                     </td>
                   </tr>
                 ) : null}
@@ -1055,18 +1056,18 @@ export default async function AdminDashboard(props: {
           <div className="p-6 border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
             <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
               <MessageSquare className="w-5 h-5 text-purple-600" />
-              Reviews
+              <TranslatedText text="Reviews" />
             </h2>
-            <span className="text-xs font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded">SOCIAL</span>
+            <span className="text-xs font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded"><TranslatedText text="SOCIAL" /></span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[520px]">
               <thead>
                 <tr className="bg-gray-50 border-b border-gray-200">
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Guest</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Review</th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Guest" /></th>
+                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider"><TranslatedText text="Review" /></th>
                   <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">
-                    Actions
+                    <TranslatedText text="Actions" />
                   </th>
                 </tr>
               </thead>
@@ -1074,7 +1075,7 @@ export default async function AdminDashboard(props: {
                 {reviews.length === 0 ? (
                   <tr>
                     <td colSpan={3} className="px-6 py-12 text-center text-gray-500">
-                      No reviews yet
+                      <TranslatedText text="No reviews yet" />
                     </td>
                   </tr>
                 ) : null}

@@ -131,5 +131,19 @@ describe('i18n configuration & dictionary integrity', () => {
     expect(lookupStaticTranslation('Partner & Vendor Registration', 'de')).toBe('Partner- & Anbieterregistrierung');
     expect(lookupStaticTranslation('Website Settings & Governance', 'ar')).toBe('إعدادات الموقع والحوكمة');
     expect(lookupStaticTranslation('Bookings, Invoices & Refund Management', 'he')).toBe('ניהול הזמנות, חשבוניות והחזרים');
+    // Wave 7: Admin Careers, CMS, Partners CRM, Team & Users phrases
+    expect(lookupStaticTranslation('Careers & Recruitment', 'es')).toBe('Empleo y reclutamiento');
+    expect(lookupStaticTranslation('Broadcast Portal Notification', 'hi')).toBe('पोर्टल सूचना प्रसारित करें');
+    expect(lookupStaticTranslation('Partners, KYC Review & Customer Support CRM', 'fr')).toBe('Partenaires, examen KYC et CRM support');
+    expect(lookupStaticTranslation('Team, Leadership & Board', 'de')).toBe('Team, Führung & Vorstand');
+    expect(lookupStaticTranslation('Create User / Staff Account', 'ar')).toBe('إنشاء حساب مستخدم / موظف');
+    expect(lookupStaticTranslation('Board of Directors', 'he')).toBe('דירקטוריון');
+    // Wave 8: Admin Dashboard, Catalog CRUD Editors & Translations Manager phrases
+    expect(lookupStaticTranslation('Logged in successfully', 'es')).toBe('Inicio de sesión exitoso');
+    expect(lookupStaticTranslation('Instant Static Lookup:', 'hi')).toBe('तत्काल स्टैटिक लुकअप:');
+    expect(lookupStaticTranslation('Translation cache cleared successfully.', 'fr')).toBe('Cache de traduction vidé avec succès.');
+    expect(lookupStaticTranslation('Refresh translation stats', 'de')).toBe('Übersetzungsstatistiken aktualisieren');
+    expect(lookupStaticTranslation('MongoDB Cache:', 'ar')).toBe('ذاكرة تخزين MongoDB:');
+    expect(lookupStaticTranslation('RTL & Lang Sync:', 'he')).toBe('סנכרון RTL ושפה:');
   });
 });
