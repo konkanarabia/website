@@ -145,5 +145,12 @@ describe('i18n configuration & dictionary integrity', () => {
     expect(lookupStaticTranslation('Refresh translation stats', 'de')).toBe('Übersetzungsstatistiken aktualisieren');
     expect(lookupStaticTranslation('MongoDB Cache:', 'ar')).toBe('ذاكرة تخزين MongoDB:');
     expect(lookupStaticTranslation('RTL & Lang Sync:', 'he')).toBe('סנכרון RTL ושפה:');
+    // Wave 9: Public interactive forms, FAQ, Gallery, Certificates, Aura Chat & Franchise
+    expect(lookupStaticTranslation('Travel Enquiry Form', 'es')).toBe('Formulario de Consulta de Viaje');
+    expect(lookupStaticTranslation('5 Station Flavors on One Menu', 'fr')).toBe('5 saveurs de gares sur une seule carte');
+    expect(lookupStaticTranslation('Ask Aura anything...', 'hi')).toBe('Aura से कुछ भी पूछें...');
+    expect(lookupStaticTranslation('Track Your Franchise Enquiry', 'pt')).toBe('Acompanhar sua consulta de franquia');
+    expect(lookupStaticTranslation('Our Official Credentials', 'ar')).toBe('اعتماداتنا الرسمية');
+    expect(lookupStaticTranslation('Leave a Review', 'ru')).toBe('Оставить отзыв');
   });
 });

@@ -5,6 +5,8 @@ import { MessageCircle, X, Send, Loader2, Sparkles } from 'lucide-react';
 import { getTravelAdvice } from '@/app/actions/gemini';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -20,6 +22,7 @@ const INITIAL_PROMPTS = [
 ] as const;
 
 export default function TravelChat() {
+  const tr = useTranslate();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -101,14 +104,14 @@ export default function TravelChat() {
                   <h3 className="font-bold text-lg leading-tight">Aura</h3>
                   <p className="text-xs text-blue-100 flex items-center gap-1">
                     <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                    AI Concierge
+                    <TranslatedText text="AI Concierge" />
                   </p>
                 </div>
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
                 className="p-1 hover:bg-white/10 rounded-lg transition-colors"
-                aria-label="Close Chat"
+                aria-label={tr('Close Chat')}
               >
                 <X className="w-6 h-6" />
               </button>
@@ -160,7 +163,7 @@ export default function TravelChat() {
               {messages.length === 1 && !isLoading && (
                 <div className="space-y-1.5 pt-1">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Quick Topics
+                    <TranslatedText text="Quick Topics" />
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {INITIAL_PROMPTS.map((prompt) => (
@@ -170,7 +173,7 @@ export default function TravelChat() {
                         onClick={() => void sendMessageText(prompt)}
                         className="text-left text-xs font-medium bg-white hover:bg-[#004e7c] text-[#004e7c] hover:text-white border border-slate-200 hover:border-[#004e7c] rounded-full px-3 py-1.5 transition-colors shadow-2xs"
                       >
-                        {prompt}
+                        <TranslatedText text={prompt} />
                       </button>
                     ))}
                   </div>
@@ -180,7 +183,7 @@ export default function TravelChat() {
                 <div className="flex justify-start">
                   <div className="bg-white border border-gray-100 p-3 rounded-2xl rounded-tl-none shadow-sm flex items-center gap-2">
                     <Loader2 className="w-4 h-4 text-blue-600 animate-spin" />
-                    <span className="text-xs text-gray-500 font-medium">Aura is thinking...</span>
+                    <span className="text-xs text-gray-500 font-medium"><TranslatedText text="Aura is thinking..." /></span>
                   </div>
                 </div>
               )}
@@ -194,13 +197,13 @@ export default function TravelChat() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask Aura anything..."
-                aria-label="Ask Aura AI Concierge"
+                placeholder={tr('Ask Aura anything...')}
+                aria-label={tr('Ask Aura AI Concierge')}
                 className="flex-1 min-w-0 bg-gray-100 border-none rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-all"
               />
               <button
                 type="submit"
-                aria-label="Send message"
+                aria-label={tr('Send message')}
                 disabled={!input.trim() || isLoading}
                 className="p-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 text-white rounded-xl transition-all shadow-md active:scale-95 shrink-0"
               >
@@ -214,7 +217,7 @@ export default function TravelChat() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-tr from-blue-600 to-indigo-700 rounded-full shadow-2xl flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all group relative"
-        aria-label="Toggle AI Concierge"
+        aria-label={tr('Toggle AI Concierge')}
       >
         <div className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-emerald-400 rounded-full border-2 border-white"></div>
         {isOpen ? <X className="w-6 h-6 sm:w-7 sm:h-7" /> : <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7 group-hover:rotate-12 transition-transform" />}

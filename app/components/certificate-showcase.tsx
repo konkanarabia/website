@@ -15,6 +15,7 @@ import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription } 
 import { Badge } from "@/components/ui/badge";
 import { ZoomIn, FileText, ChevronLeft, ChevronRight } from "lucide-react";
 import { fadeUp, inView, spring, stagger } from "@/lib/motion";
+import { TranslatedText } from "@/components/TranslatedText";
 
 const certificates = [
   {
@@ -65,12 +66,11 @@ export default function CertificateShowcase() {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 md:mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Our Official Credentials
+            <TranslatedText text="Our Official Credentials" />
           </h2>
           <div className="w-20 md:w-24 h-1.5 bg-primary mx-auto rounded-full mb-6"></div>
           <p className="text-gray-600 max-w-2xl mx-auto text-base md:text-lg">
-            We are fully registered and recognized by national and state tourism authorities, 
-            underscoring our commitment to professionalism and excellence.
+            <TranslatedText text="We are fully registered and recognized by national and state tourism authorities, underscoring our commitment to professionalism and excellence." />
           </p>
         </div>
 
@@ -104,7 +104,7 @@ export default function CertificateShowcase() {
                         <div className="absolute top-4 right-4 z-10">
                           <Badge variant="secondary" className="bg-white/90 text-primary font-bold shadow-sm flex items-center gap-1">
                             <FileText className="w-3 h-3" />
-                            {cert.pages.length} Pages
+                            {cert.pages.length} <TranslatedText text="Pages" />
                           </Badge>
                         </div>
                       )}
@@ -117,7 +117,7 @@ export default function CertificateShowcase() {
 
                       <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                         <div className="flex items-center gap-2 text-white">
-                          <span className="font-semibold text-base md:text-lg">Click to View Certificate</span>
+                          <span className="font-semibold text-base md:text-lg"><TranslatedText text="Click to View Certificate" /></span>
                         </div>
                       </div>
                     </CardContent>
@@ -125,13 +125,13 @@ export default function CertificateShowcase() {
                   
                   <div className="mt-6 md:mt-8">
                     <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors font-serif">
-                      {cert.title}
+                      <TranslatedText text={cert.title} />
                     </h3>
                     <p className="text-primary font-bold uppercase tracking-wider text-xs md:text-sm mb-3">
-                      {cert.issuer}
+                      <TranslatedText text={cert.issuer} />
                     </p>
                     <p className="text-gray-600 leading-relaxed text-sm md:text-base">
-                      {cert.description}
+                      <TranslatedText text={cert.description} />
                     </p>
                   </div>
                 </div>
@@ -178,11 +178,11 @@ export default function CertificateShowcase() {
                     )}
                   </div>
                   <div className="py-4 text-center text-white">
-                    <h4 className="text-lg md:text-xl font-bold px-4">{cert.title}</h4>
-                    <p className="text-white/70 text-sm">{cert.issuer}</p>
+                    <h4 className="text-lg md:text-xl font-bold px-4"><TranslatedText text={cert.title} /></h4>
+                    <p className="text-white/70 text-sm"><TranslatedText text={cert.issuer} /></p>
                     {cert.pages.length > 1 && (
                       <p className="mt-2 text-[10px] md:text-xs bg-white/10 inline-block px-3 py-1 rounded-full text-white/60 uppercase tracking-widest font-semibold">
-                        Swipe or use arrows to see next page
+                        <TranslatedText text="Swipe or use arrows to see next page" />
                       </p>
                     )}
                   </div>
@@ -195,7 +195,7 @@ export default function CertificateShowcase() {
 
         {/* Additional Documents Section */}
         <div className="max-w-4xl mx-auto pt-10 border-t border-gray-200">
-          <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">Additional Documentation</h3>
+          <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center"><TranslatedText text="Additional Documentation" /></h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {otherDocuments.map((doc, idx) => (
               <a 
@@ -209,8 +209,8 @@ export default function CertificateShowcase() {
                   <FileText className="w-6 h-6" />
                 </div>
                 <div className="flex-1">
-                  <h4 className="font-bold text-gray-900 group-hover:text-primary transition-colors">{doc.title}</h4>
-                  <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">{doc.issuer}</p>
+                  <h4 className="font-bold text-gray-900 group-hover:text-primary transition-colors"><TranslatedText text={doc.title} /></h4>
+                  <p className="text-xs text-gray-500 font-medium uppercase tracking-wider"><TranslatedText text={doc.issuer} /></p>
                 </div>
                 <div className="text-gray-300 group-hover:text-primary transition-colors">
                   <ChevronRight className="w-5 h-5" />

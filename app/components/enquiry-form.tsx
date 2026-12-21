@@ -26,9 +26,12 @@ import { Price } from "@/components/ui/price";
 import { useI18n } from "@/lib/i18n-provider";
 import { travelEnquirySchema, formatZodErrors, nameSchema, emailSchema } from "@/lib/validations";
 import { PhoneInput } from "@/components/ui/phone-input";
+import { TranslatedText } from "@/components/TranslatedText";
+import { useTranslate } from "@/hooks/use-translated-string";
  
 export default function EnquiryForm() {
   const { t } = useI18n();
+  const tr = useTranslate();
   const router = useRouter();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -178,8 +181,8 @@ export default function EnquiryForm() {
 
     if (!validateForm()) {
       toast({
-        title: "Please fix the errors",
-        description: "There are some issues with your form submission.",
+        title: tr("Please fix the errors"),
+        description: tr("There are some issues with your form submission."),
         variant: "destructive",
       });
       return;
@@ -207,8 +210,8 @@ export default function EnquiryForm() {
         throw new Error(responseData.error || "Failed to submit enquiry");
       }
       toast({
-        title: "Enquiry Submitted!",
-        description: "Thank you for your enquiry. We'll be in touch soon.",
+        title: tr("Enquiry Submitted!"),
+        description: tr("Thank you for your enquiry. We'll be in touch soon."),
       });
       // Reset form
       setFormData({
@@ -235,9 +238,8 @@ export default function EnquiryForm() {
     } catch (error) {
       console.error("Submission error:", error);
       toast({
-        title: "Submission Failed",
-        description:
-          "There was an error submitting your enquiry. Please try again.",
+        title: tr("Submission Failed"),
+        description: tr("There was an error submitting your enquiry. Please try again."),
         variant: "destructive",
       });
     } finally {
@@ -286,12 +288,12 @@ export default function EnquiryForm() {
 
       <div className="w-full max-w-4xl mx-auto p-6 bg-card rounded-lg shadow-md">
         <h2 className="text-2xl font-bold mb-6 text-center">
-          Travel Enquiry Form
+          <TranslatedText text="Travel Enquiry Form" />
         </h2>
 
         {/* Personal Information */}
         <div className="space-y-4 mb-8">
-          <h3 className="text-lg font-semibold">Personal Information</h3>
+          <h3 className="text-lg font-semibold"><TranslatedText text="Personal Information" /></h3>
 
           <div className="grid gap-4 md:grid-cols-2">
             <div>
@@ -303,7 +305,7 @@ export default function EnquiryForm() {
                 value={formData.name}
                 onChange={handleChange}
                 onBlur={() => handleBlur('name')}
-                placeholder="Your full name"
+                placeholder={tr("Your full name")}
                 className={cn(errors.name && "border-destructive")}
                 disabled={isSubmitting}
               />
@@ -352,7 +354,7 @@ export default function EnquiryForm() {
             <p className="text-sm font-medium leading-none mb-2">{t('preferred_contact')}</p>
             <RadioGroup
               name="preferredContact"
-              aria-label="Preferred contact method"
+              aria-label={tr("Preferred contact method")}
               value={formData.preferredContact}
               onValueChange={handleSelectChange("preferredContact")}
               className="flex gap-4"
@@ -360,11 +362,11 @@ export default function EnquiryForm() {
             >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="email" id="contact-email" />
-                <Label htmlFor="contact-email">Email</Label>
+                <Label htmlFor="contact-email"><TranslatedText text="Email" /></Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="phone" id="contact-phone" />
-                <Label htmlFor="contact-phone">Phone</Label>
+                <Label htmlFor="contact-phone"><TranslatedText text="Phone" /></Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="whatsapp" id="contact-whatsapp" />
@@ -376,7 +378,7 @@ export default function EnquiryForm() {
 
         {/* Trip Details */}
         <div className="space-y-4 mb-8">
-          <h3 className="text-lg font-semibold">Trip Details</h3>
+          <h3 className="text-lg font-semibold"><TranslatedText text="Trip Details" /></h3>
           <div className="grid gap-4 md:grid-cols-2">
             <div>
               <Label htmlFor="travelType">{t('travel_type')} *</Label>
@@ -390,20 +392,20 @@ export default function EnquiryForm() {
                   id="travelType"
                   className={cn(errors.travelType && "border-destructive")}
                 >
-                  <SelectValue placeholder="Select travel type" />
+                  <SelectValue placeholder={tr("Select travel type")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="leisure">Leisure / Holiday</SelectItem>
-                  <SelectItem value="family">Family Vacation</SelectItem>
-                  <SelectItem value="hospitality">Hospitality / Hotel Stay</SelectItem>
-                  <SelectItem value="food-beverages">Food & Beverages</SelectItem>
-                  <SelectItem value="honeymoon">Honeymoon</SelectItem>
-                  <SelectItem value="religious">Religious Tour</SelectItem>
-                  <SelectItem value="adventure">Adventure</SelectItem>
-                  <SelectItem value="business">Business</SelectItem>
-                  <SelectItem value="educational">Educational</SelectItem>
-                  <SelectItem value="medical">Medical Tourism</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
+                  <SelectItem value="leisure">{tr("Leisure / Holiday")}</SelectItem>
+                  <SelectItem value="family">{tr("Family Vacation")}</SelectItem>
+                  <SelectItem value="hospitality">{tr("Hospitality / Hotel Stay")}</SelectItem>
+                  <SelectItem value="food-beverages">{tr("Food & Beverages")}</SelectItem>
+                  <SelectItem value="honeymoon">{tr("Honeymoon")}</SelectItem>
+                  <SelectItem value="religious">{tr("Religious Tour")}</SelectItem>
+                  <SelectItem value="adventure">{tr("Adventure")}</SelectItem>
+                  <SelectItem value="business">{tr("Business")}</SelectItem>
+                  <SelectItem value="educational">{tr("Educational")}</SelectItem>
+                  <SelectItem value="medical">{tr("Medical Tourism")}</SelectItem>
+                  <SelectItem value="other">{tr("Other")}</SelectItem>
                 </SelectContent>
               </Select>
               {errors.travelType && (
@@ -420,7 +422,7 @@ export default function EnquiryForm() {
                 name="destination"
                 value={formData.destination}
                 onChange={handleChange}
-                placeholder="Where do you want to go?"
+                placeholder={tr("Where do you want to go?")}
                 className={cn(errors.destination && "border-destructive")}
                 disabled={isSubmitting}
               />
@@ -499,7 +501,7 @@ export default function EnquiryForm() {
               {!formData.departureDate && (
                 <p className="text-xs text-muted-foreground mt-1">
                   <Info className="inline-block h-3 w-3 mr-1" />
-                  Please select a departure date first
+                  <TranslatedText text="Please select a departure date first" />
                 </p>
               )}
             </div>
@@ -522,15 +524,15 @@ export default function EnquiryForm() {
               disabled={isSubmitting}
             >
               <SelectTrigger id="travelersCount">
-                <SelectValue placeholder="Select number of travelers" />
+                <SelectValue placeholder={tr("Select number of travelers")} />
               </SelectTrigger>
               <SelectContent>
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                   <SelectItem key={num} value={num.toString()}>
-                    {num} {num === 1 ? "Person" : "People"}
+                    {num} {tr(num === 1 ? "Person" : "People")}
                   </SelectItem>
                 ))}
-                <SelectItem value="morethan10">More than 10</SelectItem>
+                <SelectItem value="morethan10">{tr("More than 10")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -542,7 +544,7 @@ export default function EnquiryForm() {
                   htmlFor="budgetMin"
                   className="text-sm text-muted-foreground"
                 >
-                  Minimum Budget
+                  <TranslatedText text="Minimum Budget" />
                 </Label>
                 <Input
                   id="budgetMin"
@@ -566,7 +568,7 @@ export default function EnquiryForm() {
                   htmlFor="budgetMax"
                   className="text-sm text-muted-foreground"
                 >
-                  Maximum Budget
+                  <TranslatedText text="Maximum Budget" />
                 </Label>
                 <Input
                   id="budgetMax"
@@ -588,7 +590,7 @@ export default function EnquiryForm() {
             </div>
             <div className="grid gap-4 md:grid-cols-2 mb-4">
               <div>
-                <Label htmlFor="budgetCurrency">Budget Currency</Label>
+                <Label htmlFor="budgetCurrency"><TranslatedText text="Budget Currency" /></Label>
                 <Select
                   name="budgetCurrency"
                   value={formData.budgetCurrency}
@@ -596,13 +598,13 @@ export default function EnquiryForm() {
                   disabled={isSubmitting}
                 >
                   <SelectTrigger id="budgetCurrency">
-                    <SelectValue placeholder="Select currency" />
+                    <SelectValue placeholder={tr("Select currency")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="GBP">British Pound (£)</SelectItem>
-                    <SelectItem value="EUR">Euro (€)</SelectItem>
-                    <SelectItem value="AED">UAE Dirham (د.إ)</SelectItem>
-                    <SelectItem value="INR">Indian Rupee (₹)</SelectItem>
+                    <SelectItem value="GBP">{tr("British Pound (£)")}</SelectItem>
+                    <SelectItem value="EUR">{tr("Euro (€)")}</SelectItem>
+                    <SelectItem value="AED">{tr("UAE Dirham (د.إ)")}</SelectItem>
+                    <SelectItem value="INR">{tr("Indian Rupee (₹)")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -632,7 +634,7 @@ export default function EnquiryForm() {
 
         {/* Additional Information */}
         <div className="space-y-4 mb-8">
-          <h3 className="text-lg font-semibold">Additional Information</h3>
+          <h3 className="text-lg font-semibold"><TranslatedText text="Additional Information" /></h3>
 
           <div>
             <Label htmlFor="message">{t('message')}</Label>
@@ -641,7 +643,7 @@ export default function EnquiryForm() {
               name="message"
               value={formData.message}
               onChange={handleChange}
-              placeholder="Tell us more about your travel plans, preferences, or any special requirements..."
+              placeholder={tr("Tell us more about your travel plans, preferences, or any special requirements...")}
               className="min-h-[120px]"
               disabled={isSubmitting}
             />

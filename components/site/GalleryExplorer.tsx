@@ -11,6 +11,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { VERIFIED_GALLERY_PHOTOS, type GalleryPhoto } from '@/lib/corporate-data';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default function GalleryExplorer({
   extraPhotos = [],
@@ -45,21 +46,21 @@ export default function GalleryExplorer({
                     <ZoomIn className="h-4 w-4" />
                   </div>
                   <span className="absolute bottom-3 left-3 inline-block rounded-full bg-amber-500 text-slate-950 px-3 py-1 text-[10px] font-black uppercase tracking-wider">
-                    {photo.category}
+                    <TranslatedText text={photo.category} />
                   </span>
                 </div>
                 <div className="p-5 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
                     <h3 className="text-lg font-serif font-bold text-slate-900 group-hover:text-[#0066a1] transition-colors">
-                      {photo.title}
+                      <TranslatedText text={photo.title} />
                     </h3>
                     <p className="text-sm text-slate-600 mt-1 line-clamp-2">
-                      {photo.caption}
+                      <TranslatedText text={photo.caption} />
                     </p>
                   </div>
                   <div className="pt-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
                     <MapPin className="h-3.5 w-3.5 text-amber-600 shrink-0" />
-                    <span>{photo.location}</span>
+                    <span><TranslatedText text={photo.location} /></span>
                   </div>
                 </div>
               </button>
@@ -75,10 +76,10 @@ export default function GalleryExplorer({
               </div>
               <div className="p-4 space-y-1">
                 <DialogTitle className="text-xl font-serif font-bold text-slate-900">
-                  {photo.title}
+                  <TranslatedText text={photo.title} />
                 </DialogTitle>
                 <DialogDescription className="text-sm text-slate-600">
-                  {photo.location} — {photo.caption}
+                  <TranslatedText text={photo.location} /> — <TranslatedText text={photo.caption} />
                 </DialogDescription>
               </div>
             </DialogContent>

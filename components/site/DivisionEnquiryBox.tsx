@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { PhoneInput } from '@/components/ui/phone-input';
 import { useToast } from '@/components/ui/use-toast';
 import { travelEnquirySchema, formatZodErrors } from '@/lib/validations';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 interface DivisionEnquiryBoxProps {
   title: string;
@@ -30,6 +32,7 @@ export default function DivisionEnquiryBox({
   submitLabel = 'Submit Enquiry',
 }: DivisionEnquiryBoxProps) {
   const { toast } = useToast();
+  const tr = useTranslate();
   const fieldPrefix = useId();
   const [formLoadedAt] = useState(() => Date.now());
   const [submitting, setSubmitting] = useState(false);
@@ -62,7 +65,7 @@ export default function DivisionEnquiryBox({
       const errMap = formatZodErrors(parsed.error);
       setErrors(errMap);
       toast({
-        title: 'Please check required inputs',
+        title: tr('Please check required inputs'),
         description: Object.values(errMap)[0],
         variant: 'destructive',
       });
@@ -79,14 +82,14 @@ export default function DivisionEnquiryBox({
       });
       const json = await res.json();
       if (!res.ok) {
-        throw new Error(json.error || 'Could not submit enquiry');
+        throw new Error(json.error || tr('Could not submit enquiry'));
       }
       setSubmitted(true);
-      toast({ title: 'Request logged successfully' });
+      toast({ title: tr('Request logged successfully') });
     } catch (err: any) {
       toast({
-        title: 'Submission Failed',
-        description: err?.message || 'Unable to submit request.',
+        title: tr('Submission Failed'),
+        description: err?.message || tr('Unable to submit request.'),
         variant: 'destructive',
       });
     } finally {
@@ -99,13 +102,13 @@ export default function DivisionEnquiryBox({
       <div className="bg-emerald-50 border border-emerald-200 rounded-3xl p-8 text-center space-y-3">
         <CheckCircle2 className="h-11 w-11 text-emerald-600 mx-auto" />
         <h3 className="text-xl font-serif font-bold text-slate-900">
-          Thank You, {formData.name}
+          <TranslatedText text="Thank You," /> {formData.name}
         </h3>
         <p className="text-sm text-slate-700 max-w-md mx-auto">
-          Your {title.toLowerCase()} submission has been received by KonkanArabia’s operations desk. We will contact you shortly via {formData.preferredContact}.
+          <TranslatedText text="Your submission has been received by KonkanArabia's operations desk. We will contact you shortly via" /> {formData.preferredContact}.
         </p>
         <Button type="button" variant="outline" size="sm" onClick={() => setSubmitted(false)}>
-          Send Another Request
+          <TranslatedText text="Send Another Request" />
         </Button>
       </div>
     );
@@ -141,26 +144,26 @@ export default function DivisionEnquiryBox({
       </div>
 
       <div>
-        <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">{title}</h3>
-        <p className="text-sm text-slate-600 mt-1">{subtitle}</p>
+        <h3 className="text-xl sm:text-2xl font-serif font-bold text-slate-900"><TranslatedText text={title} /></h3>
+        <p className="text-sm text-slate-600 mt-1"><TranslatedText text={subtitle} /></p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label htmlFor={`${fieldPrefix}-name`} className="text-xs font-bold uppercase text-slate-500">Full Name / Contact *</label>
+          <label htmlFor={`${fieldPrefix}-name`} className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Full Name / Contact *" /></label>
           <Input
             id={`${fieldPrefix}-name`}
             name="name"
             autoComplete="name"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            placeholder="Your full name"
+            placeholder={tr('Your full name')}
             className="h-11 rounded-xl border-slate-200"
           />
           {errors.name && <p className="text-xs font-semibold text-red-600">{errors.name}</p>}
         </div>
         <div className="space-y-1.5">
-          <label htmlFor={`${fieldPrefix}-email`} className="text-xs font-bold uppercase text-slate-500">Email *</label>
+          <label htmlFor={`${fieldPrefix}-email`} className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Email *" /></label>
           <Input
             id={`${fieldPrefix}-email`}
             name="email"
@@ -174,7 +177,7 @@ export default function DivisionEnquiryBox({
           {errors.email && <p className="text-xs font-semibold text-red-600">{errors.email}</p>}
         </div>
         <div className="space-y-1.5">
-          <label htmlFor={`${fieldPrefix}-phone`} className="text-xs font-bold uppercase text-slate-500">Phone *</label>
+          <label htmlFor={`${fieldPrefix}-phone`} className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Phone *" /></label>
           <PhoneInput
             id={`${fieldPrefix}-phone`}
             name="phone"
@@ -186,19 +189,19 @@ export default function DivisionEnquiryBox({
           {errors.phone && <p className="text-xs font-semibold text-red-600">{errors.phone}</p>}
         </div>
         <div className="space-y-1.5">
-          <label htmlFor={`${fieldPrefix}-destination`} className="text-xs font-bold uppercase text-slate-500">{destinationLabel} *</label>
+          <label htmlFor={`${fieldPrefix}-destination`} className="text-xs font-bold uppercase text-slate-500"><TranslatedText text={destinationLabel} /> *</label>
           <Input
             id={`${fieldPrefix}-destination`}
             name="destination"
             value={formData.destination}
             onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
-            placeholder={destinationPlaceholder}
+            placeholder={tr(destinationPlaceholder)}
             className="h-11 rounded-xl border-slate-200"
           />
           {errors.destination && <p className="text-xs font-semibold text-red-600">{errors.destination}</p>}
         </div>
         <div className="space-y-1.5">
-          <label htmlFor={`${fieldPrefix}-date`} className="text-xs font-bold uppercase text-slate-500">Target Date *</label>
+          <label htmlFor={`${fieldPrefix}-date`} className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Target Date *" /></label>
           <Input
             id={`${fieldPrefix}-date`}
             name="departureDate"
@@ -209,7 +212,7 @@ export default function DivisionEnquiryBox({
           />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor={`${fieldPrefix}-travelers`} className="text-xs font-bold uppercase text-slate-500">Party / Unit Count *</label>
+          <label htmlFor={`${fieldPrefix}-travelers`} className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Party / Unit Count *" /></label>
           <Input
             id={`${fieldPrefix}-travelers`}
             name="travelers"
@@ -224,14 +227,14 @@ export default function DivisionEnquiryBox({
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor={`${fieldPrefix}-message`} className="text-xs font-bold uppercase text-slate-500">Additional Requirements</label>
+        <label htmlFor={`${fieldPrefix}-message`} className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Additional Requirements" /></label>
         <Textarea
           id={`${fieldPrefix}-message`}
           name="message"
           rows={3}
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          placeholder="Share room count, dietary preferences, vehicle types, or partnership brief..."
+          placeholder={tr('Share room count, dietary preferences, vehicle types, or partnership brief...')}
           className="rounded-xl border-slate-200"
         />
       </div>
@@ -244,10 +247,10 @@ export default function DivisionEnquiryBox({
         {submitting ? (
           <>
             <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-            Submitting...
+            <TranslatedText text="Submitting..." />
           </>
         ) : (
-          submitLabel
+          <TranslatedText text={submitLabel} />
         )}
       </Button>
     </form>

@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 import { Bookmark, Check, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 interface SaveItemButtonProps {
   itemType: 'destination' | 'package' | 'hospitality';
@@ -26,6 +28,7 @@ export default function SaveItemButton({
 }: SaveItemButtonProps) {
   const router = useRouter();
   const { toast } = useToast();
+  const tr = useTranslate();
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
@@ -40,22 +43,22 @@ export default function SaveItemButton({
 
       if (res.status === 401) {
         toast({
-          title: 'Sign in to save packages',
-          description: 'Redirecting to Customer Portal login...',
+          title: tr('Sign in to save packages'),
+          description: tr('Redirecting to Customer Portal login...'),
         });
         router.push('/portal/login');
         return;
       }
 
       if (!res.ok) {
-        throw new Error('Could not save item');
+        throw new Error(tr('Could not save item'));
       }
 
       setSaved(true);
-      toast({ title: 'Saved to your Customer Portal' });
+      toast({ title: tr('Saved to your Customer Portal') });
     } catch {
       toast({
-        title: 'Unable to save right now',
+        title: tr('Unable to save right now'),
         variant: 'destructive',
       });
     } finally {
@@ -68,7 +71,7 @@ export default function SaveItemButton({
       <Link href="/portal/saved" className="block">
         <Button variant="outline" className="w-full border-emerald-300 bg-emerald-50 text-emerald-800 rounded-2xl py-6 font-bold">
           <Check className="h-4 w-4 mr-2" />
-          Saved in Customer Portal
+          <TranslatedText text="Saved in Customer Portal" />
         </Button>
       </Link>
     );
@@ -83,7 +86,7 @@ export default function SaveItemButton({
       className="w-full border-[#0066a1]/30 text-[#004e7c] hover:bg-sky-50 py-6 rounded-2xl font-bold"
     >
       {saving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Bookmark className="h-4 w-4 mr-2" />}
-      Save to My Account
+      <TranslatedText text="Save to My Account" />
     </Button>
   );
 }

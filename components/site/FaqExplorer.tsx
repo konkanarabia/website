@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { FAQ_ENTRIES } from '@/lib/corporate-data';
+import { TranslatedText } from '@/components/TranslatedText';
 
 export default function FaqExplorer() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ENTRIES[0]?.id ?? null);
@@ -24,10 +25,10 @@ export default function FaqExplorer() {
             >
               <div className="space-y-1">
                 <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">
-                  {faq.category}
+                  <TranslatedText text={faq.category} />
                 </span>
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 pr-4">
-                  {faq.question}
+                  <TranslatedText text={faq.question} />
                 </h3>
               </div>
               <ChevronDown
@@ -38,7 +39,7 @@ export default function FaqExplorer() {
             </button>
             {isOpen && (
               <div className="px-6 pb-6 pt-1 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-slate-100">
-                {faq.answer}
+                <TranslatedText text={faq.answer} />
               </div>
             )}
           </div>

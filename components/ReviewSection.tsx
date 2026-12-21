@@ -4,8 +4,11 @@ import React, { useEffect, useState } from 'react';
 import { Star, MessageSquare, Send, Sparkles, User, Loader2 } from 'lucide-react';
 import { submitReview, getReviewSummary } from '@/app/actions/reviews';
 import { toast } from 'sonner';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 export default function ReviewSection({ destinationId, reviews: initialReviews }: { destinationId: number, reviews: any[] }) {
+  const tr = useTranslate();
   const [reviews, setReviews] = useState(initialReviews);
   const [summary, setSummary] = useState<string | null>(null);
   const [loadingSummary, setLoadingSummary] = useState(true);
@@ -28,7 +31,7 @@ export default function ReviewSection({ destinationId, reviews: initialReviews }
     const formData = new FormData(e.currentTarget);
     const res = await submitReview(destinationId, formData);
     if (res.success) {
-      toast.success('Your review has been posted! ✨');
+      toast.success(tr('Your review has been posted!'));
       // Add a dummy review to state so the user sees it immediately without reload
       const newRev = {
         _id: Math.random().toString(),
@@ -40,7 +43,7 @@ export default function ReviewSection({ destinationId, reviews: initialReviews }
       setReviews(prev => [newRev, ...prev]);
       e.currentTarget.reset();
     } else {
-      toast.error('Failed to submit review');
+      toast.error(tr('Failed to submit review'));
     }
     setSubmitting(false);
   };
@@ -51,14 +54,14 @@ export default function ReviewSection({ destinationId, reviews: initialReviews }
         <div className="flex-1">
           <h3 className="text-3xl font-black text-slate-900 mb-8 flex items-center gap-3">
              <MessageSquare className="w-8 h-8 text-[#0066a1]" />
-             Traveler Stories
+             <TranslatedText text="Traveler Stories" />
           </h3>
 
           {summary && (
             <div className="bg-purple-50 border border-purple-100 p-6 rounded-2xl mb-12 flex items-start gap-4">
                 <Sparkles className="w-6 h-6 text-purple-600 mt-1 shrink-0" />
                 <div>
-                    <span className="text-[10px] font-bold text-purple-600 uppercase tracking-widest mb-1 block">Aura's Consensus</span>
+                    <span className="text-[10px] font-bold text-purple-600 uppercase tracking-widest mb-1 block"><TranslatedText text="Aura's Consensus" /></span>
                     <p className="text-slate-700 font-medium italic">"{summary}"</p>
                 </div>
             </div>
@@ -74,7 +77,7 @@ export default function ReviewSection({ destinationId, reviews: initialReviews }
                             </div>
                             <div>
                                 <h4 className="font-bold text-slate-900 text-sm">{rev.userName}</h4>
-                                <span className="text-[10px] text-slate-400 font-medium">Verified traveler</span>
+                                <span className="text-[10px] text-slate-400 font-medium"><TranslatedText text="Verified traveler" /></span>
                             </div>
                         </div>
                         <div className="flex gap-0.5">
@@ -87,7 +90,7 @@ export default function ReviewSection({ destinationId, reviews: initialReviews }
                 </div>
             )) : (
                 <div className="text-center py-12 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 text-slate-400 font-medium">
-                    Be the first to share your experience!
+                    <TranslatedText text="Be the first to share your experience!" />
                 </div>
             )}
           </div>
@@ -95,32 +98,32 @@ export default function ReviewSection({ destinationId, reviews: initialReviews }
 
         <div className="md:w-96">
             <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm sticky top-24">
-                <h4 className="text-lg font-bold text-slate-900 mb-6">Leave a Review</h4>
+                <h4 className="text-lg font-bold text-slate-900 mb-6"><TranslatedText text="Leave a Review" /></h4>
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5">Your Name</label>
-                        <input name="userName" required className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm transition-all" placeholder="John Doe" />
+                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5"><TranslatedText text="Your Name" /></label>
+                        <input name="userName" required className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm transition-all" placeholder={tr('Your full name')} />
                     </div>
                     <div>
-                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5">Rating</label>
+                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5"><TranslatedText text="Rating" /></label>
                         <select name="rating" required className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white">
-                            <option value="5">5 - Excellent</option>
-                            <option value="4">4 - Very Good</option>
-                            <option value="3">3 - Average</option>
-                            <option value="2">2 - Poor</option>
-                            <option value="1">1 - Terrible</option>
+                            <option value="5">{tr('5 - Excellent')}</option>
+                            <option value="4">{tr('4 - Very Good')}</option>
+                            <option value="3">{tr('3 - Average')}</option>
+                            <option value="2">{tr('2 - Poor')}</option>
+                            <option value="1">{tr('1 - Terrible')}</option>
                         </select>
                     </div>
                     <div>
-                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5">Comment</label>
-                        <textarea name="comment" required className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm h-32" placeholder="Tell us about your trip..." />
+                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5"><TranslatedText text="Comment" /></label>
+                        <textarea name="comment" required className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm h-32" placeholder={tr('Tell us about your trip...')} />
                     </div>
                     <button 
                         disabled={submitting}
                         className="w-full bg-[#0066a1] text-white py-4 rounded-xl font-bold text-sm shadow-lg shadow-blue-900/10 hover:bg-[#00558a] transition-all flex items-center justify-center gap-2"
                     >
                         {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                        Post Review
+                        <TranslatedText text="Post Review" />
                     </button>
                 </form>
             </div>

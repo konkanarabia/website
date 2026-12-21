@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { PhoneInput } from '@/components/ui/phone-input';
 import { useToast } from '@/components/ui/use-toast';
 import { travelEnquirySchema, formatZodErrors } from '@/lib/validations';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 const EXPERIENCE_TAGS = [
   'Beach & Coastal Resorts',
@@ -23,6 +25,7 @@ const EXPERIENCE_TAGS = [
 
 export default function CustomTourBuilder() {
   const { toast } = useToast();
+  const tr = useTranslate();
   const [formLoadedAt] = useState(() => Date.now());
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -76,7 +79,7 @@ export default function CustomTourBuilder() {
       const errMap = formatZodErrors(parsed.error);
       setErrors(errMap);
       toast({
-        title: 'Please verify itinerary details',
+        title: tr('Please verify itinerary details'),
         description: Object.values(errMap)[0],
         variant: 'destructive',
       });
@@ -93,17 +96,17 @@ export default function CustomTourBuilder() {
       });
       const json = await res.json();
       if (!res.ok) {
-        throw new Error(json.error || 'Could not submit custom itinerary request.');
+        throw new Error(json.error || tr('Could not submit custom itinerary request.'));
       }
       setSubmitted(true);
       toast({
-        title: 'Custom tour request submitted',
-        description: 'Our itinerary desk will prepare your tailored quotation shortly.',
+        title: tr('Custom tour request submitted'),
+        description: tr('Our itinerary desk will prepare your tailored quotation shortly.'),
       });
     } catch (err: any) {
       toast({
-        title: 'Submission Failed',
-        description: err?.message || 'Unable to submit custom itinerary.',
+        title: tr('Submission Failed'),
+        description: err?.message || tr('Unable to submit custom itinerary.'),
         variant: 'destructive',
       });
     } finally {
@@ -116,10 +119,12 @@ export default function CustomTourBuilder() {
       <div className="bg-emerald-50 border border-emerald-200 rounded-3xl p-8 sm:p-10 text-center space-y-4">
         <CheckCircle2 className="h-12 w-12 text-emerald-600 mx-auto" />
         <h3 className="text-2xl font-serif font-bold text-slate-900">
-          Custom Itinerary Request Received
+          <TranslatedText text="Custom Itinerary Request Received" />
         </h3>
         <p className="text-slate-700 max-w-lg mx-auto text-sm sm:text-base">
-          Thank you, <strong>{formData.name}</strong>. Our travel specialists have received your tailored route brief for <strong>{formData.destination}</strong> ({hotelTier}) and will reply via {formData.preferredContact}.
+          <TranslatedText text="Thank you," /> <strong>{formData.name}</strong>.{' '}
+          <TranslatedText text="Our travel specialists have received your tailored route brief for" />{' '}
+          <strong>{formData.destination}</strong> ({tr(hotelTier)}).
         </p>
         <Button
           type="button"
@@ -127,7 +132,7 @@ export default function CustomTourBuilder() {
           onClick={() => setSubmitted(false)}
           className="rounded-xl"
         >
-          Plan Another Itinerary
+          <TranslatedText text="Plan Another Itinerary" />
         </Button>
       </div>
     );
@@ -162,11 +167,11 @@ export default function CustomTourBuilder() {
       <div className="space-y-4">
         <h3 className="text-lg font-serif font-bold text-slate-900 flex items-center gap-2">
           <Compass className="h-5 w-5 text-[#0066a1]" />
-          1. Destination, Style &amp; Travel Window
+          <TranslatedText text="1. Destination, Style & Travel Window" />
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-1.5">
-            <label htmlFor="custom-tour-style" className="text-xs font-bold uppercase text-slate-500">Trip Style *</label>
+            <label htmlFor="custom-tour-style" className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Trip Style *" /></label>
             <select
               id="custom-tour-style"
               name="travelType"
@@ -174,31 +179,31 @@ export default function CustomTourBuilder() {
               onChange={(e) => setFormData({ ...formData, travelType: e.target.value })}
               className="w-full h-11 rounded-xl border border-slate-200 px-3 text-sm bg-white"
             >
-              <option value="custom-tour">Bespoke Custom Tour</option>
-              <option value="honeymoon">Honeymoon Getaway</option>
-              <option value="family-package">Family Holiday</option>
-              <option value="group-tour">Group Departure</option>
-              <option value="corporate-tour">Corporate Offsite / MICE</option>
-              <option value="destination-wedding">Destination Wedding Group</option>
+              <option value="custom-tour">{tr('Bespoke Custom Tour')}</option>
+              <option value="honeymoon">{tr('Honeymoon Getaway')}</option>
+              <option value="family-package">{tr('Family Holiday')}</option>
+              <option value="group-tour">{tr('Group Departure')}</option>
+              <option value="corporate-tour">{tr('Corporate Offsite / MICE')}</option>
+              <option value="destination-wedding">{tr('Destination Wedding Group')}</option>
             </select>
           </div>
           <div className="space-y-1.5 md:col-span-2">
             <label htmlFor="custom-tour-destination" className="text-xs font-bold uppercase text-slate-500">
-              Destination(s) / Route *
+              <TranslatedText text="Destination(s) / Route *" />
             </label>
             <Input
               id="custom-tour-destination"
               name="destination"
               value={formData.destination}
               onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
-              placeholder="e.g., Goa + Devbag, Dubai + Abu Dhabi, Kerala, Madrid & Paris..."
+              placeholder={tr('e.g., Goa + Devbag, Dubai + Abu Dhabi, Kerala, Madrid & Paris...')}
               className="h-11 rounded-xl border-slate-200"
             />
             {errors.destination && <p className="text-xs font-semibold text-red-600">{errors.destination}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="custom-tour-departure" className="text-xs font-bold uppercase text-slate-500">Departure Date *</label>
+            <label htmlFor="custom-tour-departure" className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Departure Date *" /></label>
             <Input
               id="custom-tour-departure"
               name="departureDate"
@@ -210,7 +215,7 @@ export default function CustomTourBuilder() {
             {errors.departureDate && <p className="text-xs font-semibold text-red-600">{errors.departureDate}</p>}
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="custom-tour-return" className="text-xs font-bold uppercase text-slate-500">Return Date *</label>
+            <label htmlFor="custom-tour-return" className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Return Date *" /></label>
             <Input
               id="custom-tour-return"
               name="returnDate"
@@ -222,7 +227,7 @@ export default function CustomTourBuilder() {
             {errors.returnDate && <p className="text-xs font-semibold text-red-600">{errors.returnDate}</p>}
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="custom-tour-travelers" className="text-xs font-bold uppercase text-slate-500">Travelers *</label>
+            <label htmlFor="custom-tour-travelers" className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Travelers *" /></label>
             <Input
               id="custom-tour-travelers"
               name="travelers"
@@ -240,11 +245,11 @@ export default function CustomTourBuilder() {
       {/* Step 2: Stay Tier & Experience Picks */}
       <div className="space-y-4 pt-4 border-t border-slate-100">
         <h3 className="text-lg font-serif font-bold text-slate-900">
-          2. Accommodation Tier &amp; Included Experiences
+          <TranslatedText text="2. Accommodation Tier & Included Experiences" />
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label htmlFor="custom-tour-hotel-tier" className="text-xs font-bold uppercase text-slate-500">Preferred Stay Category</label>
+            <label htmlFor="custom-tour-hotel-tier" className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Preferred Stay Category" /></label>
             <select
               id="custom-tour-hotel-tier"
               name="hotelTier"
@@ -252,15 +257,15 @@ export default function CustomTourBuilder() {
               onChange={(e) => setHotelTier(e.target.value)}
               className="w-full h-11 rounded-xl border border-slate-200 px-3 text-sm bg-white"
             >
-              <option value="3-Star Comfortable Stay">3-Star Comfortable Stay</option>
-              <option value="4-Star Boutique / Resort">4-Star Boutique / Coastal Resort</option>
-              <option value="5-Star Luxury Collection">5-Star Luxury Hotels &amp; Suites</option>
-              <option value="KonkanArabia Managed Stays">KonkanArabia Coastal Resorts Priority</option>
+              <option value="3-Star Comfortable Stay">{tr('3-Star Comfortable Stay')}</option>
+              <option value="4-Star Boutique / Resort">{tr('4-Star Boutique / Coastal Resort')}</option>
+              <option value="5-Star Luxury Collection">{tr('5-Star Luxury Hotels & Suites')}</option>
+              <option value="KonkanArabia Managed Stays">{tr('KonkanArabia Coastal Resorts Priority')}</option>
             </select>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label htmlFor="custom-tour-currency" className="text-xs font-bold uppercase text-slate-500">Currency</label>
+              <label htmlFor="custom-tour-currency" className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Currency" /></label>
               <select
                 id="custom-tour-currency"
                 name="budgetCurrency"
@@ -275,7 +280,7 @@ export default function CustomTourBuilder() {
               </select>
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="custom-tour-budget" className="text-xs font-bold uppercase text-slate-500">Max Budget</label>
+              <label htmlFor="custom-tour-budget" className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Max Budget" /></label>
               <Input
                 id="custom-tour-budget"
                 name="budgetMax"
@@ -303,7 +308,8 @@ export default function CustomTourBuilder() {
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
-                {selected ? `✓ ${tag}` : `+ ${tag}`}
+                {selected ? '✓ ' : '+ '}
+                <TranslatedText text={tag} />
               </button>
             );
           })}
@@ -313,24 +319,24 @@ export default function CustomTourBuilder() {
       {/* Step 3: Contact Info */}
       <div className="space-y-4 pt-4 border-t border-slate-100">
         <h3 className="text-lg font-serif font-bold text-slate-900">
-          3. Traveler Contact Details
+          <TranslatedText text="3. Traveler Contact Details" />
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-1.5">
-            <label htmlFor="custom-tour-name" className="text-xs font-bold uppercase text-slate-500">Full Name *</label>
+            <label htmlFor="custom-tour-name" className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Full Name *" /></label>
             <Input
               id="custom-tour-name"
               name="name"
               autoComplete="name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder="Primary traveler name"
+              placeholder={tr('Primary traveler name')}
               className="h-11 rounded-xl border-slate-200"
             />
             {errors.name && <p className="text-xs font-semibold text-red-600">{errors.name}</p>}
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="custom-tour-email" className="text-xs font-bold uppercase text-slate-500">Email *</label>
+            <label htmlFor="custom-tour-email" className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Email *" /></label>
             <Input
               id="custom-tour-email"
               name="email"
@@ -344,7 +350,7 @@ export default function CustomTourBuilder() {
             {errors.email && <p className="text-xs font-semibold text-red-600">{errors.email}</p>}
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="custom-tour-phone" className="text-xs font-bold uppercase text-slate-500">Phone *</label>
+            <label htmlFor="custom-tour-phone" className="text-xs font-bold uppercase text-slate-500"><TranslatedText text="Phone *" /></label>
             <PhoneInput
               id="custom-tour-phone"
               name="phone"
@@ -358,7 +364,7 @@ export default function CustomTourBuilder() {
         </div>
         <div className="space-y-1.5">
           <label htmlFor="custom-tour-notes" className="text-xs font-bold uppercase text-slate-500">
-            Special Requests, Visas, Airport Pickups or Dietary Notes
+            <TranslatedText text="Special Requests, Visas, Airport Pickups or Dietary Notes" />
           </label>
           <Textarea
             id="custom-tour-notes"
@@ -366,7 +372,7 @@ export default function CustomTourBuilder() {
             rows={3}
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            placeholder="Share flight origin city, child ages, visa help needed, or celebrations..."
+            placeholder={tr('Share flight origin city, child ages, visa help needed, or celebrations...')}
             className="rounded-xl border-slate-200"
           />
         </div>
@@ -380,10 +386,10 @@ export default function CustomTourBuilder() {
         {submitting ? (
           <>
             <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-            Sending Custom Request...
+            <TranslatedText text="Sending Custom Request..." />
           </>
         ) : (
-          'Request Custom Itinerary Quote'
+          <TranslatedText text="Request Custom Itinerary Quote" />
         )}
       </Button>
     </form>

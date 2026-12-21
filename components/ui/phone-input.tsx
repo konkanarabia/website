@@ -17,6 +17,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useTranslate } from "@/hooks/use-translated-string";
 
 export interface PhoneInputProps {
   id?: string;
@@ -55,6 +56,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
     },
     ref
   ) => {
+    const tr = useTranslate();
     // Parse initial value to extract country and local number
     const parsed = useMemo(
       () => parsePhoneNumber(value, defaultCountryCode),
@@ -212,7 +214,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
               <button
                 type="button"
                 disabled={disabled}
-                aria-label="Select country code"
+                aria-label={tr("Select country code")}
                 className={cn(
                   "flex items-center gap-1.5 h-full px-3 py-2.5 rounded-l-xl",
                   "border-r border-input/60 bg-muted/30 hover:bg-muted/60 transition-colors",
@@ -243,10 +245,10 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
                   <input
                     type="text"
                     name="countrySearch"
-                    aria-label="Search country code or name"
+                    aria-label={tr("Search country code or name")}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search country or code..."
+                    placeholder={tr("Search country or code...")}
                     className="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-amber-500"
                     autoFocus
                   />
@@ -258,7 +260,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
                 {/* Popular countries header */}
                 {!searchQuery && (
                   <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-50/60 dark:bg-amber-950/20 rounded-md my-1">
-                    Popular Destinations & Origins
+                    {tr("Popular Destinations & Origins")}
                   </div>
                 )}
 
@@ -293,7 +295,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
                 {/* All countries header */}
                 {!searchQuery && (
                   <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 rounded-md my-1">
-                    All Countries
+                    {tr("All Countries")}
                   </div>
                 )}
 

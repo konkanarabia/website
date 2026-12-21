@@ -7,6 +7,8 @@ import { Linkedin, Mail, MapPin, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { getTeamPhotoObjectClass, type PublicTeamProfile } from '@/lib/careers-defaults';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 interface TeamGridProps {
   members: PublicTeamProfile[];
@@ -14,6 +16,7 @@ interface TeamGridProps {
 }
 
 export default function TeamGrid({ members, showFilters = true }: TeamGridProps) {
+  const tr = useTranslate();
   const [selectedDept, setSelectedDept] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -49,8 +52,8 @@ export default function TeamGrid({ members, showFilters = true }: TeamGridProps)
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by role, department, or location..."
-              aria-label="Filter team members"
+              placeholder={tr('Search by role, department, or location...')}
+              aria-label={tr('Filter team members')}
               className="pl-10 h-11 rounded-xl border-slate-200"
             />
           </div>
@@ -66,7 +69,7 @@ export default function TeamGrid({ members, showFilters = true }: TeamGridProps)
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70'
                 }`}
               >
-                {dept}
+                <TranslatedText text={dept} />
               </button>
             ))}
           </div>
@@ -75,7 +78,7 @@ export default function TeamGrid({ members, showFilters = true }: TeamGridProps)
 
       {filtered.length === 0 ? (
         <div className="bg-white rounded-3xl border border-slate-200/80 p-10 text-center text-slate-500">
-          No team profiles match your current filter.
+          <TranslatedText text="No team profiles match your current filter." />
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
@@ -98,7 +101,7 @@ export default function TeamGrid({ members, showFilters = true }: TeamGridProps)
                 <div className="p-6 space-y-3">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="rounded-full bg-[#004e7c]/10 text-[#004e7c] font-bold px-2.5 py-0.5">
-                      {member.department}
+                      <TranslatedText text={member.department} />
                     </span>
                     <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
                       <MapPin className="h-3 w-3 text-amber-600" />
@@ -110,7 +113,7 @@ export default function TeamGrid({ members, showFilters = true }: TeamGridProps)
                       {member.name}
                     </h3>
                     <p className="text-sm font-semibold text-amber-700 mt-0.5">
-                      {member.designation}
+                      <TranslatedText text={member.designation} />
                     </p>
                   </div>
                   <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
@@ -122,7 +125,7 @@ export default function TeamGrid({ members, showFilters = true }: TeamGridProps)
               <div className="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                 <Link href={`/team/${member.slug}`}>
                   <Button variant="outline" size="sm" className="rounded-xl border-[#0066a1]/30 text-[#004e7c] font-semibold">
-                    View Profile
+                    <TranslatedText text="View Profile" />
                   </Button>
                 </Link>
                 <div className="flex items-center gap-2">

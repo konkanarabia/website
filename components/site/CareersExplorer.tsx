@@ -6,6 +6,8 @@ import { Briefcase, MapPin, Search, ArrowRight, Clock } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import type { PublicJobView } from '@/lib/careers-defaults';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 interface CareersExplorerProps {
   jobs: PublicJobView[];
@@ -16,6 +18,7 @@ export default function CareersExplorer({
   jobs,
   hasLiveDatabaseJobs,
 }: CareersExplorerProps) {
+  const tr = useTranslate();
   const [departmentFilter, setDepartmentFilter] = useState('All');
   const [locationFilter, setLocationFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -56,22 +59,22 @@ export default function CareersExplorer({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search job title, skills, or keywords..."
-              aria-label="Search open positions"
+              placeholder={tr('Search job title, skills, or keywords...')}
+              aria-label={tr('Search open positions')}
               className="pl-10 h-11 rounded-xl border-slate-200"
             />
           </div>
 
           <div className="md:col-span-4">
             <select
-              aria-label="Filter by department"
+              aria-label={tr('Filter by department')}
               value={departmentFilter}
               onChange={(e) => setDepartmentFilter(e.target.value)}
               className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0066a1]"
             >
               {departments.map((dept) => (
                 <option key={dept} value={dept}>
-                  Department: {dept}
+                  {tr('Department')}: {tr(dept)}
                 </option>
               ))}
             </select>
@@ -79,14 +82,14 @@ export default function CareersExplorer({
 
           <div className="md:col-span-3">
             <select
-              aria-label="Filter by location"
+              aria-label={tr('Filter by location')}
               value={locationFilter}
               onChange={(e) => setLocationFilter(e.target.value)}
               className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0066a1]"
             >
               {locations.map((loc) => (
                 <option key={loc} value={loc}>
-                  Location: {loc}
+                  {tr('Location')}: {tr(loc)}
                 </option>
               ))}
             </select>
@@ -97,9 +100,9 @@ export default function CareersExplorer({
       {filteredJobs.length === 0 ? (
         <div className="bg-white rounded-3xl border border-slate-200/80 p-12 text-center space-y-3">
           <Briefcase className="h-10 w-10 text-slate-300 mx-auto" />
-          <h3 className="text-lg font-bold text-slate-900">No Matching Positions Found</h3>
+          <h3 className="text-lg font-bold text-slate-900"><TranslatedText text="No Matching Positions Found" /></h3>
           <p className="text-sm text-slate-500 max-w-md mx-auto">
-            Try resetting the department or location filters, or submit a general application directly below.
+            <TranslatedText text="Try resetting the department or location filters, or submit a general application directly below." />
           </p>
         </div>
       ) : (
@@ -112,13 +115,13 @@ export default function CareersExplorer({
               <div className="space-y-3 max-w-3xl">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-[#004e7c]/10 text-[#004e7c] px-3 py-1 text-xs font-bold uppercase tracking-wider">
-                    {job.department}
+                    <TranslatedText text={job.department} />
                   </span>
                   <span className="rounded-full bg-amber-500/15 text-amber-800 px-3 py-1 text-xs font-bold">
-                    {job.employmentType}
+                    <TranslatedText text={job.employmentType} />
                   </span>
                   <span className="rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-[11px] font-bold">
-                    {hasLiveDatabaseJobs && !job.isTemplate ? 'Accepting Applications' : 'Open for Application'}
+                    <TranslatedText text={hasLiveDatabaseJobs && !job.isTemplate ? 'Accepting Applications' : 'Open for Application'} />
                   </span>
                 </div>
 
@@ -137,7 +140,7 @@ export default function CareersExplorer({
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="h-3.5 w-3.5 text-[#0066a1]" />
-                    {job.experienceLevel}
+                    <TranslatedText text={job.experienceLevel} />
                   </span>
                 </div>
               </div>
@@ -145,12 +148,12 @@ export default function CareersExplorer({
               <div className="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
                 <Link href={`/careers/${job.slug}`}>
                   <Button variant="outline" className="rounded-xl border-slate-300 font-semibold">
-                    Job Details
+                    <TranslatedText text="Job Details" />
                   </Button>
                 </Link>
                 <Link href={`/careers/${job.slug}/apply`}>
                   <Button className="bg-[#004e7c] hover:bg-[#003b5e] text-white font-bold rounded-xl">
-                    Apply Now
+                    <TranslatedText text="Apply Now" />
                     <ArrowRight className="h-4 w-4 ml-1.5" />
                   </Button>
                 </Link>

@@ -29,6 +29,7 @@ import {
   Compass
 } from "lucide-react";
 import TranslatedText from "@/components/TranslatedText";
+import { useTranslate } from "@/hooks/use-translated-string";
 import { franchiseFormSchema, formatZodErrors, nameSchema, emailSchema } from "@/lib/validations";
 import { cn } from "@/lib/utils";
 import { PhoneInput } from "@/components/ui/phone-input";
@@ -184,6 +185,7 @@ const ADVANTAGES = [
 ];
 
 export default function FranchiseContent() {
+  const tr = useTranslate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -326,19 +328,19 @@ export default function FranchiseContent() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-10 max-w-3xl mx-auto text-left">
               <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-md shadow-slate-900/5">
                 <div className="text-2xl sm:text-3xl font-black text-amber-600 font-serif">5</div>
-                <div className="text-xs sm:text-sm text-slate-600 font-semibold">Coastal Regions</div>
+                <div className="text-xs sm:text-sm text-slate-600 font-semibold"><TranslatedText text="Coastal Regions" /></div>
               </div>
               <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-md shadow-slate-900/5">
                 <div className="text-2xl sm:text-3xl font-black text-amber-600 font-serif">6</div>
-                <div className="text-xs sm:text-sm text-slate-600 font-semibold">Scalable Formats</div>
+                <div className="text-xs sm:text-sm text-slate-600 font-semibold"><TranslatedText text="Scalable Formats" /></div>
               </div>
               <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-md shadow-slate-900/5">
                 <div className="text-2xl sm:text-3xl font-black text-amber-600 font-serif">65%+</div>
-                <div className="text-xs sm:text-sm text-slate-600 font-semibold">Gross Margins</div>
+                <div className="text-xs sm:text-sm text-slate-600 font-semibold"><TranslatedText text="Gross Margins" /></div>
               </div>
               <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-md shadow-slate-900/5">
-                <div className="text-2xl sm:text-3xl font-black text-amber-600 font-serif">Turnkey</div>
-                <div className="text-xs sm:text-sm text-slate-600 font-semibold">SOP &amp; Supply Support</div>
+                <div className="text-2xl sm:text-3xl font-black text-amber-600 font-serif"><TranslatedText text="Turnkey" /></div>
+                <div className="text-xs sm:text-sm text-slate-600 font-semibold"><TranslatedText text="SOP & Supply Support" /></div>
               </div>
             </div>
 
@@ -367,18 +369,18 @@ export default function FranchiseContent() {
             <div className="space-y-4 max-w-3xl">
               <div className="inline-flex items-center gap-2 text-amber-800 text-xs font-bold tracking-widest uppercase bg-amber-100/90 px-3 py-1.5 rounded-full border border-amber-300">
                 <Train className="w-4 h-4 text-amber-700" />
-                <span>The Grand Coastal Train Route</span>
+                <span><TranslatedText text="The Grand Coastal Train Route" /></span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 leading-tight">
-                One Express. Five Culinary Civilizations.
+                <TranslatedText text="One Express. Five Culinary Civilizations." />
               </h2>
               <p className="text-slate-600 leading-relaxed text-base sm:text-lg">
-                Inspired by the legendary railway line that hugs the Arabian Sea, Mumbai to Malabar Food Express curates the most celebrated street foods, home-style thalis, and coastal seafood treasures into a single powerhouse restaurant brand.
+                <TranslatedText text="Inspired by the legendary railway line that hugs the Arabian Sea, Mumbai to Malabar Food Express curates the most celebrated street foods, home-style thalis, and coastal seafood treasures into a single powerhouse restaurant brand." />
               </p>
               <div className="flex flex-wrap gap-2.5 pt-2">
                 {["Mumbai Street", "Sindhudurg Malvani", "Goan Heritage", "Mangaluru Ghee Roast", "Kerala Spice"].map((tag, idx) => (
                   <span key={idx} className="px-3.5 py-1.5 rounded-xl bg-white border border-amber-200 text-amber-800 text-xs font-bold shadow-sm">
-                    {tag}
+                    <TranslatedText text={tag} />
                   </span>
                 ))}
               </div>
@@ -394,8 +396,8 @@ export default function FranchiseContent() {
                 />
               </div>
               <div className="mt-3 px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-700 font-bold gap-2">
-                <span>Coastal Track: C.S.T. Mumbai → Sindhudurg → Madgaon Goa → Mangaluru → Ernakulam Kerala</span>
-                <span className="text-emerald-700 flex items-center gap-1">● Express Route Active</span>
+                <span><TranslatedText text="Coastal Track: C.S.T. Mumbai → Sindhudurg → Madgaon Goa → Mangaluru → Ernakulam Kerala" /></span>
+                <span className="text-emerald-700 flex items-center gap-1">● <TranslatedText text="Express Route Active" /></span>
               </div>
             </div>
           </div>
@@ -406,10 +408,10 @@ export default function FranchiseContent() {
       <section id="stations-section" className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <h3 className="text-amber-700 font-bold text-xs uppercase tracking-[0.25em]">The Coastal Flavor Rail</h3>
-            <h2 className="text-3xl sm:text-5xl font-serif font-black text-slate-900">5 Station Flavors on One Menu</h2>
+            <h3 className="text-amber-700 font-bold text-xs uppercase tracking-[0.25em]"><TranslatedText text="The Coastal Flavor Rail" /></h3>
+            <h2 className="text-3xl sm:text-5xl font-serif font-black text-slate-900"><TranslatedText text="5 Station Flavors on One Menu" /></h2>
             <p className="text-slate-600 text-base sm:text-lg">
-              Explore the five culinary stations along our coastal railway concept—all served seamlessly under one kitchen roof.
+              <TranslatedText text="Explore the five culinary stations along our coastal railway concept—all served seamlessly under one kitchen roof." />
             </p>
           </div>
 
@@ -436,7 +438,7 @@ export default function FranchiseContent() {
                   <div className="p-6 space-y-3">
                     <div>
                       <h4 className="text-xl font-bold text-slate-900 font-serif">{st.station}</h4>
-                      <p className="text-amber-800 font-serif italic text-sm mt-0.5">&ldquo;{st.tagline}&rdquo;</p>
+                      <p className="text-amber-800 font-serif italic text-sm mt-0.5">&ldquo;<TranslatedText text={st.tagline} />&rdquo;</p>
                     </div>
                     <ul className="space-y-1.5 text-sm text-slate-700">
                       {st.dishes.map((dish, i) => (
@@ -453,7 +455,7 @@ export default function FranchiseContent() {
                     href="#enquiry-section"
                     className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 hover:text-amber-800 transition-colors"
                   >
-                    <span>Enquire About This Concept</span>
+                    <span><TranslatedText text="Enquire About This Concept" /></span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
@@ -467,10 +469,10 @@ export default function FranchiseContent() {
       <section id="formats-section" className="py-24 bg-slate-50 border-y border-slate-200">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <h3 className="text-amber-700 font-bold text-xs uppercase tracking-[0.25em]">Scalable Business Models</h3>
-            <h2 className="text-3xl sm:text-5xl font-serif font-black text-slate-900">6 Investment Formats</h2>
+            <h3 className="text-amber-700 font-bold text-xs uppercase tracking-[0.25em]"><TranslatedText text="Scalable Business Models" /></h3>
+            <h2 className="text-3xl sm:text-5xl font-serif font-black text-slate-900"><TranslatedText text="6 Investment Formats" /></h2>
             <p className="text-slate-600 text-base sm:text-lg">
-              Tailored for food courts, high streets, highways, airports, and luxury hospitality destinations.
+              <TranslatedText text="Tailored for food courts, high streets, highways, airports, and luxury hospitality destinations." />
             </p>
           </div>
 
@@ -489,35 +491,35 @@ export default function FranchiseContent() {
                         <IconComp className="w-6 h-6" />
                       </div>
                       <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 uppercase tracking-wider">
-                        {fmt.tag}
+                        <TranslatedText text={fmt.tag} />
                       </span>
                     </div>
 
                     <div>
-                      <h4 className="text-xl font-bold text-slate-900 mb-2 font-serif">{fmt.name}</h4>
+                      <h4 className="text-xl font-bold text-slate-900 mb-2 font-serif"><TranslatedText text={fmt.name} /></h4>
                       <div className="space-y-2 text-sm text-slate-700">
                         <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
-                          <span className="text-slate-500">Space:</span>
+                          <span className="text-slate-500"><TranslatedText text="Space:" /></span>
                           <span className="font-bold text-slate-900">{fmt.space}</span>
                         </div>
                         <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
-                          <span className="text-slate-500">Est. Investment:</span>
+                          <span className="text-slate-500"><TranslatedText text="Est. Investment:" /></span>
                           <span className="font-bold text-amber-700">{fmt.investment}</span>
                         </div>
                         <div className="flex items-center justify-between py-1.5 border-b border-slate-100">
-                          <span className="text-slate-500">Est. Payback:</span>
+                          <span className="text-slate-500"><TranslatedText text="Est. Payback:" /></span>
                           <span className="font-bold text-emerald-700">{fmt.payback}</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <div className="text-xs uppercase font-bold text-slate-500 tracking-wider">Key Highlights:</div>
+                      <div className="text-xs uppercase font-bold text-slate-500 tracking-wider"><TranslatedText text="Key Highlights:" /></div>
                       <ul className="space-y-1.5 text-xs text-slate-600 font-medium">
                         {fmt.highlights.map((hl, i) => (
                           <li key={i} className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-amber-500 flex-shrink-0"></span>
-                            <span>{hl}</span>
+                            <span><TranslatedText text={hl} /></span>
                           </li>
                         ))}
                       </ul>
@@ -530,7 +532,7 @@ export default function FranchiseContent() {
                       onClick={() => handleSelectFormatFromCards(fmt.name)}
                       className="w-full py-3.5 rounded-2xl font-bold text-sm transition-all duration-300 flex items-center justify-center gap-2 bg-[#004e7c] hover:bg-[#003b5e] text-white shadow-sm"
                     >
-                      <span>Enquire About {fmt.name}</span>
+                      <span><TranslatedText text="Enquire About" /> <TranslatedText text={fmt.name} /></span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -545,10 +547,10 @@ export default function FranchiseContent() {
       <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <h3 className="text-amber-700 font-bold text-xs uppercase tracking-[0.25em]">Strategic Advantage</h3>
-            <h2 className="text-3xl sm:text-5xl font-serif font-black text-slate-900">Why Franchise With KonkanArabia?</h2>
+            <h3 className="text-amber-700 font-bold text-xs uppercase tracking-[0.25em]"><TranslatedText text="Strategic Advantage" /></h3>
+            <h2 className="text-3xl sm:text-5xl font-serif font-black text-slate-900"><TranslatedText text="Why Franchise With KonkanArabia?" /></h2>
             <p className="text-slate-600 text-base sm:text-lg">
-              We provide an end-to-end ecosystem so franchise owners can focus on revenue and hospitality while we handle recipes, supply chains, and staff training.
+              <TranslatedText text="We provide an end-to-end ecosystem so franchise owners can focus on revenue and hospitality while we handle recipes, supply chains, and staff training." />
             </p>
           </div>
 
@@ -563,8 +565,8 @@ export default function FranchiseContent() {
                   <div className="w-12 h-12 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-800 shadow-sm">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h4 className="text-xl font-bold text-slate-900 font-serif">{adv.title}</h4>
-                  <p className="text-slate-600 text-sm leading-relaxed">{adv.description}</p>
+                  <h4 className="text-xl font-bold text-slate-900 font-serif"><TranslatedText text={adv.title} /></h4>
+                  <p className="text-slate-600 text-sm leading-relaxed"><TranslatedText text={adv.description} /></p>
                 </div>
               );
             })}
@@ -579,11 +581,11 @@ export default function FranchiseContent() {
             <div className="text-center space-y-4 mb-12">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider shadow-sm">
                 <Send className="w-3.5 h-3.5 text-amber-700" />
-                <span>Confidential Franchise Prospectus</span>
+                <span><TranslatedText text="Confidential Franchise Prospectus" /></span>
               </span>
-              <h2 className="text-3xl sm:text-5xl font-serif font-black text-slate-900">Apply for Franchise Partnership</h2>
+              <h2 className="text-3xl sm:text-5xl font-serif font-black text-slate-900"><TranslatedText text="Apply for Franchise Partnership" /></h2>
               <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto">
-                Fill out the application below. Our business development team will review your profile and share our full Investment Deck &amp; Financial Model.
+                <TranslatedText text="Fill out the application below. Our business development team will review your profile and share our full Investment Deck & Financial Model." />
               </p>
             </div>
 
@@ -594,18 +596,19 @@ export default function FranchiseContent() {
                     <CheckCircle2 className="w-10 h-10" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="text-3xl font-serif font-bold text-slate-900">Franchise Application Received!</h3>
+                    <h3 className="text-3xl font-serif font-bold text-slate-900"><TranslatedText text="Franchise Application Received!" /></h3>
                     <p className="text-slate-600 max-w-lg mx-auto text-base">
-                      Thank you, <strong className="text-amber-700">{formData.fname}</strong>. Our Franchise Development team has received your enquiry for the{" "}
-                      <strong className="text-amber-700">{formData.format}</strong> format.
+                      <TranslatedText text="Thank you," /> <strong className="text-amber-700">{formData.fname}</strong>.{" "}
+                      <TranslatedText text="Our Franchise Development team has received your enquiry for:" />{" "}
+                      <strong className="text-amber-700">{tr(formData.format)}</strong>.
                     </p>
                   </div>
                   <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 max-w-md mx-auto text-sm text-slate-700 space-y-2 shadow-inner">
                     <p>
-                      A confirmation email has been dispatched to <strong className="text-slate-900">{formData.email}</strong>.
+                      <TranslatedText text="A confirmation email has been dispatched to" /> <strong className="text-slate-900">{formData.email}</strong>.
                     </p>
                     <p className="text-xs text-slate-500">
-                      Our business manager will reach out within 24 hours via Phone / WhatsApp.
+                      <TranslatedText text="Our business manager will reach out within 24 hours via Phone / WhatsApp." />
                     </p>
                   </div>
                   <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -618,7 +621,7 @@ export default function FranchiseContent() {
                       className="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/20 transition-all"
                     >
                       <MessageCircle className="w-4 h-4" />
-                      <span>Chat on WhatsApp (+91-9370528517)</span>
+                      <span><TranslatedText text="Chat on WhatsApp" /> (+91-9370528517)</span>
                     </a>
                     <button
                       onClick={() => {
@@ -639,7 +642,7 @@ export default function FranchiseContent() {
                       }}
                       className="px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-2xl text-sm border border-slate-200 transition-all"
                     >
-                      Submit Another Enquiry
+                      <TranslatedText text="Submit Another Enquiry" />
                     </button>
                   </div>
                 </div>
@@ -691,7 +694,7 @@ export default function FranchiseContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <label htmlFor="franchise_fname" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Full Name <span className="text-amber-600">*</span>
+                        <TranslatedText text="Full Name" /> <span className="text-amber-600">*</span>
                       </label>
                       <input
                         id="franchise_fname"
@@ -702,7 +705,7 @@ export default function FranchiseContent() {
                         value={formData.fname}
                         onChange={handleChange}
                         onBlur={() => handleBlur('fname')}
-                        placeholder="e.g. Rahul Sharma"
+                        placeholder={tr("e.g. Rahul Sharma")}
                         className={cn(
                           "w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:bg-white transition-all text-sm font-medium",
                           fieldErrors.fname && "border-red-400 focus:border-red-500 bg-red-50/20"
@@ -713,7 +716,7 @@ export default function FranchiseContent() {
 
                     <div className="space-y-2">
                       <label htmlFor="franchise_company" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Company / Organization
+                        <TranslatedText text="Company / Organization" />
                       </label>
                       <input
                         id="franchise_company"
@@ -722,7 +725,7 @@ export default function FranchiseContent() {
                         autoComplete="organization"
                         value={formData.company}
                         onChange={handleChange}
-                        placeholder="e.g. RS Ventures Pvt Ltd"
+                        placeholder={tr("e.g. RS Ventures Pvt Ltd")}
                         className="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:bg-white transition-all text-sm font-medium"
                       />
                     </div>
@@ -731,7 +734,7 @@ export default function FranchiseContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <label htmlFor="franchise_email" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Email Address <span className="text-amber-600">*</span>
+                        <TranslatedText text="Email Address" /> <span className="text-amber-600">*</span>
                       </label>
                       <input
                         id="franchise_email"
@@ -753,7 +756,7 @@ export default function FranchiseContent() {
 
                     <div className="space-y-2">
                       <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Phone / WhatsApp <span className="text-amber-600">*</span>
+                        <TranslatedText text="Phone / WhatsApp" /> <span className="text-amber-600">*</span>
                       </label>
                       <PhoneInput
                         id="phone"
@@ -771,7 +774,7 @@ export default function FranchiseContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <label htmlFor="franchise_country" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Country / Target Region <span className="text-amber-600">*</span>
+                        <TranslatedText text="Country / Target Region" /> <span className="text-amber-600">*</span>
                       </label>
                       <select
                         id="franchise_country"
@@ -782,21 +785,21 @@ export default function FranchiseContent() {
                         onChange={handleChange}
                         className="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:bg-white transition-all text-sm font-medium"
                       >
-                        <option value="India">India</option>
-                        <option value="United Arab Emirates">United Arab Emirates</option>
-                        <option value="Saudi Arabia">Saudi Arabia</option>
-                        <option value="Singapore">Singapore</option>
-                        <option value="Malaysia">Malaysia</option>
-                        <option value="Indonesia">Indonesia</option>
-                        <option value="Thailand">Thailand</option>
-                        <option value="United Kingdom">United Kingdom</option>
-                        <option value="Other">Other International</option>
+                        <option value="India">{tr("India")}</option>
+                        <option value="United Arab Emirates">{tr("United Arab Emirates")}</option>
+                        <option value="Saudi Arabia">{tr("Saudi Arabia")}</option>
+                        <option value="Singapore">{tr("Singapore")}</option>
+                        <option value="Malaysia">{tr("Malaysia")}</option>
+                        <option value="Indonesia">{tr("Indonesia")}</option>
+                        <option value="Thailand">{tr("Thailand")}</option>
+                        <option value="United Kingdom">{tr("United Kingdom")}</option>
+                        <option value="Other">{tr("Other International")}</option>
                       </select>
                     </div>
 
                     <div className="space-y-2">
                       <label htmlFor="franchise_itype" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Investor Profile <span className="text-amber-600">*</span>
+                        <TranslatedText text="Investor Profile" /> <span className="text-amber-600">*</span>
                       </label>
                       <select
                         id="franchise_itype"
@@ -806,12 +809,12 @@ export default function FranchiseContent() {
                         onChange={handleChange}
                         className="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:bg-white transition-all text-sm font-medium"
                       >
-                        <option value="Individual Investor">Individual Investor</option>
-                        <option value="MSME / Business Owner">MSME / Business Owner</option>
-                        <option value="Franchise Operator / Multi-Unit">Franchise Operator / Multi-Unit</option>
-                        <option value="F&B Corporate Group">F&B Corporate Group</option>
-                        <option value="Property Owner / Space Provider">Property Owner / Space Provider</option>
-                        <option value="Other">Other</option>
+                        <option value="Individual Investor">{tr("Individual Investor")}</option>
+                        <option value="MSME / Business Owner">{tr("MSME / Business Owner")}</option>
+                        <option value="Franchise Operator / Multi-Unit">{tr("Franchise Operator / Multi-Unit")}</option>
+                        <option value="F&B Corporate Group">{tr("F&B Corporate Group")}</option>
+                        <option value="Property Owner / Space Provider">{tr("Property Owner / Space Provider")}</option>
+                        <option value="Other">{tr("Other")}</option>
                       </select>
                     </div>
                   </div>
@@ -819,7 +822,7 @@ export default function FranchiseContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <label htmlFor="franchise_format" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Preferred Format <span className="text-amber-600">*</span>
+                        <TranslatedText text="Preferred Format" /> <span className="text-amber-600">*</span>
                       </label>
                       <select
                         id="franchise_format"
@@ -829,20 +832,20 @@ export default function FranchiseContent() {
                         onChange={handleChange}
                         className="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:bg-white transition-all text-sm font-medium"
                       >
-                        <option value="Food Cart & Mobile Kiosk">Food Cart &amp; Mobile Kiosk (60–120 sq ft)</option>
-                        <option value="Outdoor Food Stall">Outdoor Food Stall / Container (120–250 sq ft)</option>
-                        <option value="QSR in Food Court">QSR in Food Court (250–500 sq ft)</option>
-                        <option value="Casual Dining">Casual Dining (800–1,500 sq ft)</option>
-                        <option value="Fine Dining">Fine Dining (1,500–3,000 sq ft)</option>
-                        <option value="Theme Restaurant (Flagship)">Theme Restaurant Flagship (3,000+ sq ft)</option>
-                        <option value="Master Franchise / Multiple Units">Master Franchise / Multiple Units</option>
-                        <option value="Not Sure Yet">Not Sure Yet (Need Advisory)</option>
+                        <option value="Food Cart & Mobile Kiosk">{tr("Food Cart & Mobile Kiosk (60–120 sq ft)")}</option>
+                        <option value="Outdoor Food Stall">{tr("Outdoor Food Stall / Container (120–250 sq ft)")}</option>
+                        <option value="QSR in Food Court">{tr("QSR in Food Court (250–500 sq ft)")}</option>
+                        <option value="Casual Dining">{tr("Casual Dining (800–1,500 sq ft)")}</option>
+                        <option value="Fine Dining">{tr("Fine Dining (1,500–3,000 sq ft)")}</option>
+                        <option value="Theme Restaurant (Flagship)">{tr("Theme Restaurant Flagship (3,000+ sq ft)")}</option>
+                        <option value="Master Franchise / Multiple Units">{tr("Master Franchise / Multiple Units")}</option>
+                        <option value="Not Sure Yet">{tr("Not Sure Yet (Need Advisory)")}</option>
                       </select>
                     </div>
 
                     <div className="space-y-2">
                       <label htmlFor="franchise_budget" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                        Investment Budget Range
+                        <TranslatedText text="Investment Budget Range" />
                       </label>
                       <select
                         id="franchise_budget"
@@ -851,17 +854,17 @@ export default function FranchiseContent() {
                         onChange={handleChange}
                         className="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:bg-white transition-all text-sm font-medium"
                       >
-                        <option value="Under ₹15L / AED 200K / $40K">Under ₹15L / AED 200K / $40K</option>
-                        <option value="₹15L-45L / AED 200K-500K / $40K-75K">₹15L – 45L / AED 200K – 500K / $40K – 75K</option>
-                        <option value="₹45L-1.2Cr / AED 500K-1.5M / $75K-150K">₹45L – 1.2Cr / AED 500K – 1.5M / $75K – 150K</option>
-                        <option value="₹1.2Cr+ / AED 1.5M+ / $150K+">₹1.2Cr+ / AED 1.5M+ / $150K+</option>
+                        <option value="Under ₹15L / AED 200K / $40K">{tr("Under ₹15L / AED 200K / $40K")}</option>
+                        <option value="₹15L-45L / AED 200K-500K / $40K-75K">{tr("₹15L – 45L / AED 200K – 500K / $40K – 75K")}</option>
+                        <option value="₹45L-1.2Cr / AED 500K-1.5M / $75K-150K">{tr("₹45L – 1.2Cr / AED 500K – 1.5M / $75K – 150K")}</option>
+                        <option value="₹1.2Cr+ / AED 1.5M+ / $150K+">{tr("₹1.2Cr+ / AED 1.5M+ / $150K+")}</option>
                       </select>
                     </div>
                   </div>
 
                   <div className="space-y-2">
                     <label htmlFor="franchise_message" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                      Message / Proposed Location / Questions
+                      <TranslatedText text="Message / Proposed Location / Questions" />
                     </label>
                     <textarea
                       id="franchise_message"
@@ -869,7 +872,7 @@ export default function FranchiseContent() {
                       rows={4}
                       value={formData.message}
                       onChange={handleChange}
-                      placeholder="Tell us about your preferred city/location, current business background, or questions you have..."
+                      placeholder={tr("Tell us about your preferred city/location, current business background, or questions you have...")}
                       className="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:bg-white transition-all text-sm font-medium resize-none"
                     ></textarea>
                   </div>
@@ -882,18 +885,18 @@ export default function FranchiseContent() {
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-5 h-5 animate-spin" />
-                        <span>Submitting Application...</span>
+                        <span><TranslatedText text="Submitting Application..." /></span>
                       </>
                     ) : (
                       <>
-                        <span>Submit Franchise Application</span>
+                        <span><TranslatedText text="Submit Franchise Application" /></span>
                         <ArrowRight className="w-5 h-5" />
                       </>
                     )}
                   </button>
 
                   <p className="text-center text-xs text-slate-500 font-medium">
-                    Your details are held strictly confidential and used solely to evaluate franchise suitability.
+                    <TranslatedText text="Your details are held strictly confidential and used solely to evaluate franchise suitability." />
                   </p>
                 </form>
               )}
@@ -905,7 +908,7 @@ export default function FranchiseContent() {
                 <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mx-auto shadow-sm">
                   <Phone className="w-5 h-5" />
                 </div>
-                <div className="font-bold text-slate-900 text-sm">India Hotline</div>
+                <div className="font-bold text-slate-900 text-sm"><TranslatedText text="India Hotline" /></div>
                 <a href="tel:+919370528517" className="text-amber-700 hover:underline text-xs block font-mono font-bold">
                   +91-9370528517 / 9326380922
                 </a>
@@ -915,7 +918,7 @@ export default function FranchiseContent() {
                 <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mx-auto shadow-sm">
                   <Phone className="w-5 h-5" />
                 </div>
-                <div className="font-bold text-slate-900 text-sm">Dubai / International</div>
+                <div className="font-bold text-slate-900 text-sm"><TranslatedText text="Dubai / International" /></div>
                 <a href="tel:+971557337618" className="text-amber-700 hover:underline text-xs block font-mono font-bold">
                   +971-557337618 / 0555995260
                 </a>
@@ -925,7 +928,7 @@ export default function FranchiseContent() {
                 <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mx-auto shadow-sm">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div className="font-bold text-slate-900 text-sm">Email Inquiries</div>
+                <div className="font-bold text-slate-900 text-sm"><TranslatedText text="Email Inquiries" /></div>
                 <a href="mailto:bookings@konkanarabiahospitalitygroup.com" className="text-amber-700 hover:underline text-xs block break-all font-bold">
                   bookings@konkanarabiahospitalitygroup.com
                 </a>

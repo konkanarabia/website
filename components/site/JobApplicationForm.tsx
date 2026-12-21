@@ -9,6 +9,8 @@ import { PhoneInput } from '@/components/ui/phone-input';
 import { useToast } from '@/components/ui/use-toast';
 import { jobApplicationSchema, formatZodErrors } from '@/lib/validations';
 import { MAX_RESUME_BYTES } from '@/lib/upload-validation';
+import { TranslatedText } from '@/components/TranslatedText';
+import { useTranslate } from '@/hooks/use-translated-string';
 
 interface JobApplicationFormProps {
   jobSlug: string;
@@ -24,6 +26,7 @@ export default function JobApplicationForm({
   isInternship = false,
 }: JobApplicationFormProps) {
   const { toast } = useToast();
+  const tr = useTranslate();
   const [formLoadedAt] = useState(() => Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
@@ -70,7 +73,7 @@ export default function JobApplicationForm({
     if (!hasAllowedExt) {
       setErrors((prev) => ({
         ...prev,
-        resume: 'Only .pdf, .doc, or .docx resume files are permitted.',
+        resume: tr('Only .pdf, .doc, or .docx resume files are permitted.'),
       }));
       setResumeFile(null);
       return;
@@ -79,7 +82,7 @@ export default function JobApplicationForm({
     if (file.size === 0 || file.size > MAX_RESUME_BYTES) {
       setErrors((prev) => ({
         ...prev,
-        resume: 'Resume file must be non-empty and under 2 MB.',
+        resume: tr('Resume file must be non-empty and under 2 MB.'),
       }));
       setResumeFile(null);
       return;
@@ -109,13 +112,13 @@ export default function JobApplicationForm({
       : formatZodErrors(parsed.error);
 
     if (!resumeFile) {
-      nextErrors.resume = 'Please upload your resume (.pdf, .doc, or .docx up to 2 MB).';
+      nextErrors.resume = tr('Please upload your resume (.pdf, .doc, or .docx up to 2 MB).');
     }
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       toast({
-        title: 'Please check required application fields',
+        title: tr('Please check required application fields'),
         description: Object.values(nextErrors)[0],
         variant: 'destructive',
       });
@@ -151,19 +154,19 @@ export default function JobApplicationForm({
 
       if (!res.ok || !json.success) {
         if (json.fieldErrors) setErrors(json.fieldErrors);
-        throw new Error(json.error || 'Could not submit application.');
+        throw new Error(json.error || tr('Could not submit application.'));
       }
 
       setSubmittedRef(json.applicationRef);
-      setSubmittedFileName(json.fileName || resumeFile?.name || 'Resume attached');
+      setSubmittedFileName(json.fileName || resumeFile?.name || tr('Resume attached'));
       toast({
-        title: 'Application submitted successfully',
-        description: `Confirmation Reference: ${json.applicationRef}`,
+        title: tr('Application submitted successfully'),
+        description: `${tr('Confirmation Reference:')} ${json.applicationRef}`,
       });
     } catch (err: any) {
       toast({
-        title: 'Submission Failed',
-        description: err?.message || 'Unable to send application right now.',
+        title: tr('Submission Failed'),
+        description: err?.message || tr('Unable to send application right now.'),
         variant: 'destructive',
       });
     } finally {
@@ -176,19 +179,20 @@ export default function JobApplicationForm({
       <div className="bg-emerald-50 border border-emerald-200 rounded-3xl p-8 sm:p-10 text-center space-y-4">
         <CheckCircle2 className="h-12 w-12 text-emerald-600 mx-auto" />
         <h3 className="text-2xl font-serif font-bold text-slate-900">
-          Application Confirmation
+          <TranslatedText text="Application Confirmation" />
         </h3>
         <p className="text-sm sm:text-base text-slate-700 max-w-lg mx-auto">
-          Thank you, <strong>{formData.applicantName}</strong>. Your application for{' '}
-          <strong>{jobTitle}</strong> has been logged for review by the KonkanArabia HR desk.
+          <TranslatedText text="Thank you," /> <strong>{formData.applicantName}</strong>.{' '}
+          <TranslatedText text="Your application has been logged for review by the KonkanArabia HR desk:" />{' '}
+          <strong>{jobTitle}</strong>.
         </p>
         <div className="inline-flex flex-col sm:flex-row gap-3 bg-white border border-emerald-200 rounded-2xl px-6 py-4 text-sm">
           <span>
-            Reference ID: <strong className="font-mono text-[#004e7c]">{submittedRef}</strong>
+            <TranslatedText text="Reference ID:" /> <strong className="font-mono text-[#004e7c]">{submittedRef}</strong>
           </span>
           <span className="hidden sm:inline text-slate-300">|</span>
           <span>
-            Resume: <strong>{submittedFileName}</strong>
+            <TranslatedText text="Resume:" /> <strong>{submittedFileName}</strong>
           </span>
         </div>
       </div>
@@ -220,14 +224,14 @@ export default function JobApplicationForm({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="space-y-1.5">
           <label htmlFor="applicantName" className="text-xs font-bold uppercase tracking-wider text-slate-600">
-            Full Name *
+            <TranslatedText text="Full Name *" />
           </label>
           <Input
             id="applicantName"
             name="applicantName"
             value={formData.applicantName}
             onChange={handleFieldChange}
-            placeholder="Your full legal name"
+            placeholder={tr('Your full legal name')}
             disabled={isSubmitting}
             className="h-12 rounded-xl border-slate-200"
           />
@@ -236,7 +240,7 @@ export default function JobApplicationForm({
 
         <div className="space-y-1.5">
           <label htmlFor="email" className="text-xs font-bold uppercase tracking-wider text-slate-600">
-            Email Address *
+            <TranslatedText text="Email Address *" />
           </label>
           <Input
             id="email"
@@ -253,7 +257,7 @@ export default function JobApplicationForm({
 
         <div className="space-y-1.5">
           <label htmlFor="phone" className="text-xs font-bold uppercase tracking-wider text-slate-600">
-            Phone Number *
+            <TranslatedText text="Phone Number *" />
           </label>
           <PhoneInput
             id="phone"
@@ -269,14 +273,14 @@ export default function JobApplicationForm({
 
         <div className="space-y-1.5">
           <label htmlFor="location" className="text-xs font-bold uppercase tracking-wider text-slate-600">
-            Current City / Country *
+            <TranslatedText text="Current City / Country *" />
           </label>
           <Input
             id="location"
             name="location"
             value={formData.location}
             onChange={handleFieldChange}
-            placeholder="e.g., Navi Mumbai, Mapusa Goa, Dubai"
+            placeholder={tr('e.g., Navi Mumbai, Mapusa Goa, Dubai')}
             disabled={isSubmitting}
             className="h-12 rounded-xl border-slate-200"
           />
@@ -285,7 +289,7 @@ export default function JobApplicationForm({
 
         <div className="space-y-1.5">
           <label htmlFor="linkedinUrl" className="text-xs font-bold uppercase tracking-wider text-slate-600">
-            LinkedIn Profile (Optional)
+            <TranslatedText text="LinkedIn Profile (Optional)" />
           </label>
           <Input
             id="linkedinUrl"
@@ -301,7 +305,7 @@ export default function JobApplicationForm({
 
         <div className="space-y-1.5">
           <label htmlFor="portfolioUrl" className="text-xs font-bold uppercase tracking-wider text-slate-600">
-            Portfolio / Academic Profile (Optional)
+            <TranslatedText text="Portfolio / Academic Profile (Optional)" />
           </label>
           <Input
             id="portfolioUrl"
@@ -318,14 +322,14 @@ export default function JobApplicationForm({
 
       <div className="space-y-1.5">
         <label htmlFor="experienceSummary" className="text-xs font-bold uppercase tracking-wider text-slate-600">
-          Relevant Experience / Education Summary
+          <TranslatedText text="Relevant Experience / Education Summary" />
         </label>
         <Input
           id="experienceSummary"
           name="experienceSummary"
           value={formData.experienceSummary}
           onChange={handleFieldChange}
-          placeholder="e.g., 2 years in outbound holiday planning OR Final-year Hospitality degree"
+          placeholder={tr('e.g., 2 years in outbound holiday planning OR Final-year Hospitality degree')}
           disabled={isSubmitting}
           className="h-12 rounded-xl border-slate-200"
         />
@@ -333,7 +337,7 @@ export default function JobApplicationForm({
 
       <div className="space-y-1.5">
         <label htmlFor="coverLetter" className="text-xs font-bold uppercase tracking-wider text-slate-600">
-          Cover Note &amp; Suitability *
+          <TranslatedText text="Cover Note & Suitability *" />
         </label>
         <Textarea
           id="coverLetter"
@@ -341,7 +345,7 @@ export default function JobApplicationForm({
           rows={5}
           value={formData.coverLetter}
           onChange={handleFieldChange}
-          placeholder="Briefly describe your hospitality/travel background, availability, and preferred location..."
+          placeholder={tr('Briefly describe your hospitality/travel background, availability, and preferred location...')}
           disabled={isSubmitting}
           className="rounded-xl border-slate-200 p-4"
         />
@@ -350,7 +354,7 @@ export default function JobApplicationForm({
 
       <div className="space-y-2">
         <label htmlFor="resume" className="text-xs font-bold uppercase tracking-wider text-slate-600 block">
-          Upload Resume / CV (.pdf, .doc, .docx — Max 2 MB) *
+          <TranslatedText text="Upload Resume / CV (.pdf, .doc, .docx — Max 2 MB) *" />
         </label>
         <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -359,10 +363,10 @@ export default function JobApplicationForm({
             </div>
             <div className="text-sm">
               <p className="font-semibold text-slate-800">
-                {resumeFile ? resumeFile.name : 'Select your CV / Resume file'}
+                {resumeFile ? resumeFile.name : <TranslatedText text="Select your CV / Resume file" />}
               </p>
               <p className="text-xs text-slate-500">
-                Validated server-side by signature &amp; size (2 MB max)
+                <TranslatedText text="Validated server-side by signature & size (2 MB max)" />
               </p>
             </div>
           </div>
@@ -392,10 +396,10 @@ export default function JobApplicationForm({
         {isSubmitting ? (
           <>
             <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-            Submitting Application...
+            <TranslatedText text="Submitting Application..." />
           </>
         ) : (
-          'Submit Application & Resume'
+          <TranslatedText text="Submit Application & Resume" />
         )}
       </Button>
     </form>
