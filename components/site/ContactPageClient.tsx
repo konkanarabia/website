@@ -375,7 +375,7 @@ export default function ContactPageClient({
                   className="flex items-center gap-2 rounded-2xl border border-slate-200 hover:border-[#4285F4]/60 hover:bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-800 transition-all"
                 >
                   <GoogleIcon size={20} className="w-5 h-5" />
-                  <span>Google Profile</span>
+                  <span><TranslatedText text="Google Profile" /></span>
                 </a>
               </div>
             </div>

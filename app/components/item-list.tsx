@@ -70,7 +70,7 @@ export default function ItemList({ items, category, title, description, icon: Ic
                     {item.location && (
                       <div className="absolute bottom-4 left-4 right-4 flex items-center gap-1.5 text-white/95 text-xs font-semibold">
                         <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                        <span className="truncate">{item.location}</span>
+                        <span className="truncate"><TranslatedText text={item.location} /></span>
                       </div>
                     )}
                   </div>
