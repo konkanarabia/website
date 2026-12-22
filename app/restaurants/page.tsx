@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ItemList from "../components/item-list";
+import { KonkanSwadBanner, KonkanSwadMenuCardsStrip } from "@/components/site/KonkanSwadShowcase";
 import { getRestaurants } from "../actions/restaurants";
 import { KONKAN_SWAD_RESTAURANT } from "@/lib/corporate-data";
 
@@ -13,6 +14,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/restaurants' },
 };
 
+function isLegacyKonkanSwadImage(src: string): boolean {
+  return !src || src.includes('siddhivinayak-resort') || src.includes('hero-coastal-dining');
+}
+
 export default async function RestaurantsPage() {
   const rawRestaurants = await getRestaurants();
   const list = rawRestaurants.length > 0 ? rawRestaurants : [KONKAN_SWAD_RESTAURANT];
@@ -22,11 +27,11 @@ export default async function RestaurantsPage() {
     const rawImg = String(item.image || '');
     return {
       ...item,
-      name: isKonkanSwad
-        ? KONKAN_SWAD_RESTAURANT.name
-        : item.name,
+      name: isKonkanSwad ? KONKAN_SWAD_RESTAURANT.name : item.name,
+      badge: item.badge || (isKonkanSwad ? KONKAN_SWAD_RESTAURANT.badge : undefined),
+      location: item.location || (isKonkanSwad ? KONKAN_SWAD_RESTAURANT.location : undefined),
       image:
-        isKonkanSwad && (!rawImg || rawImg.includes('siddhivinayak-resort'))
+        isKonkanSwad && isLegacyKonkanSwadImage(rawImg)
           ? KONKAN_SWAD_RESTAURANT.image
           : rawImg,
       mapUrl: item.mapUrl || (isKonkanSwad ? KONKAN_SWAD_RESTAURANT.mapUrl : undefined),
@@ -43,6 +48,13 @@ export default async function RestaurantsPage() {
         icon="Utensils"
         accentColor="text-red-600"
       />
+      <div className="container mx-auto px-4 mt-4 space-y-16">
+        <KonkanSwadBanner
+          ctaHref="/restaurants/1#menu"
+          ctaLabel="View Full Menu & Dishes"
+        />
+        <KonkanSwadMenuCardsStrip menuHref="/restaurants/1#menu" />
+      </div>
     </div>
   );
 }

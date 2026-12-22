@@ -197,7 +197,6 @@ export const SAMPLE_CAREER_TEMPLATES: PublicJobView[] = [
 
 const TEAM_MONOGRAM_SLUGS = new Set([
   'rutvi-raghob-ankolekar',
-  'raghob-m-ankolekar',
 ]);
 
 /** Returns Tailwind image sizing and focal classes for team cards and profile pages. */

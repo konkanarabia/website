@@ -1,3 +1,12 @@
+import {
+  KONKAN_SWAD_AVAILABILITY_NOTES,
+  KONKAN_SWAD_BANNER_IMAGE,
+  KONKAN_SWAD_DETAILS_HTML,
+  KONKAN_SWAD_IMAGES,
+  KONKAN_SWAD_PRICING_SUMMARY,
+  KONKAN_SWAD_WHY_CHOOSE_US,
+} from '@/lib/konkan-swad-data';
+
 /**
  * Single verified source of truth for KonkanArabia Hospitality Group statutory records,
  * offices, verified brand properties, press resources, gallery photography, and legal notices.
@@ -29,16 +38,28 @@ export const FINANCE_GOVERNANCE = {
 export const KONKAN_SWAD_RESTAURANT = {
   id: 1,
   name: 'Konkan Swad — The Taste Of Konkan',
-  description: 'Authentic Malvani & Goan Sea Food Speciality Restaurant',
-  image: '/hero/hero-coastal-dining.webp',
+  description: 'Authentic Malvani & Goan Sea Food Speciality Restaurant at La Casa Royale',
+  image: KONKAN_SWAD_IMAGES[0],
+  bannerImage: KONKAN_SWAD_BANNER_IMAGE,
+  images: [...KONKAN_SWAD_IMAGES],
+  location: 'At La Casa Royale • Devbag Sangam Beach, Malvan',
+  address: 'At La Casa Royale, Devbag Sangam Beach, Devbag, Malvan, Sindhudurg, Maharashtra 416606',
   mapUrl: 'https://share.google/GuWIMvtAp2beGkQ2M',
   badge: 'Signature Dining',
+  details: KONKAN_SWAD_DETAILS_HTML,
   features: [
     'Authentic Malvani & Goan Seafood',
-    'Surmai, Pomfret & Prawns Thalis',
-    'Fresh Solkadhi & Traditional Spices',
-    'Family & Group Coastal Dining',
+    'Surmai, Pomfret, Crab & Prawns Thalis',
+    'Fresh Sol Kadhi & Traditional Spices',
+    'Breakfast, Lunch & Dinner',
+    'Drinks & Fine Dining',
+    'North Indian Veg & Non-Veg',
+    'Homemade Coastal Takeaways',
+    'Family & Group Dining at La Casa Royale',
   ],
+  pricing: KONKAN_SWAD_PRICING_SUMMARY.map((item) => ({ ...item })),
+  whyChooseUs: KONKAN_SWAD_WHY_CHOOSE_US.map((item) => ({ ...item })),
+  availabilityNotes: KONKAN_SWAD_AVAILABILITY_NOTES,
 } as const;
 
 export const SITE_BASE_URL = 'https://konkanarabiahospitalitygroup.com';
@@ -323,6 +344,54 @@ export const VERIFIED_GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'Food & Franchise',
     location: 'West Coast Corridor',
     caption: 'Signature coastal gastronomy brand inspired by the Mumbai–Malabar route.',
+  },
+  {
+    id: 'konkan-swad-banner',
+    src: '/restaurants/konkan-swad/konkan-swad-banner.webp',
+    title: 'Konkan Swad — Malvani & Goan Seafood Restaurant',
+    category: 'Food & Franchise',
+    location: 'La Casa Royale, Devbag Sangam Beach',
+    caption: 'Signature Malvani & Goan seafood speciality restaurant managed by KonkanArabia Hospitality Group.',
+  },
+  {
+    id: 'konkan-swad-special-thali',
+    src: '/restaurants/konkan-swad/special-fish-thali.webp',
+    title: 'Konkan Swad Special Fish Thali',
+    category: 'Food & Franchise',
+    location: 'Devbag Sangam Beach, Malvan',
+    caption: 'Crispy coastal fried fish paired with prawns curry, fish curry, rice, chapatis, chutney, and Sol Kadhi.',
+  },
+  {
+    id: 'konkan-swad-surmai-fry',
+    src: '/restaurants/konkan-swad/surmai-kingfish-fry.webp',
+    title: 'King Fish (Surmai) Rawa Fry',
+    category: 'Food & Franchise',
+    location: 'Devbag Sangam Beach, Malvan',
+    caption: 'Fresh Surmai steaks coated in spiced semolina and served on banana leaf with coastal chutney.',
+  },
+  {
+    id: 'konkan-swad-prawns-curry',
+    src: '/restaurants/konkan-swad/prawns-curry.webp',
+    title: 'Malvani Prawns Curry & Steamed Rice',
+    category: 'Food & Franchise',
+    location: 'Devbag Sangam Beach, Malvan',
+    caption: 'Rich coconut-spiced prawns curry served alongside steaming rice and chilled Sol Kadhi.',
+  },
+  {
+    id: 'konkan-swad-crab-xacuti',
+    src: '/restaurants/konkan-swad/crab-xacuti.webp',
+    title: 'Crab Xacuti / Masala',
+    category: 'Food & Franchise',
+    location: 'Devbag Sangam Beach, Malvan',
+    caption: 'Coastal crab simmered in aromatic Malvani & Goan spices with green chutney and Sol Kadhi.',
+  },
+  {
+    id: 'konkan-swad-coastal-feast',
+    src: '/restaurants/konkan-swad/coastal-seafood-feast.webp',
+    title: 'Evening Seafood Spread & Dining',
+    category: 'Food & Franchise',
+    location: 'Devbag Sangam Beach, Malvan',
+    caption: 'Fresh seafood platters, curries, and refreshing beverages in a warm coastal evening atmosphere.',
   },
   {
     id: 'sindhudurg-cuisine',

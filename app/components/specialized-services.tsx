@@ -39,7 +39,9 @@ export default async function SpecializedServices() {
   }
   const rawFoodImage = food?.image ? String(food.image) : '';
   const foodImage =
-    !rawFoodImage || rawFoodImage.includes('siddhivinayak-resort')
+    !rawFoodImage ||
+    rawFoodImage.includes('siddhivinayak-resort') ||
+    rawFoodImage.includes('hero-coastal-dining')
       ? KONKAN_SWAD_RESTAURANT.image
       : rawFoodImage;
   const foodName = food?.name
