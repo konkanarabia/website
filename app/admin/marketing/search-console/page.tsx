@@ -47,6 +47,16 @@ export default function SearchConsolePage() {
   };
 
   useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get('oauth_connected') === '1') {
+      toast.success('Google OAuth connected successfully!');
+      window.history.replaceState({}, '', window.location.pathname);
+    } else if (sp.get('oauth_error')) {
+      const msg = sp.get('oauth_error') || 'Google OAuth failed';
+      setError(msg);
+      toast.error(msg);
+      window.history.replaceState({}, '', window.location.pathname);
+    }
     load();
   }, []);
 

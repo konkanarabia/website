@@ -18,6 +18,7 @@ import {
   toCsv,
 } from '@/lib/marketing/security';
 import { DEFAULT_OFFICES } from '@/lib/marketing/constants';
+import { signOAuthStateCookie, verifyOAuthStateCookie } from '@/lib/marketing/google';
 
 describe('AI Marketing SEO HTML parser', () => {
   it('extracts title, meta, canonical, OG tags, headings, alt text, links, and JSON-LD', () => {
@@ -103,7 +104,24 @@ describe('AI Marketing security & sanitization', () => {
     expect(csvCell('+1+1')).toBe("'+1+1");
     expect(csvCell('Konkan, Goa')).toBe('"Konkan, Goa"');
     const csv = toCsv(['A', 'B'], [['=SUM(A1)', 'Safe']]);
-    expect(csv).toBe("A,B\r\n'=SUM(A1),Safe");
+    expect(csv).toBe("\uFEFFA,B\r\n'=SUM(A1),Safe");
+  });
+
+  it('signs and verifies OAuth state cookies bound to session hash and rejects tampering', () => {
+    const prev = process.env.ADMIN_TOKEN_SECRET;
+    process.env.ADMIN_TOKEN_SECRET = 'test-oauth-signing-secret-12345';
+    try {
+      const signed = signOAuthStateCookie('state-abc', 'sidhash-xyz', 60_000);
+      expect(verifyOAuthStateCookie(signed)).toEqual({
+        state: 'state-abc',
+        sidHash: 'sidhash-xyz',
+      });
+      expect(verifyOAuthStateCookie(`${signed}tamper`)).toBeNull();
+      const expired = signOAuthStateCookie('state-abc', 'sidhash-xyz', -1000);
+      expect(verifyOAuthStateCookie(expired)).toBeNull();
+    } finally {
+      process.env.ADMIN_TOKEN_SECRET = prev;
+    }
   });
 
   it('escapes HTML script breakouts in JSON-LD and regex metacharacters', () => {

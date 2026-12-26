@@ -99,14 +99,16 @@ export default function KeywordResearchPage() {
   };
 
   const exportCsv = () => {
-    const csv = [
-      'Term,Cluster,Intent,Location,Target URL,Difficulty,Priority,Status,Source,Rank Note',
-      ...items.map((k) =>
-        [k.term, k.cluster, k.intent, k.location || '', k.targetUrl || '', k.difficultyEstimate, k.priority, k.status, k.source, k.currentRankNote || '']
-          .map((v) => `"${String(v).replace(/"/g, '""')}"`)
-          .join(','),
-      ),
-    ].join('\r\n');
+    const csv =
+      '\uFEFF' +
+      [
+        'Term,Cluster,Intent,Location,Target URL,Difficulty,Priority,Status,Source,Rank Note',
+        ...items.map((k) =>
+          [k.term, k.cluster, k.intent, k.location || '', k.targetUrl || '', k.difficultyEstimate, k.priority, k.status, k.source, k.currentRankNote || '']
+            .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+            .join(','),
+        ),
+      ].join('\r\n');
     downloadTextFile('konkanarabia-keywords.csv', csv, 'text/csv;charset=utf-8');
   };
 

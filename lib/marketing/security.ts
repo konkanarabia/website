@@ -88,7 +88,8 @@ export function csvCell(value: unknown): string {
 }
 
 export function toCsv(headers: string[], rows: unknown[][]): string {
-  return [headers.map(csvCell).join(','), ...rows.map((r) => r.map(csvCell).join(','))].join('\r\n');
+  // Prepend UTF-8 BOM so Microsoft Excel preserves en-dashes, rupee symbols, etc.
+  return '\uFEFF' + [headers.map(csvCell).join(','), ...rows.map((r) => r.map(csvCell).join(','))].join('\r\n');
 }
 
 export function slugify(input: string): string {

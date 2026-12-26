@@ -29,6 +29,58 @@ export function createOAuthState(): string {
   return crypto.randomBytes(24).toString('base64url');
 }
 
+function oauthHmacKey(): Buffer {
+  const secret = getMarketingEnv().adminTokenSecret.trim();
+  if (secret.length < 16) {
+    throw new Error('ADMIN_TOKEN_SECRET must be set (16+ chars) to sign OAuth state.');
+  }
+  return crypto.createHash('sha256').update(`ka-mkt-oauth-state-v1:${secret}`).digest();
+}
+
+export function signOAuthStateCookie(state: string, sidHash: string, ttlMs = 600_000): string {
+  const payload = Buffer.from(
+    JSON.stringify({ state, sidHash, exp: Date.now() + ttlMs }),
+    'utf8',
+  ).toString('base64url');
+  const sig = crypto.createHmac('sha256', oauthHmacKey()).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+export function verifyOAuthStateCookie(
+  rawCookie: string | undefined,
+): { state: string; sidHash: string } | null {
+  if (!rawCookie) return null;
+  const dot = rawCookie.indexOf('.');
+  if (dot <= 0) return null;
+  const payload = rawCookie.slice(0, dot);
+  const sig = rawCookie.slice(dot + 1);
+  if (!payload || !sig) return null;
+
+  try {
+    const expected = crypto.createHmac('sha256', oauthHmacKey()).update(payload).digest('base64url');
+    const a = Buffer.from(sig);
+    const b = Buffer.from(expected);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+
+    const decoded = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as {
+      state?: string;
+      sidHash?: string;
+      exp?: number;
+    };
+    if (
+      typeof decoded.state !== 'string' ||
+      typeof decoded.sidHash !== 'string' ||
+      typeof decoded.exp !== 'number' ||
+      decoded.exp <= Date.now()
+    ) {
+      return null;
+    }
+    return { state: decoded.state, sidHash: decoded.sidHash };
+  } catch {
+    return null;
+  }
+}
+
 export function buildGoogleAuthUrl(state: string): string {
   const env = getMarketingEnv();
   const params = new URLSearchParams({
