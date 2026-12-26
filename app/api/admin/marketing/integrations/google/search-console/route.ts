@@ -16,8 +16,14 @@ export async function GET(req: NextRequest) {
     if (!doc?.connected) {
       return NextResponse.json({ connected: false, readiness, integration: doc ?? null, data: null });
     }
-    const data = await fetchSearchConsoleMetrics(days);
-    return NextResponse.json({ connected: true, readiness, integration: doc, data });
+    let data = null;
+    let syncError: string | undefined;
+    try {
+      data = await fetchSearchConsoleMetrics(days);
+    } catch (syncErr) {
+      syncError = syncErr instanceof Error ? syncErr.message : 'Unable to fetch Search Console metrics.';
+    }
+    return NextResponse.json({ connected: true, readiness, integration: doc, data, syncError });
   } catch (err) {
     return handleMarketingError(err);
   }

@@ -39,6 +39,7 @@ export default function SearchConsolePage() {
       setEmail(json.integration?.accountEmail);
       if (json.integration?.siteUrl) setSiteUrlInput(json.integration.siteUrl);
       setData(json.data || null);
+      if (json.syncError) setError(json.syncError);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to fetch Search Console data');
     } finally {
@@ -123,10 +124,36 @@ export default function SearchConsolePage() {
         </Panel>
       ) : (
         <>
-          <Panel title="Verified Property Configuration">
-            <div className="flex flex-wrap gap-3">
-              <input value={siteUrlInput} onChange={(e) => setSiteUrlInput(e.target.value)} className={`${inputCls} max-w-md`} placeholder="sc-domain:konkanarabiahospitalitygroup.com" />
-              <button type="button" onClick={saveSiteUrl} className={primaryBtnCls}>Save & Sync</button>
+          <Panel title="Verified Property Configuration" subtitle="Must exactly match the verified property string in Google Search Console">
+            <div className="space-y-3">
+              <div className="flex flex-wrap gap-3">
+                <input
+                  id="gsc-site-url"
+                  name="siteUrl"
+                  aria-label="Search Console site URL"
+                  value={siteUrlInput}
+                  onChange={(e) => setSiteUrlInput(e.target.value)}
+                  className={`${inputCls} max-w-md`}
+                  placeholder="sc-domain:konkanarabiahospitalitygroup.com"
+                />
+                <button type="button" onClick={saveSiteUrl} className={primaryBtnCls}>Save & Sync</button>
+              </div>
+              <div className="flex flex-wrap gap-2 text-[11px]">
+                {[
+                  'sc-domain:konkanarabiahospitalitygroup.com',
+                  'https://konkanarabiahospitalitygroup.com/',
+                  'https://www.konkanarabiahospitalitygroup.com/',
+                ].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setSiteUrlInput(preset)}
+                    className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono"
+                  >
+                    {preset}
+                  </button>
+                ))}
+              </div>
             </div>
           </Panel>
 

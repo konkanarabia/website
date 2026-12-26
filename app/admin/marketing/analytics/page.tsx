@@ -34,6 +34,7 @@ export default function AnalyticsGa4Page() {
       setConnected(Boolean(json.connected));
       if (json.integration?.propertyId) setPropertyId(json.integration.propertyId);
       setData(json.data || null);
+      if (json.syncError) setError(json.syncError);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to fetch GA4 data');
     } finally {
@@ -86,9 +87,17 @@ export default function AnalyticsGa4Page() {
         </Panel>
       ) : (
         <>
-          <Panel title="GA4 Property ID">
+          <Panel title="GA4 Property ID" subtitle="Numeric Property ID from analytics.google.com → Admin → Property Settings (for G-K09V6901MT)">
             <div className="flex flex-wrap gap-3">
-              <input value={propertyId} onChange={(e) => setPropertyId(e.target.value)} className={`${inputCls} max-w-xs`} placeholder="e.g. 412345678" />
+              <input
+                id="ga4-property-id"
+                name="propertyId"
+                aria-label="GA4 Property ID"
+                value={propertyId}
+                onChange={(e) => setPropertyId(e.target.value)}
+                className={`${inputCls} max-w-xs`}
+                placeholder="e.g. 412345678"
+              />
               <button type="button" onClick={saveProp} className={primaryBtnCls}>Save & Sync</button>
             </div>
           </Panel>

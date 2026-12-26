@@ -16,8 +16,14 @@ export async function GET(req: NextRequest) {
     if (!doc?.connected) {
       return NextResponse.json({ connected: false, readiness, integration: doc ?? null, data: null });
     }
-    const data = await fetchGa4Metrics(days);
-    return NextResponse.json({ connected: true, readiness, integration: doc, data });
+    let data = null;
+    let syncError: string | undefined;
+    try {
+      data = await fetchGa4Metrics(days);
+    } catch (syncErr) {
+      syncError = syncErr instanceof Error ? syncErr.message : 'Unable to fetch GA4 metrics.';
+    }
+    return NextResponse.json({ connected: true, readiness, integration: doc, data, syncError });
   } catch (err) {
     return handleMarketingError(err);
   }
