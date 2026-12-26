@@ -22,6 +22,7 @@ import {
   Plane,
   Settings,
   ShieldCheck,
+  Sparkles,
   Users,
   Utensils,
 } from 'lucide-react';
@@ -64,6 +65,10 @@ export default function AdminSidebarNav({ setMobileMenuOpen }: AdminSidebarNavPr
         <Link href="/admin/overview" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/overview') || false)}>
           <LayoutDashboard className="w-5 h-5 mr-3 shrink-0" />
           <TranslatedText text="Executive Overview" />
+        </Link>
+        <Link href="/admin/marketing" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/marketing') || false)}>
+          <Sparkles className="w-5 h-5 mr-3 shrink-0 text-[#A7451F]" />
+          <TranslatedText text="AI Marketing & SEO" />
         </Link>
         <Link href="/admin/users" onClick={closeMobile} className={navClass(pathname?.startsWith('/admin/users') || false)}>
           <ShieldCheck className="w-5 h-5 mr-3 shrink-0" />

@@ -71,17 +71,32 @@ const FALLBACK_RATES: Record<string, Record<string, number>> = {
  * @returns A promise that resolves to the exchange rates
  */
 async function fetchRatesFromAPI(baseCurrency: string = 'USD'): Promise<Record<string, number>> {
+  const getFallback = () => FALLBACK_RATES[baseCurrency] || FALLBACK_RATES['USD'];
+  const cacheFallback = (rates: Record<string, number>) => {
+    const now = Date.now();
+    exchangeRateCache = {
+      rates,
+      timestamp: now,
+      baseCode: FALLBACK_RATES[baseCurrency] ? baseCurrency : 'USD',
+      // Back off 10 minutes before retrying an unavailable/rate-limited API
+      nextUpdateTimestamp: now + 10 * 60 * 1000
+    };
+    return rates;
+  };
+
   try {
     const response = await fetch(`${EXCHANGE_RATE_API_URL}?base=${baseCurrency}`);
     
     if (!response.ok) {
-      throw new Error(`API responded with status: ${response.status}`);
+      console.warn(`Exchange rate API unavailable (HTTP ${response.status}); using fallback rates.`);
+      return cacheFallback(getFallback());
     }
     
     const data: ExchangeRateResponse = await response.json();
     
     if (data.result !== 'success') {
-      throw new Error('API returned unsuccessful result');
+      console.warn('Exchange rate API returned unsuccessful result; using fallback rates.');
+      return cacheFallback(getFallback());
     }
     
     // Update the cache
@@ -94,15 +109,8 @@ async function fetchRatesFromAPI(baseCurrency: string = 'USD'): Promise<Record<s
     
     return data.conversion_rates;
   } catch (error) {
-    console.error('Error fetching exchange rates:', error);
-    
-    // Use fallback rates if available
-    if (FALLBACK_RATES[baseCurrency]) {
-      return FALLBACK_RATES[baseCurrency];
-    }
-    
-    // If no fallback rates for this currency, use USD fallback rates
-    return FALLBACK_RATES['USD'];
+    console.warn('Exchange rate API fetch failed; using fallback rates.', error);
+    return cacheFallback(getFallback());
   }
 }
 

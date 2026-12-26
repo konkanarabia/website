@@ -9,6 +9,7 @@ import {
   Inbox,
   Settings,
   ShieldCheck,
+  Sparkles,
   Users,
 } from 'lucide-react';
 import { requireAdmin } from '@/lib/auth';
@@ -57,6 +58,7 @@ export default async function AdminOverviewPage() {
   ];
 
   const shortcuts = [
+    { label: 'AI Marketing & SEO Suite', href: '/admin/marketing', icon: Sparkles },
     { label: 'Inventory & Enquires', href: '/admin', icon: BarChart3 },
     { label: 'Users, Employees & RBAC', href: '/admin/users', icon: ShieldCheck },
     { label: 'Bookings, Invoices & Refunds', href: '/admin/bookings', icon: CreditCard },
