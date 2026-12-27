@@ -115,7 +115,7 @@ export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
                     {/* Crisp 16:9 Showcase Card (shown first on mobile/tablet, right column on desktop) */}
                     <motion.div
                       key={`banner-img-${slide.id}-${isActive}`}
-                      initial={{ opacity: 0, scale: 0.96 }}
+                      initial={sIdx === 0 && activeIndex === 0 ? false : { opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.6, ease }}
                       className="w-full max-w-[330px] sm:max-w-[440px] md:max-w-[500px] lg:max-w-none lg:col-span-7 lg:order-2"
@@ -125,8 +125,11 @@ export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
                           src={slide.image}
                           alt={slide.title}
                           fill
+                          sizes="(max-width: 640px) 330px, (max-width: 768px) 440px, (max-width: 1024px) 500px, 58vw"
                           className="object-cover object-center"
-                          priority={slide.priority}
+                          priority={sIdx === 0}
+                          fetchPriority={sIdx === 0 ? 'high' : 'auto'}
+                          loading={sIdx === 0 ? 'eager' : 'lazy'}
                         />
                       </div>
                     </motion.div>
@@ -198,9 +201,11 @@ export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
                   src={slide.image}
                   alt={slide.title}
                   fill
+                  sizes="100vw"
                   className={`object-cover ${slide.objectPosition || "object-center"} transition-transform duration-1000 ease-out`}
-                  priority={slide.priority}
-                  loading={!slide.priority && sIdx <= 1 ? "eager" : undefined}
+                  priority={sIdx === 0}
+                  fetchPriority={sIdx === 0 ? 'high' : 'auto'}
+                  loading={sIdx === 0 ? 'eager' : 'lazy'}
                 />
                 {/* Cinematic multi-tier gradients */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/25" />

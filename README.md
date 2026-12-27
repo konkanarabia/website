@@ -9,7 +9,7 @@ The official production web platform for **KonkanArabia Hospitality & Holiday Gr
 | Concern | Choice |
 | :--- | :--- |
 | **Framework** | Next.js 16 (App Router, Turbopack, Server Actions) |
-| **Runtime & Language** | React 19, TypeScript (strict), Node.js >=20 |
+| **Runtime & Language** | React 19, TypeScript (strict), Node.js >=22.12.0 |
 | **Styling & Design** | Tailwind CSS v3.4, layered shadows (`.shadow-soft`, `.shadow-lift`), fluid layout |
 | **Motion** | Framer Motion 12 (custom springs, easing curves, `layoutId` pill indicators, staggered entrances) |
 | **UI Primitives** | Radix UI, Lucide React, Embla Carousel, TipTap Rich Text |
@@ -17,14 +17,14 @@ The official production web platform for **KonkanArabia Hospitality & Holiday Gr
 | **AI & Automation** | Google Gemini API (Aura travel concierge, AI spam quarantine, `/admin/marketing` SEO/content suite; configurable fallback chain via `GEMINI_MODELS`) |
 | **Communications** | Resend 6 (transactional email, booking enquiries, franchise leads) |
 | **Media & Storage** | Cloudinary (responsive tourism imagery) |
-| **Testing** | Vitest 3, TypeScript strict typecheck (`tsc --noEmit`), ESLint 9 |
+| **Testing** | Vitest 5, TypeScript strict typecheck (`tsc --noEmit`), ESLint 9 |
 | **Deployment** | Netlify (`@netlify/plugin-nextjs`), GitHub Actions CI |
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js >= 20 (`.nvmrc` targets Node 22)
+- Node.js >= 22.12.0 (`.nvmrc` targets Node 22)
 - MongoDB instance (local or MongoDB Atlas)
 - Optional API keys: Google Gemini AI, Resend, Cloudinary, Google OAuth (Search Console / GA4), PageSpeed Insights, `CRON_SECRET` (see `.env.example`)
 

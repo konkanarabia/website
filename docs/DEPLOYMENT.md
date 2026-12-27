@@ -90,9 +90,7 @@ Runs on every push to `master` and every pull request:
 2. `npm run lint` — Code quality checks.
 3. `npm test` — 12 files, 118 Vitest tests.
 4. `npm run build` — Prerendering with isolated placeholder secrets.
-5. `npm audit --omit=dev --audit-level=high` — Production dependency scan (`0` vulnerabilities; `resend ^6.51.2` + `sanitize-html ^2.19.0`).
-
-> **Note:** GitHub Dependabot currently reports 5 alerts in **dev-only** tooling (`vitest@^3.2.7` / `tinypool`). `vitest@5.1.2` requires Node `^22.12.0 || ^24.0.0 || >=26.0.0`, while `package.json` declares `"engines": { "node": ">=20" }`.
+5. `npm audit --omit=dev --audit-level=high` — Production dependency scan (`0` vulnerabilities across both production and dev deps: `resend ^6.51.2`, `sanitize-html ^2.19.0`, `vitest ^5.1.2`).
 
 ### B. Daily Marketing Cron (`.github/workflows/marketing-cron.yml`)
 - Runs daily at **`03:00 UTC` (`08:30 AM IST`)** and supports manual **`workflow_dispatch`** (with an optional `force` checkbox).

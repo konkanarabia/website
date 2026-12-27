@@ -132,7 +132,7 @@ Defined centrally in [`lib/motion.ts`](file:///c:/Users/manth/tours-travel-websi
 
 ## 8. Testing Strategy
 
-- Tests reside in `tests/` and execute via Vitest 3 (**12 test files, 118 tests**).
+- Tests reside in `tests/` and execute via Vitest 5 (**12 test files, 118 tests**).
 - Test suites validate:
   - Password comparison, session revocation, and fail-closed `app/actions/*` allowlist (`admin-auth.test.ts`)
   - Marketing HTML SEO parser, SSRF guard, CSV formula-injection & UTF-8 BOM, HMAC OAuth state cookie, readability scorer, Schema.org builders, and daily UTC cron cadence/dedup (`marketing.test.ts`)
