@@ -17,7 +17,7 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   // GA4 hosts per Google's CSP guide (the wildcards don't cover the bare domains).
-  "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://www.google.com https://currency-converter-backend-app-api.vercel.app",
+  "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://www.google.com https://open.er-api.com",
   'frame-src https://www.google.com',
   "media-src 'self' https:",
   "object-src 'none'",

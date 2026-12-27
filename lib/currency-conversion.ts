@@ -2,8 +2,8 @@
  * Currency conversion utilities
  */
 
-// API endpoint for fetching exchange rates
-const EXCHANGE_RATE_API_URL = 'https://currency-converter-backend-app-api.vercel.app/api/exchange-rates';
+// API endpoint for fetching live exchange rates (free, keyless, reliable)
+const EXCHANGE_RATE_API_URL = 'https://open.er-api.com/v6/latest';
 
 // Cache for exchange rates to minimize API calls
 interface ExchangeRateCache {
@@ -16,7 +16,8 @@ interface ExchangeRateCache {
 interface ExchangeRateResponse {
   result: string;
   base_code: string;
-  conversion_rates: Record<string, number>;
+  rates?: Record<string, number>;
+  conversion_rates?: Record<string, number>;
   time_next_update_unix: number;
 }
 
@@ -85,7 +86,7 @@ async function fetchRatesFromAPI(baseCurrency: string = 'USD'): Promise<Record<s
   };
 
   try {
-    const response = await fetch(`${EXCHANGE_RATE_API_URL}?base=${baseCurrency}`);
+    const response = await fetch(`${EXCHANGE_RATE_API_URL}/${encodeURIComponent(baseCurrency)}`);
     
     if (!response.ok) {
       console.warn(`Exchange rate API unavailable (HTTP ${response.status}); using fallback rates.`);
@@ -93,21 +94,22 @@ async function fetchRatesFromAPI(baseCurrency: string = 'USD'): Promise<Record<s
     }
     
     const data: ExchangeRateResponse = await response.json();
+    const rates = data.rates ?? data.conversion_rates;
     
-    if (data.result !== 'success') {
+    if (data.result !== 'success' || !rates) {
       console.warn('Exchange rate API returned unsuccessful result; using fallback rates.');
       return cacheFallback(getFallback());
     }
     
     // Update the cache
     exchangeRateCache = {
-      rates: data.conversion_rates,
+      rates,
       timestamp: Date.now(),
       baseCode: data.base_code,
       nextUpdateTimestamp: data.time_next_update_unix * 1000 // Convert to milliseconds
     };
     
-    return data.conversion_rates;
+    return rates;
   } catch (error) {
     console.warn('Exchange rate API fetch failed; using fallback rates.', error);
     return cacheFallback(getFallback());
