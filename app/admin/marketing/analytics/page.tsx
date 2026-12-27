@@ -87,7 +87,7 @@ export default function AnalyticsGa4Page() {
         </Panel>
       ) : (
         <>
-          <Panel title="GA4 Property ID" subtitle="Numeric Property ID from analytics.google.com → Admin → Property Settings (for G-K09V6901MT)">
+          <Panel title="GA4 Property ID" subtitle="Numeric Property ID from analytics.google.com → Admin → Property Settings (for G-WSDKR6VBTE)">
             <div className="flex flex-wrap gap-3">
               <input
                 id="ga4-property-id"

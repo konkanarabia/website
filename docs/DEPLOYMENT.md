@@ -26,7 +26,7 @@ Configure the following environment variables in your hosting provider's dashboa
 | `GOOGLE_CLIENT_SECRET` | Optional | Google OAuth 2.0 Client Secret (server-only; tokens encrypted at rest via `ADMIN_TOKEN_SECRET`). |
 | `GOOGLE_REDIRECT_URI` | Optional | Exact OAuth callback URL (`https://konkanarabiahospitalitygroup.com/api/admin/marketing/integrations/google/callback`). |
 | `GOOGLE_GSC_SITE_URL` | Optional | Default verified Search Console property URL (overridable in UI). |
-| `GOOGLE_GA4_PROPERTY_ID` | Optional | Numeric GA4 Property ID for `G-K09V6901MT` (overridable in UI). |
+| `GOOGLE_GA4_PROPERTY_ID` | Optional | Numeric GA4 Property ID for `G-WSDKR6VBTE` (currently `571729844`, overridable in UI). |
 | `GOOGLE_PAGESPEED_API_KEY` | Optional | Dedicated PageSpeed Insights API key to avoid anonymous daily quota (`429`). |
 | `CRON_SECRET` | Optional | Bearer secret (16+ chars) guarding `POST /api/admin/marketing/automation/cron`. |
 | `PORTAL_TOKEN_SECRET` | **Yes (Portals)** | 32+ char HMAC secret for Customer, Employee & Partner portals. |
@@ -97,7 +97,7 @@ The repository uses GitHub Actions (`.github/workflows/ci.yml`) to automatically
 - [ ] Test the `/admin/login` flow using `ADMIN_PASSWORD`.
 - [ ] Open `/admin/marketing` and verify Integration Readiness (`MongoDB`, `Gemini AI`, `Google OAuth Credentials`, `Cron Secret`).
 - [ ] Verify `/admin/marketing/search-console` loads connected property `https://konkanarabiahospitalitygroup.com/` without `403`.
-- [ ] Configure numeric `GOOGLE_GA4_PROPERTY_ID` (for `G-K09V6901MT`) in `/admin/marketing/analytics` or Netlify.
+- [x] Configure numeric `GOOGLE_GA4_PROPERTY_ID` (`571729844` for `G-WSDKR6VBTE`) in `/admin/marketing/analytics`.
 - [ ] Submit a test booking on `/pednecar` and `/enquiry` to verify Resend email delivery.
 - [ ] Verify Google Analytics 4 tags fire and Content Security Policy allows required scripts.
 - [ ] Confirm XML sitemap resolves at `/sitemap.xml` and `google-site-verification` meta tag is present in `<head>`.

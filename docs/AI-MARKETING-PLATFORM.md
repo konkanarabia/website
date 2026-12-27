@@ -56,7 +56,7 @@ Optional additions documented in `.env.example`:
 | `GOOGLE_CLIENT_SECRET` | OAuth 2.0 Client Secret (never exposed to browser). |
 | `GOOGLE_REDIRECT_URI` | Exact callback URL: `https://konkanarabiahospitalitygroup.com/api/admin/marketing/integrations/google/callback` (or `http://localhost:3000/...` locally). |
 | `GOOGLE_GSC_SITE_URL` | Verified Search Console property string (e.g. `https://konkanarabiahospitalitygroup.com/` or `sc-domain:...`). UI saves override this default in MongoDB. |
-| `GOOGLE_GA4_PROPERTY_ID` | Numeric GA4 Property ID matching measurement ID `G-K09V6901MT`. Can also be set directly in `/admin/marketing/analytics`. |
+| `GOOGLE_GA4_PROPERTY_ID` | Numeric GA4 Property ID (`571729844`) matching measurement ID `G-WSDKR6VBTE`. Configured in `/admin/marketing/analytics` (MongoDB override). |
 | `GOOGLE_PAGESPEED_API_KEY` | Recommended to avoid anonymous Google PSI daily quota (`429`). |
 | `CRON_SECRET` | Bearer secret (16+ chars) guarding `POST /api/admin/marketing/automation/cron`. |
 
@@ -76,11 +76,12 @@ The site keeps `admin_session` at `SameSite=Strict` in `lib/auth.ts`. Because br
 
 ## Current Production Status (2026-12-27)
 
-- **Live Search Console verification:** `https://konkanarabiahospitalitygroup.com/` verified via HTML meta tag (`metadata.verification.google` in `app/layout.tsx`).
+- **Live Search Console & Sitemap:** `https://konkanarabiahospitalitygroup.com/` verified via HTML meta tag (`metadata.verification.google` in `app/layout.tsx`) and `/sitemap.xml` submitted (`Success`, 67 discovered pages).
 - **Live Google OAuth:** Configured on GCP project `lucky-essence-412617` (`Google Search Console API`, `Google Analytics Data API`, and `PageSpeed Insights API` enabled) and connected with scopes `openid`, `email`, `webmasters.readonly`, `analytics.readonly`, `business.manage`.
+- **Live GA4:** Property `Konkan Arabia Hospitality Group` (`571729844`, Measurement ID `G-WSDKR6VBTE`) connected and syncing in `/admin/marketing/analytics`.
+- **Live PageSpeed Insights & Cron:** `GOOGLE_PAGESPEED_API_KEY` (restricted to PageSpeed Insights API) and `CRON_SECRET` configured; daily GitHub Actions workflow `.github/workflows/marketing-cron.yml` active on default branch `master` (`03:00 UTC` / `08:30 AM IST`).
 - **CSV exports:** All CSV generators (`lib/marketing/security.ts` `toCsv()` and client keyword export) prepend a UTF-8 BOM (`\uFEFF`) so Microsoft Excel preserves `–` and `₹` characters, plus formula-injection escaping (`=`, `+`, `-`, `@`).
 - **Gemini AI fallback chain:** Reuses `lib/gemini-generate.ts` (`gemini-3.5-flash-lite → gemini-3.1-flash-lite → gemini-4-hydrogen` or `GEMINI_MODELS` override).
-- **Optional remaining items:** Enter numeric `GOOGLE_GA4_PROPERTY_ID` in `/admin/marketing/analytics` (or Netlify), add `GOOGLE_PAGESPEED_API_KEY` for dedicated daily Lighthouse quota, and submit `sitemap.xml` inside Google Search Console.
 
 ### Migrating to a Different Google Account Later (No Code Changes)
 1. **Search Console:** Add the new Google email as **Owner** in Settings → Users and permissions (keep the verification meta tag until independently verified).

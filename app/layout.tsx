@@ -82,7 +82,7 @@ export default async function RootLayout({
       <head>
         {/* Google tag (gtag.js) */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-K09V6901MT"
+          src="https://www.googletagmanager.com/gtag/js?id=G-WSDKR6VBTE"
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -90,7 +90,7 @@ export default async function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-K09V6901MT');
+            gtag('config', 'G-WSDKR6VBTE');
           `}
         </Script>
         {/* JSON-LD Organization & WebSite Schemas */}

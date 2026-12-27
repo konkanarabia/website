@@ -50,7 +50,7 @@ export const LEGAL_PAGE_CONTENT: Record<
         id: 'cookies-and-preferences',
         heading: 'Session Cookies, Localization & Analytics',
         paragraphs: [
-          'Authenticated portal routes use strictly necessary HTTP-only session cookies, while browser storage preserves language and currency preferences. Basic page telemetry and configured Google Analytics (G-K09V6901MT) help monitor site reliability and may be controlled through browser settings.',
+          'Authenticated portal routes use strictly necessary HTTP-only session cookies, while browser storage preserves language and currency preferences. Basic page telemetry and configured Google Analytics (G-WSDKR6VBTE) help monitor site reliability and may be controlled through browser settings.',
         ],
       },
     ],
