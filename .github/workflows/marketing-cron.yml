@@ -1,0 +1,50 @@
+name: Marketing Automation Cron
+
+on:
+  schedule:
+    # Runs daily at 03:00 UTC (08:30 AM IST). The API skips jobs not due today.
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Run all enabled jobs even if not scheduled for today'
+        required: false
+        default: false
+        type: boolean
+
+permissions: {}
+
+concurrency:
+  group: marketing-automation-cron
+  cancel-in-progress: false
+
+jobs:
+  trigger:
+    name: Trigger due marketing automation jobs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call POST /api/admin/marketing/automation/cron
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          FORCE_RUN: ${{ github.event.inputs.force || 'false' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::Missing repository secret CRON_SECRET. Add it under Settings > Secrets and variables > Actions matching the Netlify CRON_SECRET value."
+            exit 1
+          fi
+          URL="https://konkanarabiahospitalitygroup.com/api/admin/marketing/automation/cron"
+          if [ "$FORCE_RUN" = "true" ]; then
+            URL="${URL}?force=1"
+          fi
+          HTTP_STATUS=$(curl -sS -o /tmp/cron-response.json -w "%{http_code}" \
+            -X POST \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "Content-Type: application/json" \
+            "$URL")
+          cat /tmp/cron-response.json
+          echo ""
+          if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+            echo "::error::Cron endpoint returned HTTP ${HTTP_STATUS}"
+            exit 1
+          fi

@@ -19,6 +19,7 @@ import {
 } from '@/lib/marketing/security';
 import { DEFAULT_OFFICES } from '@/lib/marketing/constants';
 import { signOAuthStateCookie, verifyOAuthStateCookie } from '@/lib/marketing/google';
+import { isCronJobDue } from '@/lib/marketing/automation';
 
 describe('AI Marketing SEO HTML parser', () => {
   it('extracts title, meta, canonical, OG tags, headings, alt text, links, and JSON-LD', () => {
@@ -166,5 +167,34 @@ describe('Blog readability & Schema.org builders', () => {
       }).priceCurrency,
     ).toBe('INR');
     expect(buildBreadcrumbSchema([{ name: 'Home', url: '/' }]).itemListElement).toHaveLength(1);
+  });
+
+  it('evaluates daily UTC cron cadence and skips same-day duplicate runs', () => {
+    // 2026-12-28 is a Monday; 2027-01-01 is a Friday (1st of month).
+    const monday = new Date('2026-12-28T03:00:00Z');
+    const tuesday = new Date('2026-12-29T03:00:00Z');
+    const wednesday = new Date('2026-12-30T03:00:00Z');
+    const firstOfMonth = new Date('2027-01-01T03:00:00Z');
+
+    // Daily job
+    expect(isCronJobDue('0 6 * * *', null, monday).due).toBe(true);
+    expect(isCronJobDue('0 6 * * *', new Date('2026-12-28T01:00:00Z'), monday).due).toBe(false);
+    expect(isCronJobDue('0 6 * * *', monday, tuesday).due).toBe(true);
+
+    // Weekly Monday job & Wednesday job
+    expect(isCronJobDue('0 9 * * 1', null, monday).due).toBe(true);
+    expect(isCronJobDue('0 9 * * 1', null, tuesday).due).toBe(false);
+    expect(isCronJobDue('0 7 * * 3', null, wednesday).due).toBe(true);
+    expect(isCronJobDue('0 7 * * 3', null, monday).due).toBe(false);
+
+    // Monthly 1st job
+    expect(isCronJobDue('0 9 1 * *', null, firstOfMonth).due).toBe(true);
+    expect(isCronJobDue('0 9 1 * *', null, monday).due).toBe(false);
+
+    // Sunday = 7 alias and ranges/lists
+    const sunday = new Date('2026-12-27T03:00:00Z');
+    expect(isCronJobDue('0 9 * * 7', null, sunday).due).toBe(true);
+    expect(isCronJobDue('0 9 * * 1-5', null, monday).due).toBe(true);
+    expect(isCronJobDue('0 9 * * 1-5', null, sunday).due).toBe(false);
   });
 });

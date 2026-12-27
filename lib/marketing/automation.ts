@@ -70,6 +70,99 @@ export async function ensureDefaultAutomationJobs() {
   );
 }
 
+function matchesCronField(
+  field: string,
+  value: number,
+  min: number,
+  max: number,
+  normalize?: (n: number) => number,
+): boolean {
+  const trimmed = field.trim();
+  if (trimmed === '*') return true;
+  const parts = trimmed.split(',');
+  for (const part of parts) {
+    const [rangePart, stepPart] = part.split('/');
+    const step = stepPart ? Number.parseInt(stepPart, 10) : 1;
+    if (!Number.isFinite(step) || step <= 0) return false;
+
+    let start = min;
+    let end = max;
+    if (rangePart !== '*') {
+      if (rangePart.includes('-')) {
+        const [a, b] = rangePart.split('-').map((n) => Number.parseInt(n, 10));
+        if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
+        start = normalize ? normalize(a) : a;
+        end = normalize ? normalize(b) : b;
+      } else {
+        const exact = Number.parseInt(rangePart, 10);
+        if (!Number.isFinite(exact)) return false;
+        const normalized = normalize ? normalize(exact) : exact;
+        if (!stepPart) {
+          if (normalized === value) return true;
+          continue;
+        }
+        start = normalized;
+        end = max;
+      }
+    }
+    if (value >= start && value <= end && (value - start) % step === 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Evaluates whether a 5-field cron job is due for a daily UTC trigger.
+ * Hour/minute are ignored because the external scheduler invokes the endpoint once per day.
+ * Prevents duplicate runs on the same UTC calendar date unless force-overridden by caller.
+ */
+export function isCronJobDue(
+  cronSchedule: string,
+  lastRunAt?: Date | string | null,
+  now: Date = new Date(),
+): { due: boolean; reason: string } {
+  if (lastRunAt) {
+    const last = lastRunAt instanceof Date ? lastRunAt : new Date(lastRunAt);
+    if (!Number.isNaN(last.getTime())) {
+      const sameUtcDay =
+        last.getUTCFullYear() === now.getUTCFullYear() &&
+        last.getUTCMonth() === now.getUTCMonth() &&
+        last.getUTCDate() === now.getUTCDate();
+      if (sameUtcDay) {
+        return { due: false, reason: 'Already ran today (UTC).' };
+      }
+    }
+  }
+
+  const fields = cronSchedule.trim().split(/\s+/);
+  if (fields.length !== 5) {
+    return { due: true, reason: 'Non-standard cron expression; running.' };
+  }
+
+  const [, , domField, monthField, dowField] = fields;
+  const dom = now.getUTCDate();
+  const month = now.getUTCMonth() + 1;
+  const dow = now.getUTCDay();
+
+  const monthOk = matchesCronField(monthField, month, 1, 12);
+  if (!monthOk) {
+    return { due: false, reason: `Month ${month} (UTC) does not match "${cronSchedule}".` };
+  }
+
+  const domWild = domField.trim() === '*';
+  const dowWild = dowField.trim() === '*';
+  const domOk = matchesCronField(domField, dom, 1, 31);
+  const dowOk = matchesCronField(dowField, dow, 0, 6, (n) => (n === 7 ? 0 : n));
+
+  const dayOk = !domWild && !dowWild ? domOk || dowOk : domOk && dowOk;
+  if (!dayOk) {
+    return { due: false, reason: `Schedule "${cronSchedule}" is not due today (UTC).` };
+  }
+
+  return { due: true, reason: `Schedule "${cronSchedule}" is due today (UTC).` };
+}
+
 const offerDraftSchema = z.object({
   title: z.string(),
   shortTagline: z.string(),
