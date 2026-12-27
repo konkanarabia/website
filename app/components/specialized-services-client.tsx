@@ -106,9 +106,9 @@ export default function SpecializedServicesClient({
                     </motion.div>
 
                     <div className="absolute bottom-6 left-8 right-8">
-                      <h4 className="text-amber-400 font-bold text-xs mb-2 uppercase tracking-[0.15em]">
+                      <p className="text-amber-400 font-bold text-xs mb-2 uppercase tracking-[0.15em]">
                         <TranslatedText text={service.title} />
-                      </h4>
+                      </p>
                       <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 leading-tight">
                         <TranslatedText text={service.name} />
                       </h3>

@@ -55,7 +55,7 @@ To provide rich search snippets and entity understanding for search engines, str
 - **Zero Layout Shift:** Image dimensions and hero elements reserve explicit spatial aspect ratios.
 - **Font Optimization:** Next.js font loader (`next/font/google`) automatically self-hosts `Playfair Display` and `Inter`, preventing render-blocking external Google Fonts roundtrips.
 - **Micro-Interactions:** Animations run on GPU-accelerated CSS properties (`transform`, `opacity`) via Framer Motion, avoiding expensive layout reflows during scroll.
-- **Live Mobile Baseline (2026-12-27):** PageSpeed Insights (`GOOGLE_PAGESPEED_API_KEY`) recorded `Performance 68 · Accessibility 89 · Best Practices 96 · SEO 100` (`FCP 1.1 s`, `CLS 0`, `TTFB 980 ms`, `Speed Index 7.0 s`, `LCP 70.0 s` — hero LCP asset/animation identified as a future optimization target).
+- **Live Mobile PageSpeed (2026-12-27):** After compressing 30 `public/` images (`-46.66 MB`) and optimizing Hero `sizes`/`LCP`, mobile PageSpeed improved from `68` (`LCP 70.0 s`) to **`Performance 95 · Accessibility 89 · Best Practices 96 · SEO 100`** (`LCP 1.9 s`, `FCP 1.1 s`, `CLS 0`, `TTFB 980 ms`, `Speed Index 5.0 s`).
 
 ---
 

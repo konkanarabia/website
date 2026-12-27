@@ -21,7 +21,7 @@ import type {
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'KonkanArabia Hospitality & Holiday Group | Luxury Tours, Goa Taxi & Travel',
+    absolute: 'KonkanArabia Hospitality & Holidays | Coastal Luxury',
   },
   description: 'Premier hospitality and travel management in India and UAE. Curated Dubai luxury holidays, PedneCar Goa tourist taxi rentals, visa processing, resort bookings, and coastal restaurant franchises.',
   alternates: {

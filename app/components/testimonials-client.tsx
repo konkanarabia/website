@@ -81,9 +81,9 @@ export default function TestimonialsClient({
                     {rev.userName.charAt(0)}
                   </motion.div>
                   <div>
-                    <h4 className="text-slate-900 font-bold text-sm">
+                    <h3 className="text-slate-900 font-bold text-sm">
                       {rev.userName}
-                    </h4>
+                    </h3>
                     <p className="text-[#00558a] text-[10px] font-bold uppercase tracking-widest">
                       <TranslatedText text="Explored" /> <TranslatedText text={rev.destinationName || 'a hidden gem'} />
                     </p>

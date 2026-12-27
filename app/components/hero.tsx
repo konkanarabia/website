@@ -82,7 +82,7 @@ export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
   const activeSlide = heroSlides[activeIndex] ?? heroSlides[0];
 
   return (
-    <section className="relative h-[480px] sm:h-[530px] md:h-[620px] lg:h-[600px] overflow-hidden bg-[#002238]">
+    <section className="relative h-[480px] sm:h-[530px] md:h-[620px] lg:h-[520px] xl:h-[560px] overflow-hidden bg-[#002238]">
       <Swiper
         ref={swiperRef}
         modules={[Navigation, Pagination, Autoplay, EffectFade]}
@@ -101,7 +101,7 @@ export default function Hero({ slides }: { slides?: HeroSlideData[] } = {}) {
       >
         {heroSlides.map((slide, sIdx) => {
           const isActive = sIdx === activeIndex;
-          const HeadlineTag = isActive ? 'h1' : 'h2';
+          const HeadlineTag = sIdx === 0 ? 'h1' : 'h2';
 
           if (slide.isBanner) {
             return (

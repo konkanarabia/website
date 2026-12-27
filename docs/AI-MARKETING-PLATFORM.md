@@ -79,10 +79,10 @@ The site keeps `admin_session` at `SameSite=Strict` in `lib/auth.ts`. Because br
 - **Live Search Console & Sitemap:** `https://konkanarabiahospitalitygroup.com/` verified via HTML meta tag (`metadata.verification.google` in `app/layout.tsx`) and `/sitemap.xml` submitted (`Success`, 67 discovered pages).
 - **Live Google OAuth:** Configured on GCP project `lucky-essence-412617` (`Google Search Console API`, `Google Analytics Data API`, and `PageSpeed Insights API` enabled) and connected with scopes `openid`, `email`, `webmasters.readonly`, `analytics.readonly`, `business.manage`.
 - **Live GA4:** Property `Konkan Arabia Hospitality Group` (`571729844`, Measurement ID `G-WSDKR6VBTE`) connected and syncing in `/admin/marketing/analytics` (under `manthan.ank46@gmail.com` → `manthanank` account).
-- **Live PageSpeed Insights:** `GOOGLE_PAGESPEED_API_KEY` (restricted strictly to PageSpeed Insights API, Application restrictions `None`) verified live with HTTP `201` in 17s (no `429` quota limit). Dec 27 baseline mobile scores: `Performance 68 · Accessibility 89 · Best Practices 96 · SEO 100`.
+- **Live PageSpeed Insights:** `GOOGLE_PAGESPEED_API_KEY` (restricted strictly to PageSpeed Insights API, Application restrictions `None`) verified live with HTTP `201` (no `429` quota limit). Dec 27 mobile scores after `-46.66 MB` image + Hero LCP optimization: **`Performance 95 · Accessibility 89 · Best Practices 96 · SEO 100`** (`LCP 1.9 s`, `CLS 0`, `FCP 1.1 s`).
+- **Production & dev `npm audit` / Dependabot:** `0` vulnerabilities across all dependencies (`resend ^6.51.2`, `sanitize-html ^2.19.0`, `vitest ^5.1.2`).
 - **CSV exports:** All CSV generators (`lib/marketing/security.ts` `toCsv()` and client keyword export) prepend a UTF-8 BOM (`\uFEFF`) so Microsoft Excel preserves `–` and `₹` characters, plus formula-injection escaping (`=`, `+`, `-`, `@`).
 - **Gemini AI fallback chain:** Reuses `lib/gemini-generate.ts` (`gemini-3.5-flash-lite → gemini-3.1-flash-lite → gemini-4-hydrogen` or `GEMINI_MODELS` override).
-- **Production `npm audit`:** `0` vulnerabilities (after upgrading `resend ^6.51.2`, `sanitize-html ^2.19.0`, and removing orphaned `@react-email/render`).
 
 ### Automation Cron & Schedule Cadence
 - **Workflow:** `.github/workflows/marketing-cron.yml` triggers daily at **`03:00 UTC` (`08:30 AM IST`)** on default branch **`master`** (with manual `workflow_dispatch` + optional `force` checkbox).

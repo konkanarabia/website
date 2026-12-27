@@ -9,7 +9,7 @@ import { getSiteContentSection } from "@/lib/site-content";
 import type { AboutPageContentData } from "@/lib/site-content-defaults";
 
 export const metadata: Metadata = {
-  title: 'About Us — Connecting Konkan with Arabian Hospitality',
+  title: 'About Us — Konkan & Arabian Hospitality',
   description: 'Learn about the story of KonkanArabia. We bridge the unique cultures of Indias Konkan coast and the visionary hospitality of Dubai to create exceptional travel experiences.',
   keywords: 'KonkanArabia story, about us, Konkan hospitality, Dubai travel management, cultural bridge',
   alternates: { canonical: '/about' },
@@ -77,9 +77,9 @@ export default async function AboutPage() {
                         <Anchor className="w-6 h-6" />
                     </div>
                     <div>
-                        <h4 className="font-bold text-slate-900 text-xl mb-2 font-serif">
+                        <h3 className="font-bold text-slate-900 text-xl mb-2 font-serif">
                           <TranslatedText text={about.konkanTitle} />
-                        </h4>
+                        </h3>
                         <p className="text-slate-600">
                           <TranslatedText text={about.konkanDescription} />
                         </p>
@@ -91,9 +91,9 @@ export default async function AboutPage() {
                         <Globe className="w-6 h-6" />
                     </div>
                     <div>
-                        <h4 className="font-bold text-slate-900 text-xl mb-2 font-serif">
+                        <h3 className="font-bold text-slate-900 text-xl mb-2 font-serif">
                           <TranslatedText text={about.arabianTitle} />
-                        </h4>
+                        </h3>
                         <p className="text-slate-600">
                           <TranslatedText text={about.arabianDescription} />
                         </p>
@@ -286,9 +286,9 @@ export default async function AboutPage() {
                 <div className="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-[#0066a1] mb-8 group-hover:bg-[#0066a1] group-hover:text-white transition-all duration-500 shadow-inner">
                   <item.icon className="h-8 w-8" />
                 </div>
-                <h4 className="text-2xl font-serif font-bold text-slate-900 mb-4">
+                <h3 className="text-2xl font-serif font-bold text-slate-900 mb-4">
                   <TranslatedText text={item.title} />
-                </h4>
+                </h3>
                 <p className="text-slate-500 leading-relaxed font-light text-lg">
                   <TranslatedText text={item.desc} />
                 </p>

@@ -1,6 +1,6 @@
 # KonkanArabia — Luxury Tours, Travel & Hospitality
 
-The official production web platform for **KonkanArabia Hospitality & Holiday Group (OPC) Private Limited** — delivering curated domestic and international tour packages, Goa tourist taxi rentals, PedneCar fleet operations, bespoke Dubai itineraries, and hospitality franchising across the Konkan coast and Arabian Gulf.
+The official production web platform for **KonkanArabia Hospitality & Holiday Management Private Limited** — delivering curated domestic and international tour packages, Goa tourist taxi rentals, PedneCar fleet operations, bespoke Dubai itineraries, and hospitality franchising across the Konkan coast and Arabian Gulf.
 
 ![KonkanArabia Brand](public/logo/KonkanArabia-New-Logo.webp)
 
@@ -153,4 +153,4 @@ Explore detailed technical guides in the [`docs/`](file:///c:/Users/manth/tours-
 
 ## License
 
-[MIT](LICENSE) © 2026 KonkanArabia Hospitality & Holiday Group (OPC) Private Limited.
+[MIT](LICENSE) © 2026 KonkanArabia Hospitality & Holiday Management Private Limited.
