@@ -27,6 +27,13 @@ interface SocialPostItem {
 }
 
 const ALL_PLATFORMS = ['instagram', 'facebook', 'linkedin', 'x', 'whatsapp'] as const;
+const PLATFORM_LABELS: Record<(typeof ALL_PLATFORMS)[number], string> = {
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+  linkedin: 'LinkedIn',
+  x: 'X',
+  whatsapp: 'WhatsApp',
+};
 
 export default function SocialMediaPage() {
   const [items, setItems] = useState<SocialPostItem[]>([]);
@@ -157,13 +164,13 @@ export default function SocialMediaPage() {
                 key={p}
                 type="button"
                 onClick={() => togglePlatform(p)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold border capitalize transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                   selectedPlatforms.includes(p)
                     ? 'bg-[#A7451F] text-white border-[#A7451F]'
                     : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300'
                 }`}
               >
-                {p === 'x' ? 'X' : p}
+                {PLATFORM_LABELS[p]}
               </button>
             ))}
           </div>

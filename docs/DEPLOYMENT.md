@@ -89,8 +89,6 @@ The repository uses GitHub Actions (`.github/workflows/ci.yml`) to automatically
 4. `npm run build` — Prerendering with isolated placeholder secrets.
 5. `npm audit --omit=dev --audit-level=high` — Dependency vulnerability scan.
 
-> **Known CI Advisory Note (Dec 2026):** `Type check, lint, test, build` passes on `master`, while `npm audit` flags newly published upstream advisories in `domutils <=4.0.2` (High, via `resend@4.x` / `sanitize-html`), `sanitize-html <2.18.2` (Moderate), and `postcss-selector-parser <=6.1.5` (Moderate). Resolving `domutils` cleanly requires checking `resend@6.x` compatibility or targeted overrides.
-
 ---
 
 ## 6. Post-Deployment Checklist

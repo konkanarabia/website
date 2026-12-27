@@ -309,6 +309,9 @@ export default function DailyOffersPage() {
       <Panel>
         <div className="flex flex-wrap items-center gap-3">
           <input
+            id="offers-search"
+            name="offers-search"
+            aria-label="Search offers"
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -316,6 +319,9 @@ export default function DailyOffersPage() {
             className={`${inputCls} max-w-xs`}
           />
           <select
+            id="offers-status-filter"
+            name="offers-status-filter"
+            aria-label="Filter offers by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className={`${inputCls} max-w-[170px]`}
