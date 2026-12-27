@@ -40,6 +40,9 @@ export const metadata = {
   alternates: {
     canonical: '/',
   },
+  verification: {
+    google: 'zmRCTZeoaoB35mr_iFxj_ATGM38-FJwW60maDSnzz1o',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
