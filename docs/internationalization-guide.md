@@ -191,6 +191,11 @@ function MyComponent() {
 
 5. **Testing**: Test your internationalization implementation with different locales and currencies to ensure it works correctly.
 
+## Resilient Exchange-Rate Fallback
+
+- `lib/currency-conversion.ts` caches fallback rates (`INR`, `AED`, `USD`, `EUR`, `GBP`) with a **10-minute backoff** whenever the upstream exchange-rate API returns non-2xx (e.g. HTTP `429`/`500`) or fails, logging `console.warn` instead of throwing an uncaught error overlay.
+- `components/exchange-rates-initializer.tsx` skips prefetching on `/admin/marketing/*` routes where live consumer currency conversion is not used.
+
 ## Examples
 
 ### Hotel Listing with Internationalization

@@ -27,7 +27,8 @@ The platform is built on **Next.js 16 App Router** and **React 19**, combining S
     [ Client Motion Layer ]                ▼
     ├─ Framer Motion 12            [ Database & External APIs ]
     ├─ layoutId Pill Indicators    ├─ MongoDB / Mongoose
-    └─ I18nProvider Context        ├─ Google Gemini 2.0 API
+    └─ I18nProvider Context        ├─ Google Gemini API (fallback chain)
+                                   ├─ Google OAuth (GSC / GA4 / PSI)
                                    ├─ Resend Email API
                                    └─ Cloudinary Media CDN
 ```
@@ -118,11 +119,22 @@ Defined centrally in [`lib/motion.ts`](file:///c:/Users/manth/tours-travel-websi
 
 ---
 
-## 7. Testing Strategy
+## 7. AI SEO & Digital Marketing Subsystem (`/admin/marketing`)
 
-- Tests reside in `tests/` and execute via Vitest 3.
+- Lives inside `app/admin/marketing/*` (17 UI modules), `app/api/admin/marketing/*` (40 REST handlers), `components/marketing/*`, `lib/marketing/*`, and `lib/models/marketing/*` (15 isolated `marketing_*` collections).
+- Strictly **draft-only**: never mutates public pages or live SEO metadata automatically; approved outputs export as UTF-8 BOM CSV, JSON, Markdown, or copyable JSON-LD snippets.
+- Google OAuth callback preserves `admin_session` at `SameSite=Strict` by binding an HMAC-signed `SameSite=Lax` HttpOnly state cookie (`ka_mkt_google_oauth_state`) to the live MongoDB `AdminSession` `sidHash`, encrypting tokens at rest with AES-256-GCM, and returning a `200 OK` same-origin HTML bounce.
+- Sync errors on connected GSC/GA4 integrations return HTTP `200` with `syncError` so configuration & disconnect controls remain accessible.
+- See [`docs/AI-MARKETING-PLATFORM.md`](file:///c:/Users/manth/tours-travel-website/docs/AI-MARKETING-PLATFORM.md) for full details.
+
+---
+
+## 8. Testing Strategy
+
+- Tests reside in `tests/` and execute via Vitest 3 (**12 test files, 117 tests**).
 - Test suites validate:
-  - Password comparison and timing safety (`admin-auth.test.ts`)
+  - Password comparison, session revocation, and fail-closed `app/actions/*` allowlist (`admin-auth.test.ts`)
+  - Marketing HTML SEO parser, SSRF guard, CSV formula-injection & UTF-8 BOM, HMAC OAuth state cookie, readability scorer, and Schema.org builders (`marketing.test.ts`)
   - Form validation schemas (`validations.test.ts`)
   - HTML sanitization against XSS payloads (`sanitize.test.ts`)
   - AI spam classification heuristics (`spam-agent.test.ts`)

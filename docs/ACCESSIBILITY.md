@@ -57,3 +57,11 @@ Animations and interactive motions strictly adhere to the operating system's `pr
   - Body Slate (`#334155` / `#1e293b`): > 9:1 ratio.
   - Amber Accent CTA (`#d97706`): Used with high-contrast text or as clear visual borders.
 - **Fluid Typography:** Typography is scaled with relative units (`rem`), allowing users to zoom or configure browser font scaling up to 200% without horizontal overflow or clipped text.
+
+---
+
+## 5. AI Marketing Workspace (`/admin/marketing`)
+
+- **Form Labeling:** Explicit `id`, `name`, `htmlFor`, and `aria-label` associations across Search Console, Analytics, Calendar, SEO Audit, Schema, and Settings inputs.
+- **SVG Chart Semantics:** All custom charts (`components/marketing/Charts.tsx`) expose `role="img"`, descriptive `aria-label` attributes, and `<title>` tooltips.
+- **Theme & Control Contrast:** Light/dark theme toggle includes dynamic `aria-label`, crisp focus rings, and non-wrapping status pills to prevent clipping at mobile and laptop widths.

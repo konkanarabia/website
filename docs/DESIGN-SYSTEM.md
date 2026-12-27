@@ -59,3 +59,13 @@ Two layered shadow systems derived from slate undertones:
 5. **Featured Destinations & Vehicle Rentals:** Staggered card reveals (`inView`), image hover zooms, and micro-interactive buttons.
 6. **Certificate & Credentials Showcase:** Animated modal popups and multi-page credential carousels.
 7. **Testimonials:** Verified traveler reviews with staggered reveals and rating star animations.
+
+---
+
+## 5. AI Marketing SaaS Workspace (`/admin/marketing`)
+
+Isolated inside `components/marketing/MarketingShell.tsx` so public styles and theme state stay untouched:
+- **Brand Palette:** Laterite Konkan terracotta (`#A7451F`) primary paired with Arabian brass gold (`#B1843E` / dark-mode `#D1A054`) on neutral slate surfaces.
+- **Light & Dark Themes:** Scoped toggle persisted in `localStorage` (`ka_mkt_theme`), keeping high contrast across cards, tables, selects, and code blocks.
+- **Charts & UI Kit:** Zero-dependency responsive SVG charts (`BarChartSvg`, `AreaTrendSvg`, `ScoreGauge` in `components/marketing/Charts.tsx`), `KpiCard`, `Panel`, `StatusBadge`, `SeverityBadge`, `SetupBanner`, and `EmptyState`.
+- **Responsive Shell:** Grouped 5-section sidebar covering all 17 modules with mobile drawer, sticky header (`← Website Admin`, `Live Site ↗`, `Draft-Only Safety Mode` badge, theme toggle).

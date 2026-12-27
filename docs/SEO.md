@@ -12,6 +12,7 @@ Metadata is defined using the Next.js Metadata API in `app/layout.tsx` and exten
 - **Title Template:** `%s | KonkanArabia Hospitality Group` ensures unique, brand-aligned page titles across all domestic and international tour pages.
 - **OpenGraph & Twitter Cards:** Complete metadata including `og:image`, `og:type="website"`, and `twitter:card="summary_large_image"`.
 - **Favicons & Manifest:** Full PWA iconography set in `public/` (`favicon.ico`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `site.webmanifest`).
+- **Search Console Verification:** Public HTML verification meta tag configured via `metadata.verification.google` in [`app/layout.tsx`](file:///c:/Users/manth/tours-travel-website/app/layout.tsx#L43-L45) for the verified URL-prefix property `https://konkanarabiahospitalitygroup.com/`.
 
 ---
 
@@ -54,3 +55,11 @@ To provide rich search snippets and entity understanding for search engines, str
 - **Zero Layout Shift:** Image dimensions and hero elements reserve explicit spatial aspect ratios.
 - **Font Optimization:** Next.js font loader (`next/font/google`) automatically self-hosts `Playfair Display` and `Inter`, preventing render-blocking external Google Fonts roundtrips.
 - **Micro-Interactions:** Animations run on GPU-accelerated CSS properties (`transform`, `opacity`) via Framer Motion, avoiding expensive layout reflows during scroll.
+
+---
+
+## 5. Admin SEO & Marketing Suite (`/admin/marketing`)
+
+- **Read-only live SEO audits:** Crawls `robots.txt`, `sitemap.xml` (**67 live URLs** verified), titles/duplicates, meta descriptions/duplicates, canonicals, heading hierarchy, missing alt text, broken links, and JSON-LD types (`/admin/marketing/seo-audit`).
+- **Draft-only workflow:** Findings appear in `/admin/marketing/seo-optimization` with Gemini-drafted title/meta/HTML fixes, approval status, and Excel-ready UTF-8 BOM CSV/Markdown exports.
+- **Live integrations & generators:** Connected Google Search Console (`https://konkanarabiahospitalitygroup.com/`), GA4 readiness, PageSpeed Insights runner, Local SEO NAP checker & GBP checklist, Schema Markup Generator (`/admin/marketing/schema`), Keyword Research, and Competitor Analysis. See [`docs/AI-MARKETING-PLATFORM.md`](file:///c:/Users/manth/tours-travel-website/docs/AI-MARKETING-PLATFORM.md).

@@ -14,7 +14,7 @@ The official production web platform for **KonkanArabia Hospitality & Holiday Gr
 | **Motion** | Framer Motion 12 (custom springs, easing curves, `layoutId` pill indicators, staggered entrances) |
 | **UI Primitives** | Radix UI, Lucide React, Embla Carousel, TipTap Rich Text |
 | **Database & ODM** | MongoDB, Mongoose 9 |
-| **AI & Automation** | Google Gemini 2.0 API (Aura travel concierge, AI spam quarantine, itinerary generation) |
+| **AI & Automation** | Google Gemini API (Aura travel concierge, AI spam quarantine, `/admin/marketing` SEO/content suite; configurable fallback chain via `GEMINI_MODELS`) |
 | **Communications** | Resend (transactional email, booking enquiries, franchise leads) |
 | **Media & Storage** | Cloudinary (responsive tourism imagery) |
 | **Testing** | Vitest 3, TypeScript strict typecheck (`tsc --noEmit`), ESLint 9 |
@@ -26,7 +26,7 @@ The official production web platform for **KonkanArabia Hospitality & Holiday Gr
 
 - Node.js >= 20 (`.nvmrc` targets Node 22)
 - MongoDB instance (local or MongoDB Atlas)
-- Optional API keys: Google Gemini AI, Resend, Cloudinary (see `.env.example`)
+- Optional API keys: Google Gemini AI, Resend, Cloudinary, Google OAuth (Search Console / GA4), PageSpeed Insights, `CRON_SECRET` (see `.env.example`)
 
 ### Installation
 
@@ -59,7 +59,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `npm run start` | `next start` | Launch production server |
 | `npm run typecheck` | `tsc --noEmit` | Strict TypeScript compilation check |
 | `npm run lint` | `eslint .` | Lint source code with ESLint 9 |
-| `npm test` | `vitest run` | Execute test suite (88 unit and integration tests) |
+| `npm test` | `vitest run` | Execute test suite (12 files, 117 unit and integration tests) |
 
 ## Project Structure
 
@@ -72,28 +72,29 @@ tours-travel-website/
 ├─ app/
 │  ├─ (routes)/            Public pages (about, destinations, pednecar, vehicles, etc.)
 │  ├─ actions/             Next.js Server Actions (auth, destinations, enquiries, spam)
-│  ├─ admin/               Protected management dashboard with session tokens
-│  ├─ api/                 REST endpoints (contact, enquiry, franchise-enquiry)
+│  ├─ admin/               Protected management dashboard + `/admin/marketing` (17 modules)
+│  ├─ api/                 REST endpoints (forms, portals, `/api/admin/marketing/*`)
 │  ├─ components/          Motion sections, hero, header, marquee, skills showcase
 │  ├─ globals.css          Design tokens, CSS layered shadows, ticker animations
-│  ├─ layout.tsx           Root layout with I18nProvider, headers, and metadata
+│  ├─ layout.tsx           Root layout with I18nProvider, headers, GSC verification & metadata
 │  ├─ page.tsx             Home page composing interactive sections
 │  ├─ robots.ts            Search engine crawler rules
-│  └─ sitemap.ts           Dynamic XML sitemap generator
-├─ components/             Reusable UI primitives (Radix wrappers, badges, buttons)
+│  └─ sitemap.ts           Dynamic XML sitemap generator (67 URLs live)
+├─ components/             Reusable UI primitives + `components/marketing/` (shell, UI, SVG charts)
 ├─ docs/                   Technical specifications and architectural documentation
 ├─ hooks/                  Custom React hooks (useCurrency, useLocale, useTheme)
 ├─ lib/
 │  ├─ ai-spam-agent.ts     Gemini-powered spam assessment agent
 │  ├─ antispam.ts          Deterministic heuristic spam filters and quarantine pipeline
 │  ├─ auth.ts              Constant-time password comparison and session verification
-│  ├─ currency-conversion  Multi-currency calculation and exchange rates
-│  ├─ models/              Mongoose schemas (Destination, Enquiry, Vehicle, Session)
+│  ├─ currency-conversion  Multi-currency calculation & resilient 10m fallback cache
+│  ├─ marketing/           SEO crawler, HTML parser, Gemini helpers, Google OAuth/GSC/GA4, automation
+│  ├─ models/              Mongoose schemas (+ `models/marketing/` 15 isolated `marketing_*` collections)
 │  ├─ mongodb.ts           Cached connection manager for MongoDB
 │  ├─ motion.ts            Unified motion language (ease, spring, stagger, maskWord)
 │  └─ rate-limit.ts        IP-based rate limiting for forms and authentication
 ├─ public/                 Branding, certificates, destination photos, vehicle assets
-├─ tests/                  Vitest test suites for auth, spam agent, sanitize, sitemaps
+├─ tests/                  Vitest suites (auth, spam agent, sanitize, sitemaps, `marketing.test.ts`)
 ├─ next.config.mjs         Content Security Policy, caching headers, redirects
 └─ proxy.ts                Edge proxy middleware guarding admin routes and rate limits
 ```
@@ -125,14 +126,22 @@ Interactive showcase highlighting the organization's core business strengths:
 
 ### 6. Enterprise Admin Security
 - Constant-time password validation preventing timing attacks.
-- HMAC-signed 12-hour session cookies with server-side database revocation.
+- HMAC-signed 12-hour `SameSite=Strict` session cookies with server-side MongoDB revocation (`AdminSession`).
 - Edge rate-limiting protecting contact endpoints and administrative logins.
+
+### 7. AI SEO & Digital Marketing Suite (`/admin/marketing`)
+Integrated, **draft-only** growth & SEO workbench with zero automatic edits to the public website:
+- **17 modules:** Overview, Daily Offers, AI SEO Optimisation, Website SEO Audit (read-only crawler), Keyword Research, AI Blog Generator, Content Calendar, Social Media Studio, Google Search Console, Google Analytics 4, PageSpeed Insights, Local SEO, Schema Markup Generator, Competitor Analysis, Marketing Reports, Automation (`CRON_SECRET`), and Admin Settings.
+- **15 isolated MongoDB collections** (`marketing_*`) and **40 secured REST endpoints** (`/api/admin/marketing/*`).
+- **Google OAuth 2.0:** Tokens encrypted at rest (AES-256-GCM); cross-site callback uses an HMAC-signed `SameSite=Lax` state cookie bound to the live MongoDB `AdminSession` hash so `admin_session` stays `SameSite=Strict`.
+- **Exports:** UTF-8 BOM CSV (Excel-safe), JSON, Markdown, and copy-ready JSON-LD / WhatsApp / social snippets.
 
 ## Documentation
 
 Explore detailed technical guides in the [`docs/`](file:///c:/Users/manth/tours-travel-website/docs) directory:
 
-- [Architecture Guide](file:///c:/Users/manth/tours-travel-website/docs/ARCHITECTURE.md) — Application design, server actions, and security perimeter
+- [AI Marketing & SEO Platform](file:///c:/Users/manth/tours-travel-website/docs/AI-MARKETING-PLATFORM.md) — 17 `/admin/marketing` modules, Google OAuth setup, migration guide, security checklist
+- [Architecture Guide](file:///c:/Users/manth/tours-travel-website/docs/ARCHITECTURE.md) — Application design, server actions, marketing subsystem, and security perimeter
 - [Design System & Motion](file:///c:/Users/manth/tours-travel-website/docs/DESIGN-SYSTEM.md) — Visual tokens, layered elevation, and animation curves
 - [Deployment Guide](file:///c:/Users/manth/tours-travel-website/docs/DEPLOYMENT.md) — Netlify deployment, environment setup, and CI/CD
 - [SEO & Security](file:///c:/Users/manth/tours-travel-website/docs/SEO.md) — Dynamic metadata, JSON-LD schemas, and Content Security Policy
