@@ -91,7 +91,7 @@ Public contact and tour booking forms are defended by a two-stage hybrid anti-sp
          ▼
 [ Stage 2: Autonomous AI Spam Agent (lib/ai-spam-agent.ts) ]
  ├─ Triggered on borderline / suspicious scores
- ├─ Google Gemini 2.0 evaluation with structured prompt
+ ├─ Google Gemini evaluation with structured prompt
  └─ Automatic fallback across configured model chain
          │
          ├─ [AI Verdict: SPAM] ──► Quarantine (SpamLog)
@@ -125,16 +125,17 @@ Defined centrally in [`lib/motion.ts`](file:///c:/Users/manth/tours-travel-websi
 - Strictly **draft-only**: never mutates public pages or live SEO metadata automatically; approved outputs export as UTF-8 BOM CSV, JSON, Markdown, or copyable JSON-LD snippets.
 - Google OAuth callback preserves `admin_session` at `SameSite=Strict` by binding an HMAC-signed `SameSite=Lax` HttpOnly state cookie (`ka_mkt_google_oauth_state`) to the live MongoDB `AdminSession` `sidHash`, encrypting tokens at rest with AES-256-GCM, and returning a `200 OK` same-origin HTML bounce.
 - Sync errors on connected GSC/GA4 integrations return HTTP `200` with `syncError` so configuration & disconnect controls remain accessible.
+- Scheduled automation runs via `.github/workflows/marketing-cron.yml` (`03:00 UTC` daily on default branch `master`) calling `POST /api/admin/marketing/automation/cron` with Bearer `CRON_SECRET`. `isCronJobDue()` evaluates 5-field UTC date cadence (`dom`, `month`, `dow`) and prevents same-day duplicate runs unless `?force=1` is passed.
 - See [`docs/AI-MARKETING-PLATFORM.md`](file:///c:/Users/manth/tours-travel-website/docs/AI-MARKETING-PLATFORM.md) for full details.
 
 ---
 
 ## 8. Testing Strategy
 
-- Tests reside in `tests/` and execute via Vitest 3 (**12 test files, 117 tests**).
+- Tests reside in `tests/` and execute via Vitest 3 (**12 test files, 118 tests**).
 - Test suites validate:
   - Password comparison, session revocation, and fail-closed `app/actions/*` allowlist (`admin-auth.test.ts`)
-  - Marketing HTML SEO parser, SSRF guard, CSV formula-injection & UTF-8 BOM, HMAC OAuth state cookie, readability scorer, and Schema.org builders (`marketing.test.ts`)
+  - Marketing HTML SEO parser, SSRF guard, CSV formula-injection & UTF-8 BOM, HMAC OAuth state cookie, readability scorer, Schema.org builders, and daily UTC cron cadence/dedup (`marketing.test.ts`)
   - Form validation schemas (`validations.test.ts`)
   - HTML sanitization against XSS payloads (`sanitize.test.ts`)
   - AI spam classification heuristics (`spam-agent.test.ts`)

@@ -55,11 +55,12 @@ To provide rich search snippets and entity understanding for search engines, str
 - **Zero Layout Shift:** Image dimensions and hero elements reserve explicit spatial aspect ratios.
 - **Font Optimization:** Next.js font loader (`next/font/google`) automatically self-hosts `Playfair Display` and `Inter`, preventing render-blocking external Google Fonts roundtrips.
 - **Micro-Interactions:** Animations run on GPU-accelerated CSS properties (`transform`, `opacity`) via Framer Motion, avoiding expensive layout reflows during scroll.
+- **Live Mobile Baseline (2026-12-27):** PageSpeed Insights (`GOOGLE_PAGESPEED_API_KEY`) recorded `Performance 68 · Accessibility 89 · Best Practices 96 · SEO 100` (`FCP 1.1 s`, `CLS 0`, `TTFB 980 ms`, `Speed Index 7.0 s`, `LCP 70.0 s` — hero LCP asset/animation identified as a future optimization target).
 
 ---
 
 ## 5. Admin SEO & Marketing Suite (`/admin/marketing`)
 
-- **Read-only live SEO audits:** Crawls `robots.txt`, `sitemap.xml` (**67 live URLs** verified), titles/duplicates, meta descriptions/duplicates, canonicals, heading hierarchy, missing alt text, broken links, and JSON-LD types (`/admin/marketing/seo-audit`).
+- **Read-only live SEO audits:** Crawls `robots.txt`, `sitemap.xml` (**67 live URLs** verified & submitted in Search Console as **`Success`**), titles/duplicates, meta descriptions/duplicates, canonicals, heading hierarchy, missing alt text, broken links, and JSON-LD types (`/admin/marketing/seo-audit`).
 - **Draft-only workflow:** Findings appear in `/admin/marketing/seo-optimization` with Gemini-drafted title/meta/HTML fixes, approval status, and Excel-ready UTF-8 BOM CSV/Markdown exports.
-- **Live integrations & generators:** Connected Google Search Console (`https://konkanarabiahospitalitygroup.com/`), GA4 readiness, PageSpeed Insights runner, Local SEO NAP checker & GBP checklist, Schema Markup Generator (`/admin/marketing/schema`), Keyword Research, and Competitor Analysis. See [`docs/AI-MARKETING-PLATFORM.md`](file:///c:/Users/manth/tours-travel-website/docs/AI-MARKETING-PLATFORM.md).
+- **Live integrations & generators:** Connected Google Search Console (`https://konkanarabiahospitalitygroup.com/`), GA4 (`571729844` / `G-WSDKR6VBTE`), PageSpeed Insights runner (`GOOGLE_PAGESPEED_API_KEY`), daily cron workflow (`.github/workflows/marketing-cron.yml`), Local SEO NAP checker & GBP checklist, Schema Markup Generator (`/admin/marketing/schema`), Keyword Research, and Competitor Analysis. See [`docs/AI-MARKETING-PLATFORM.md`](file:///c:/Users/manth/tours-travel-website/docs/AI-MARKETING-PLATFORM.md).

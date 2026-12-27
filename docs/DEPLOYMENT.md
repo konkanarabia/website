@@ -80,24 +80,37 @@ npm run build
 
 ---
 
-## 5. Continuous Integration (CI)
+## 5. Continuous Integration (CI) & Scheduled Automation
 
-The repository uses GitHub Actions (`.github/workflows/ci.yml`) to automatically test every commit on `master` and every pull request:
+The repository's default branch on GitHub is **`master`** and runs two GitHub Actions workflows:
+
+### A. CI Pipeline (`.github/workflows/ci.yml`)
+Runs on every push to `master` and every pull request:
 1. `npx tsc --noEmit` — Type validation.
 2. `npm run lint` — Code quality checks.
-3. `npm test` — 12 files, 117 Vitest tests.
+3. `npm test` — 12 files, 118 Vitest tests.
 4. `npm run build` — Prerendering with isolated placeholder secrets.
-5. `npm audit --omit=dev --audit-level=high` — Dependency vulnerability scan.
+5. `npm audit --omit=dev --audit-level=high` — Production dependency scan (`0` vulnerabilities; `resend ^6.51.2` + `sanitize-html ^2.19.0`).
+
+> **Note:** GitHub Dependabot currently reports 5 alerts in **dev-only** tooling (`vitest@^3.2.7` / `tinypool`). `vitest@5.1.2` requires Node `^22.12.0 || ^24.0.0 || >=26.0.0`, while `package.json` declares `"engines": { "node": ">=20" }`.
+
+### B. Daily Marketing Cron (`.github/workflows/marketing-cron.yml`)
+- Runs daily at **`03:00 UTC` (`08:30 AM IST`)** and supports manual **`workflow_dispatch`** (with an optional `force` checkbox).
+- Sends `POST https://konkanarabiahospitalitygroup.com/api/admin/marketing/automation/cron` with `Authorization: Bearer ${{ secrets.CRON_SECRET }}`.
+- Add `CRON_SECRET` under **GitHub → Settings → Secrets and variables → Actions** matching the value in Netlify.
+- The endpoint enforces per-job UTC cadence (`dom`, `month`, `dow`) and same-day UTC deduplication unless `?force=1` is passed.
 
 ---
 
 ## 6. Post-Deployment Checklist
 
-- [ ] Confirm the custom domain resolves to `https://konkanarabiahospitalitygroup.com` with active SSL.
+- [x] Confirm the custom domain resolves to `https://konkanarabiahospitalitygroup.com` with active SSL.
 - [ ] Test the `/admin/login` flow using `ADMIN_PASSWORD`.
-- [ ] Open `/admin/marketing` and verify Integration Readiness (`MongoDB`, `Gemini AI`, `Google OAuth Credentials`, `Cron Secret`).
-- [ ] Verify `/admin/marketing/search-console` loads connected property `https://konkanarabiahospitalitygroup.com/` without `403`.
-- [x] Configure numeric `GOOGLE_GA4_PROPERTY_ID` (`571729844` for `G-WSDKR6VBTE`) in `/admin/marketing/analytics`.
-- [ ] Submit a test booking on `/pednecar` and `/enquiry` to verify Resend email delivery.
-- [ ] Verify Google Analytics 4 tags fire and Content Security Policy allows required scripts.
-- [ ] Confirm XML sitemap resolves at `/sitemap.xml` and `google-site-verification` meta tag is present in `<head>`.
+- [x] Open `/admin/marketing` and verify Integration Readiness (**5/5 `Ready`**: MongoDB, Gemini AI, Google OAuth, Search Console / GA4 Connected, PageSpeed API Key).
+- [x] Verify `/admin/marketing/search-console` loads connected property `https://konkanarabiahospitalitygroup.com/` without `403`.
+- [x] Configure numeric `GOOGLE_GA4_PROPERTY_ID` (`571729844` for `G-WSDKR6VBTE`) in `/admin/marketing/analytics` (optionally also set `GOOGLE_GA4_PROPERTY_ID` in Netlify as fallback).
+- [x] Configure `GOOGLE_PAGESPEED_API_KEY` (restricted to PageSpeed Insights API) in Netlify and verify live audit (`201`).
+- [x] Configure `CRON_SECRET` in both Netlify and GitHub Actions Secrets and confirm `Marketing Automation Cron` workflow succeeds on `master`.
+- [ ] Submit a test booking on `/pednecar` and `/enquiry` to verify Resend 6 email delivery.
+- [x] Verify Google Analytics 4 tag (`G-WSDKR6VBTE`) is served live on `/` and Content Security Policy allows required scripts.
+- [x] Confirm XML sitemap resolves at `/sitemap.xml`, is submitted in Google Search Console (`Success`, 67 pages), and `google-site-verification` meta tag is present in `<head>`.

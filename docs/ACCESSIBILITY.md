@@ -62,6 +62,6 @@ Animations and interactive motions strictly adhere to the operating system's `pr
 
 ## 5. AI Marketing Workspace (`/admin/marketing`)
 
-- **Form Labeling:** Explicit `id`, `name`, `htmlFor`, and `aria-label` associations across Search Console, Analytics, Calendar, SEO Audit, Schema, and Settings inputs.
+- **Form Labeling:** Explicit `id`, `name`, `htmlFor`, and `aria-label` associations across Offers (`#offers-search`, `#offers-status-filter`), Search Console, Analytics, Calendar, SEO Audit, Schema, and Settings inputs, plus explicit brand-cased platform labels (`Instagram`, `Facebook`, `LinkedIn`, `X`, `WhatsApp`) on Social Media Studio.
 - **SVG Chart Semantics:** All custom charts (`components/marketing/Charts.tsx`) expose `role="img"`, descriptive `aria-label` attributes, and `<title>` tooltips.
 - **Theme & Control Contrast:** Light/dark theme toggle includes dynamic `aria-label`, crisp focus rings, and non-wrapping status pills to prevent clipping at mobile and laptop widths.

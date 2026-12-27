@@ -78,10 +78,17 @@ The site keeps `admin_session` at `SameSite=Strict` in `lib/auth.ts`. Because br
 
 - **Live Search Console & Sitemap:** `https://konkanarabiahospitalitygroup.com/` verified via HTML meta tag (`metadata.verification.google` in `app/layout.tsx`) and `/sitemap.xml` submitted (`Success`, 67 discovered pages).
 - **Live Google OAuth:** Configured on GCP project `lucky-essence-412617` (`Google Search Console API`, `Google Analytics Data API`, and `PageSpeed Insights API` enabled) and connected with scopes `openid`, `email`, `webmasters.readonly`, `analytics.readonly`, `business.manage`.
-- **Live GA4:** Property `Konkan Arabia Hospitality Group` (`571729844`, Measurement ID `G-WSDKR6VBTE`) connected and syncing in `/admin/marketing/analytics`.
-- **Live PageSpeed Insights & Cron:** `GOOGLE_PAGESPEED_API_KEY` (restricted to PageSpeed Insights API) and `CRON_SECRET` configured; daily GitHub Actions workflow `.github/workflows/marketing-cron.yml` active on default branch `master` (`03:00 UTC` / `08:30 AM IST`).
+- **Live GA4:** Property `Konkan Arabia Hospitality Group` (`571729844`, Measurement ID `G-WSDKR6VBTE`) connected and syncing in `/admin/marketing/analytics` (under `manthan.ank46@gmail.com` → `manthanank` account).
+- **Live PageSpeed Insights:** `GOOGLE_PAGESPEED_API_KEY` (restricted strictly to PageSpeed Insights API, Application restrictions `None`) verified live with HTTP `201` in 17s (no `429` quota limit). Dec 27 baseline mobile scores: `Performance 68 · Accessibility 89 · Best Practices 96 · SEO 100`.
 - **CSV exports:** All CSV generators (`lib/marketing/security.ts` `toCsv()` and client keyword export) prepend a UTF-8 BOM (`\uFEFF`) so Microsoft Excel preserves `–` and `₹` characters, plus formula-injection escaping (`=`, `+`, `-`, `@`).
 - **Gemini AI fallback chain:** Reuses `lib/gemini-generate.ts` (`gemini-3.5-flash-lite → gemini-3.1-flash-lite → gemini-4-hydrogen` or `GEMINI_MODELS` override).
+- **Production `npm audit`:** `0` vulnerabilities (after upgrading `resend ^6.51.2`, `sanitize-html ^2.19.0`, and removing orphaned `@react-email/render`).
+
+### Automation Cron & Schedule Cadence
+- **Workflow:** `.github/workflows/marketing-cron.yml` triggers daily at **`03:00 UTC` (`08:30 AM IST`)** on default branch **`master`** (with manual `workflow_dispatch` + optional `force` checkbox).
+- **Endpoint:** `POST /api/admin/marketing/automation/cron` protected by `Authorization: Bearer <CRON_SECRET>` (`timingSafeEqual`, minimum 16 chars). Pass `?force=1` to run all enabled jobs regardless of schedule.
+- **Cadence evaluation (`isCronJobDue()` in `lib/marketing/automation.ts`):** Parses 5-field cron `dom`, `month`, and `dow` fields in UTC (supports `*`, `*/n`, ranges, lists, and `7 = Sunday`) and skips duplicate runs on the same UTC calendar date so weekly/monthly jobs only execute when due. Returns `{ executed, skipped, force, results, skippedJobs }`.
+- **Required secrets:** `CRON_SECRET` must match across both Netlify Environment Variables and GitHub Actions Repository Secrets (verified live in run `52075681764`).
 
 ### Migrating to a Different Google Account Later (No Code Changes)
 1. **Search Console:** Add the new Google email as **Owner** in Settings → Users and permissions (keep the verification meta tag until independently verified).
@@ -110,6 +117,6 @@ The site keeps `admin_session` at `SameSite=Strict` in `lib/auth.ts`. Because br
 
 ```bash
 npm run typecheck   # 0 errors
-npm test            # 12 test files, 117 tests (includes tests/marketing.test.ts)
+npm test            # 12 test files, 118 tests (includes tests/marketing.test.ts)
 npm run lint        # ESLint 9
 ```

@@ -15,7 +15,7 @@ The official production web platform for **KonkanArabia Hospitality & Holiday Gr
 | **UI Primitives** | Radix UI, Lucide React, Embla Carousel, TipTap Rich Text |
 | **Database & ODM** | MongoDB, Mongoose 9 |
 | **AI & Automation** | Google Gemini API (Aura travel concierge, AI spam quarantine, `/admin/marketing` SEO/content suite; configurable fallback chain via `GEMINI_MODELS`) |
-| **Communications** | Resend (transactional email, booking enquiries, franchise leads) |
+| **Communications** | Resend 6 (transactional email, booking enquiries, franchise leads) |
 | **Media & Storage** | Cloudinary (responsive tourism imagery) |
 | **Testing** | Vitest 3, TypeScript strict typecheck (`tsc --noEmit`), ESLint 9 |
 | **Deployment** | Netlify (`@netlify/plugin-nextjs`), GitHub Actions CI |
@@ -59,7 +59,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `npm run start` | `next start` | Launch production server |
 | `npm run typecheck` | `tsc --noEmit` | Strict TypeScript compilation check |
 | `npm run lint` | `eslint .` | Lint source code with ESLint 9 |
-| `npm test` | `vitest run` | Execute test suite (12 files, 117 unit and integration tests) |
+| `npm test` | `vitest run` | Execute test suite (12 files, 118 unit and integration tests) |
 
 ## Project Structure
 
@@ -68,7 +68,9 @@ tours-travel-website/
 ├─ .agents/
 │  └─ skills/              Agent skills for frontend & motion design workflows
 ├─ .github/
-│  └─ workflows/ci.yml     Automated CI pipeline (lint, typecheck, tests, build, audit)
+│  └─ workflows/
+│     ├─ ci.yml            Automated CI pipeline (lint, typecheck, tests, build, prod audit)
+│     └─ marketing-cron.yml Daily marketing automation trigger (03:00 UTC / 08:30 AM IST)
 ├─ app/
 │  ├─ (routes)/            Public pages (about, destinations, pednecar, vehicles, etc.)
 │  ├─ actions/             Next.js Server Actions (auth, destinations, enquiries, spam)
@@ -76,7 +78,7 @@ tours-travel-website/
 │  ├─ api/                 REST endpoints (forms, portals, `/api/admin/marketing/*`)
 │  ├─ components/          Motion sections, hero, header, marquee, skills showcase
 │  ├─ globals.css          Design tokens, CSS layered shadows, ticker animations
-│  ├─ layout.tsx           Root layout with I18nProvider, headers, GSC verification & metadata
+│  ├─ layout.tsx           Root layout with I18nProvider, GA4 (`G-WSDKR6VBTE`), GSC verification & metadata
 │  ├─ page.tsx             Home page composing interactive sections
 │  ├─ robots.ts            Search engine crawler rules
 │  └─ sitemap.ts           Dynamic XML sitemap generator (67 URLs live)
@@ -134,6 +136,7 @@ Integrated, **draft-only** growth & SEO workbench with zero automatic edits to t
 - **17 modules:** Overview, Daily Offers, AI SEO Optimisation, Website SEO Audit (read-only crawler), Keyword Research, AI Blog Generator, Content Calendar, Social Media Studio, Google Search Console, Google Analytics 4, PageSpeed Insights, Local SEO, Schema Markup Generator, Competitor Analysis, Marketing Reports, Automation (`CRON_SECRET`), and Admin Settings.
 - **15 isolated MongoDB collections** (`marketing_*`) and **40 secured REST endpoints** (`/api/admin/marketing/*`).
 - **Google OAuth 2.0:** Tokens encrypted at rest (AES-256-GCM); cross-site callback uses an HMAC-signed `SameSite=Lax` state cookie bound to the live MongoDB `AdminSession` hash so `admin_session` stays `SameSite=Strict`.
+- **Live Integrations (5/5 Ready):** Search Console (`https://konkanarabiahospitalitygroup.com/` verified + `/sitemap.xml` `Success`, 67 pages), GA4 (`571729844` / `G-WSDKR6VBTE`), PageSpeed Insights (`GOOGLE_PAGESPEED_API_KEY`), Gemini AI, and daily `marketing-cron.yml` (`CRON_SECRET`) on default branch `master`.
 - **Exports:** UTF-8 BOM CSV (Excel-safe), JSON, Markdown, and copy-ready JSON-LD / WhatsApp / social snippets.
 
 ## Documentation
