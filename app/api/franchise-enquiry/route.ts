@@ -20,27 +20,30 @@ export async function POST(request: Request) {
     // Anti-spam evaluation (honeypots, rate limiting, timing, keyword heuristics)
     const spamResult = evaluateSpam(body, clientIp);
     if (spamResult.isSpam) {
-      const log = spamLogFields(body);
       console.warn(`[AntiSpam] Blocked spam franchise enquiry from ${clientIp} (${spamResult.reason})`);
 
-      try {
-        await dbConnect();
-        const spamEntry = new Enquiry({
-          name: log.name,
-          email: log.email,
-          phone: log.phone,
-          destination: log.country,
-          travelType: `Franchise (${log.format || 'Partnership'})`,
-          message: `${log.company ? `Company: ${log.company}. ` : ''}${log.message || ''}`,
-          status: 'Spam',
-          isSpam: true,
-          spamScore: 1.0,
-          spamReason: clipReason(spamResult.reason),
-          spamCategory: 'gibberish',
-        });
-        await spamEntry.save();
-      } catch (dbErr) {
-        console.error('Failed to log blocked spam franchise enquiry to DB:', dbErr);
+      // Drop obvious honeypot bot hits silently without cluttering MongoDB.
+      if (!spamResult.isHoneypot) {
+        const log = spamLogFields(body);
+        try {
+          await dbConnect();
+          const spamEntry = new Enquiry({
+            name: log.name,
+            email: log.email,
+            phone: log.phone,
+            destination: log.country,
+            travelType: `Franchise (${log.format || 'Partnership'})`,
+            message: `${log.company ? `Company: ${log.company}. ` : ''}${log.message || ''}`,
+            status: 'Spam',
+            isSpam: true,
+            spamScore: 1.0,
+            spamReason: clipReason(spamResult.reason),
+            spamCategory: 'gibberish',
+          });
+          await spamEntry.save();
+        } catch (dbErr) {
+          console.error('Failed to log blocked spam franchise enquiry to DB:', dbErr);
+        }
       }
 
       // Silently accept so bot thinks it succeeded without sending emails

@@ -23,28 +23,31 @@ export async function POST(request: Request) {
     // Anti-spam evaluation (honeypots, rate limiting, timing, keyword heuristics)
     const spamResult = evaluateSpam(body, clientIp);
     if (spamResult.isSpam) {
-      const log = spamLogFields(body);
       console.warn(`[AntiSpam] Blocked spam travel enquiry from ${clientIp} (${spamResult.reason})`);
 
-      try {
-        await dbConnect();
-        const spamEntry = new Enquiry({
-          name: log.name,
-          email: log.email,
-          phone: log.phone,
-          preferredContact: log.preferredContact,
-          travelType: log.travelType || 'Travel Enquiry',
-          destination: log.destination,
-          message: log.message,
-          status: 'Spam',
-          isSpam: true,
-          spamScore: 1.0,
-          spamReason: clipReason(spamResult.reason),
-          spamCategory: 'gibberish',
-        });
-        await spamEntry.save();
-      } catch (dbErr) {
-        console.error('Failed to log blocked spam enquiry to DB:', dbErr);
+      // Drop obvious honeypot bot hits silently without cluttering MongoDB.
+      if (!spamResult.isHoneypot) {
+        const log = spamLogFields(body);
+        try {
+          await dbConnect();
+          const spamEntry = new Enquiry({
+            name: log.name,
+            email: log.email,
+            phone: log.phone,
+            preferredContact: log.preferredContact,
+            travelType: log.travelType || 'Travel Enquiry',
+            destination: log.destination,
+            message: log.message,
+            status: 'Spam',
+            isSpam: true,
+            spamScore: 1.0,
+            spamReason: clipReason(spamResult.reason),
+            spamCategory: 'gibberish',
+          });
+          await spamEntry.save();
+        } catch (dbErr) {
+          console.error('Failed to log blocked spam enquiry to DB:', dbErr);
+        }
       }
 
       return NextResponse.json(

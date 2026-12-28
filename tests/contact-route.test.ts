@@ -88,4 +88,12 @@ describe('POST /api/contact', () => {
     const json = await res.json();
     expect(JSON.stringify(json)).not.toMatch(/JSON|position|Unexpected/i);
   });
+
+  it('silently drops honeypot bot submissions without saving to DB, calling AI, or emailing', async () => {
+    const res = await POST(req({ ...VALID, website_hp: 'https://bot-spam.example' }));
+    expect(res.status).toBe(200);
+    expect(h.saved).toHaveLength(0);
+    expect(h.analyze).not.toHaveBeenCalled();
+    expect(h.sendEmail).not.toHaveBeenCalled();
+  });
 });

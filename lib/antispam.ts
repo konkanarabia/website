@@ -22,6 +22,7 @@ export interface SpamCheckPayload {
 export interface SpamCheckResult {
   isSpam: boolean;
   reason?: string;
+  isHoneypot?: boolean;
 }
 
 // -------------------------------------------------------------
@@ -248,16 +249,16 @@ export function evaluateSpam(
 ): SpamCheckResult {
   // 1. Honeypots: Any filled decoy field indicates an automated bot crawler
   if (payload.website_hp && payload.website_hp.trim().length > 0) {
-    return { isSpam: true, reason: 'Honeypot field (website_hp) was filled' };
+    return { isSpam: true, isHoneypot: true, reason: 'Honeypot field (website_hp) was filled' };
   }
   if (payload.business_url && payload.business_url.trim().length > 0) {
-    return { isSpam: true, reason: 'Decoy honeypot (business_url) was filled' };
+    return { isSpam: true, isHoneypot: true, reason: 'Decoy honeypot (business_url) was filled' };
   }
   if (payload.company_website && payload.company_website.trim().length > 0) {
-    return { isSpam: true, reason: 'Decoy honeypot (company_website) was filled' };
+    return { isSpam: true, isHoneypot: true, reason: 'Decoy honeypot (company_website) was filled' };
   }
   if (payload.phone_fax && payload.phone_fax.trim().length > 0) {
-    return { isSpam: true, reason: 'Decoy honeypot (phone_fax) was filled' };
+    return { isSpam: true, isHoneypot: true, reason: 'Decoy honeypot (phone_fax) was filled' };
   }
 
   // 2. IP Rate Limit check (if IP provided)

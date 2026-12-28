@@ -23,4 +23,10 @@ const EnquirySchema = new mongoose.Schema({
   lastFollowUp: Date,
 });
 
+// Automatically expire quarantined spam entries after 30 days (clean leads are kept forever).
+EnquirySchema.index(
+  { createdAt: 1 },
+  { expireAfterSeconds: 30 * 24 * 60 * 60, partialFilterExpression: { isSpam: true } },
+);
+
 export default mongoose.models.Enquiry || mongoose.model('Enquiry', EnquirySchema);

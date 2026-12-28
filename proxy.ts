@@ -9,7 +9,7 @@ import {
 import { clientIpFromHeaders, rateLimit } from '@/lib/rate-limit';
 
 const FORM_WINDOW_MS = 15 * 60 * 1000;
-const FORM_MAX_REQUESTS = 10;
+const FORM_MAX_REQUESTS = 5;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_MAX_POSTS = 20;
 
