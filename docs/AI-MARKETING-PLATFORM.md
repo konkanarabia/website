@@ -117,6 +117,6 @@ The site keeps `admin_session` at `SameSite=Strict` in `lib/auth.ts`. Because br
 
 ```bash
 npm run typecheck   # 0 errors
-npm test            # 12 test files, 118 tests (includes tests/marketing.test.ts)
+npm test            # 12 test files, 121 tests (includes tests/marketing.test.ts)
 npm run lint        # ESLint 9
 ```

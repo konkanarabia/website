@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { sanitizeRichHtml, withSanitizedDetails } from '@/lib/sanitize';
+import { sanitizeInlineHtml } from '@/lib/inline-html';
 import { jsonLd } from '@/lib/json-ld';
 import { csvCell, toCsv } from '@/lib/csv';
 
@@ -85,5 +86,21 @@ describe('csvCell', () => {
 
   it('builds a full CSV document', () => {
     expect(toCsv(['A', 'B'], [['=x', 'ok']])).toBe('"A","B"\r\n"\'=x","ok"');
+  });
+});
+
+describe('sanitizeInlineHtml', () => {
+  it('preserves safe inline tags and class spans', () => {
+    expect(
+      sanitizeInlineHtml('Connecting Cultures <br/> <span class="text-[#0066a1]">Through Hospitality</span>'),
+    ).toBe('Connecting Cultures <br /> <span class="text-[#0066a1]">Through Hospitality</span>');
+  });
+
+  it('entity-escapes scripts, event handlers, and arbitrary tags', () => {
+    const out = sanitizeInlineHtml('<script>alert(1)</script><span onclick="x()">hi</span><a href="javascript:alert(1)">x</a>');
+    expect(out).not.toContain('<script>');
+    expect(out).not.toContain('<span onclick=');
+    expect(out).not.toContain('<a ');
+    expect(out).toContain('&lt;script&gt;');
   });
 });

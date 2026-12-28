@@ -59,7 +59,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `npm run start` | `next start` | Launch production server |
 | `npm run typecheck` | `tsc --noEmit` | Strict TypeScript compilation check |
 | `npm run lint` | `eslint .` | Lint source code with ESLint 9 |
-| `npm test` | `vitest run` | Execute test suite (12 files, 118 unit and integration tests) |
+| `npm test` | `vitest run` | Execute test suite (12 files, 121 unit and integration tests) |
 
 ## Project Structure
 

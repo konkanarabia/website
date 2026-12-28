@@ -193,7 +193,7 @@ function MyComponent() {
 
 ## Resilient Exchange-Rate Fallback
 
-- `lib/currency-conversion.ts` caches fallback rates (`INR`, `AED`, `USD`, `EUR`, `GBP`) with a **10-minute backoff** whenever the upstream exchange-rate API returns non-2xx (e.g. HTTP `429`/`500`) or fails, logging `console.warn` instead of throwing an uncaught error overlay.
+- `lib/currency-conversion.ts` fetches live exchange rates from **`https://open.er-api.com/v6/latest`** and caches fallback rates (`INR`, `AED`, `USD`, `EUR`, `GBP`) with a **10-minute backoff** whenever the upstream exchange-rate API returns non-2xx (e.g. HTTP `429`/`500`) or fails, logging `console.warn` instead of throwing an uncaught error overlay.
 - `components/exchange-rates-initializer.tsx` skips prefetching on `/admin/marketing/*` routes where live consumer currency conversion is not used.
 
 ## Examples

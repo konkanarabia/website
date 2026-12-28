@@ -1,5 +1,4 @@
 import dbConnect, { isMongoConfigured } from "@/lib/mongodb";
-import { unstable_noStore as noStore } from "next/cache";
 import Hospitality from "@/lib/models/Hospitality";
 import Restaurant from "@/lib/models/Restaurant";
 import Event from "@/lib/models/Event";
@@ -7,7 +6,6 @@ import { KONKAN_SWAD_RESTAURANT } from "@/lib/corporate-data";
 import SpecializedServicesClient from "./specialized-services-client";
 
 export default async function SpecializedServices() {
-  noStore(); // Always fetch fresh data — no static cache
   let stay: any = null;
   let food: any = null;
   let eventDoc: any = null;

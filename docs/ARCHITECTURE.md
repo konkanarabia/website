@@ -56,7 +56,7 @@ Security is enforced in depth at multiple layers:
 
 ### A. Edge Proxy (`proxy.ts`)
 - **Login Throttling:** Restricts `/admin/login` POST attempts to 20 requests per 15-minute sliding window per client IP.
-- **Form Submission Rate Limiting:** Enforces a maximum of 10 requests per 15-minute window on public submission endpoints (`/api/contact`, `/api/enquiry`, `/api/franchise-enquiry`).
+- **Form Submission Rate Limiting:** Enforces a maximum of **5 requests per 15-minute window** per client IP on public submission endpoints (`/api/contact`, `/api/enquiry`, `/api/franchise-enquiry`, `/api/franchise-track`, `/api/careers/apply`, `/api/partner/register`). Obvious honeypot decoy hits are dropped silently without writing to MongoDB, and quarantined spam records expire automatically via a **30-day partial TTL index** (`isSpam: true`).
 - **Session Cookie Pre-Validation:** Rejects unauthenticated visits to `/admin/*` before executing route handlers.
 
 ### B. Constant-Time Authentication & HMAC Sessions
@@ -132,7 +132,7 @@ Defined centrally in [`lib/motion.ts`](file:///c:/Users/manth/tours-travel-websi
 
 ## 8. Testing Strategy
 
-- Tests reside in `tests/` and execute via Vitest 5 (**12 test files, 118 tests**).
+- Tests reside in `tests/` and execute via Vitest 5 (**12 test files, 121 tests**).
 - Test suites validate:
   - Password comparison, session revocation, and fail-closed `app/actions/*` allowlist (`admin-auth.test.ts`)
   - Marketing HTML SEO parser, SSRF guard, CSV formula-injection & UTF-8 BOM, HMAC OAuth state cookie, readability scorer, Schema.org builders, and daily UTC cron cadence/dedup (`marketing.test.ts`)

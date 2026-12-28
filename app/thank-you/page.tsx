@@ -38,7 +38,7 @@ export default function ThankYouPage() {
           </p>
           
           <div className="text-left bg-gray-50 p-4 rounded-md mb-6">
-            <h3 className="font-medium text-gray-700 mb-2"><TranslatedText text="What happens next?" /></h3>
+            <h2 className="font-medium text-gray-700 mb-2"><TranslatedText text="What happens next?" /></h2>
             <ul className="list-disc pl-5 space-y-2 text-gray-600">
               <li><TranslatedText text="You'll receive a confirmation email shortly" /></li>
               <li><TranslatedText text="A travel specialist will review your requirements" /></li>
@@ -54,7 +54,7 @@ export default function ThankYouPage() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
               </span>
-              <h3 className="font-bold text-emerald-950 text-base">Want to fast-track your trip or get an instant quote?</h3>
+              <h2 className="font-bold text-emerald-950 text-base">Want to fast-track your trip or get an instant quote?</h2>
             </div>
             <p className="text-xs text-emerald-800 mb-4">
               Our 24/7 travel desk is active on WhatsApp. Chat directly with our private travel concierge:

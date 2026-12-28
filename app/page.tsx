@@ -19,6 +19,8 @@ import type {
   PartnerGroupsData,
 } from '@/lib/site-content-defaults';
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: {
     absolute: 'KonkanArabia Hospitality & Holidays | Coastal Luxury',

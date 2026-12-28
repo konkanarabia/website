@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n-provider";
 import { lookupStaticTranslation } from "@/lib/translations";
 import { translateTextsBatchAction } from "@/app/actions/translate";
+import { sanitizeInlineHtml } from "@/lib/inline-html";
 
 const clientResultCache = new Map<string, string>();
 
@@ -133,7 +134,7 @@ export function TranslatedText({
     return (
       <span
         className={className}
-        dangerouslySetInnerHTML={{ __html: resolvedText }}
+        dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(resolvedText) }}
       />
     );
   }

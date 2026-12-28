@@ -26,5 +26,7 @@ const GalleryPhotoSchema = new Schema<IGalleryPhotoRecord>(
   { timestamps: true },
 );
 
+GalleryPhotoSchema.index({ isActive: 1, category: 1, createdAt: -1 });
+
 export default mongoose.models.GalleryPhotoRecord ||
   mongoose.model<IGalleryPhotoRecord>('GalleryPhotoRecord', GalleryPhotoSchema);

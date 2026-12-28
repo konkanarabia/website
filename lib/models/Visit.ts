@@ -16,4 +16,7 @@ const VisitSchema = new Schema<IVisit>({
   timestamp: { type: Date, default: Date.now },
 });
 
+VisitSchema.index({ timestamp: -1 });
+VisitSchema.index({ path: 1, timestamp: -1 });
+
 export default mongoose.models.Visit || mongoose.model<IVisit>('Visit', VisitSchema);

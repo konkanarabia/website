@@ -1,10 +1,8 @@
-import { unstable_noStore as noStore } from 'next/cache';
 import dbConnect, { isMongoConfigured } from '@/lib/mongodb';
 import Hospitality from '@/lib/models/Hospitality';
 import UpcomingProjectShowcase from './upcoming-project-showcase';
 
 export default async function UpcomingProject() {
-  noStore();
   let detailHref: string | undefined;
 
   if (isMongoConfigured()) {

@@ -88,7 +88,7 @@ The repository's default branch on GitHub is **`master`** and runs two GitHub Ac
 Runs on every push to `master` and every pull request:
 1. `npx tsc --noEmit` — Type validation.
 2. `npm run lint` — Code quality checks.
-3. `npm test` — 12 files, 118 Vitest tests.
+3. `npm test` — 12 files, 121 Vitest tests.
 4. `npm run build` — Prerendering with isolated placeholder secrets.
 5. `npm audit --omit=dev --audit-level=high` — Production dependency scan (`0` vulnerabilities across both production and dev deps: `resend ^6.51.2`, `sanitize-html ^2.19.0`, `vitest ^5.1.2`).
 

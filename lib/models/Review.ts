@@ -15,4 +15,6 @@ const ReviewSchema = new Schema<IReview>({
   comment: { type: String, required: true },
 }, { timestamps: true });
 
+ReviewSchema.index({ destinationId: 1, createdAt: -1 });
+
 export default mongoose.models.Review || mongoose.model<IReview>('Review', ReviewSchema);

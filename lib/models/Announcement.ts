@@ -24,5 +24,8 @@ const AnnouncementSchema = new Schema<IAnnouncement>(
   { timestamps: true },
 );
 
+AnnouncementSchema.index({ isPinned: -1, createdAt: -1 });
+AnnouncementSchema.index({ category: 1, createdAt: -1 });
+
 export default mongoose.models.Announcement ||
   mongoose.model<IAnnouncement>('Announcement', AnnouncementSchema);
